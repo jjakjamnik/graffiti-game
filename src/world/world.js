@@ -159,7 +159,7 @@ export function createWorld(scene) {
     [-48,218,0], [48,218,0],
     [-48,270,Math.PI], [48,270,Math.PI]
   ];
-  northBlocks.forEach(([x,z,r],i)=>addBlock01(scene,colliders,x,z,42,10,r,greyFacades[(i+2)%greyFacades.length]));
+  northBlocks.forEach(([x,z,r],i)=>addBlock01(scene,colliders,x,z,60,10,r,greyFacades[(i+2)%greyFacades.length]));
 
   // Osiedle Europa — three ten-storey prefabricated towers inspired by the
   // long high-rise slabs of Świnoujście, with open space between buildings.
