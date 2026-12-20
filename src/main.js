@@ -8,6 +8,8 @@ const root = document.querySelector('#game-root');
 const status = document.querySelector('#status');
 const startScreen = document.querySelector('#start-screen');
 const startButton = document.querySelector('#start-button');
+const pauseScreen = document.querySelector('#pause-screen');
+const resumeButton = document.querySelector('#resume-button');
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(GAME_CONFIG.world.background);
@@ -30,7 +32,8 @@ const world = createWorld(scene);
 const player = createPlayerController(camera, renderer.domElement, world.colliders, GAME_CONFIG.player);
 
 const clock = new THREE.Clock();
-let running = false;
+let running = true;
+let hasStarted = false;
 
 function resize() {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -40,18 +43,44 @@ function resize() {
 }
 window.addEventListener('resize', resize);
 
-startButton.addEventListener('click', () => {
+function resumeGame() {
+  if (!hasStarted) hasStarted = true;
   renderer.domElement.requestPointerLock();
+}
+
+function pauseGame() {
+  if (!hasStarted) return;
+  if (document.pointerLockElement === renderer.domElement) {
+    document.exitPointerLock();
+  } else {
+    player.setEnabled(false);
+    pauseScreen.classList.remove('hidden');
+  }
+}
+
+startButton.addEventListener('click', resumeGame);
+resumeButton.addEventListener('click', resumeGame);
+
+window.addEventListener('keydown', (event) => {
+  if (event.code !== 'KeyP' || !hasStarted || event.repeat) return;
+  event.preventDefault();
+  if (document.pointerLockElement === renderer.domElement) pauseGame();
+  else resumeGame();
 });
 
 document.addEventListener('pointerlockchange', () => {
   const locked = document.pointerLockElement === renderer.domElement;
   player.setEnabled(locked);
-  startScreen.classList.toggle('hidden', locked);
   if (locked) {
+    startScreen.classList.add('hidden');
+    pauseScreen.classList.add('hidden');
     status.textContent = 'Eksplorujesz Osiedle Północ';
     status.classList.add('visible');
     window.setTimeout(() => status.classList.remove('visible'), 1800);
+  } else if (hasStarted) {
+    pauseScreen.classList.remove('hidden');
+  } else {
+    startScreen.classList.remove('hidden');
   }
 });
 
@@ -67,8 +96,6 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-running = true;
-status.textContent = 'Świat gotowy';
 animate();
 
 window.addEventListener('beforeunload', () => {
