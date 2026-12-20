@@ -41,11 +41,9 @@ export function createWorld(scene) {
     addSidewalk(scene, side * 13.15, 0, 2.40, 150);
   }
 
-  // Grass courtyards are kept outside the road/parking/sidewalk corridors.
-  addGrassPatch(scene, -38, 42, 26, 22);
-  addGrassPatch(scene, 38, 42, 26, 22);
-  addGrassPatch(scene, -38, -42, 26, 22);
-  addGrassPatch(scene, 38, -42, 26, 22);
+  // Small green courtyards fit in the gaps between the inner ends of the blocks.
+  addGrassPatch(scene, 0, 42, 16, 12);
+  addGrassPatch(scene, 0, -42, 16, 12);
 
   // Twelve blocks: three parallel rows on each side of the main street.
   // Each facade remains 60 m long; the rows sit progressively farther back.
@@ -67,11 +65,11 @@ export function createWorld(scene) {
   });
 
   // One classic metal-and-glass bus shelter beside the main street.
-  addBusStop01(scene, colliders, -22, 13.15, 0);
+  addBusStop01(scene, colliders, -22, 13.15, Math.PI);
 
-  // Two garages placed in the open space between the inner block ends.
-  addGaragePlaceholder(scene, colliders, -8, -42, 8, 6);
-  addGaragePlaceholder(scene, colliders, 8, -42, 8, 6);
+  // Two garages placed beyond the northern row, clear of the block footprints.
+  addGaragePlaceholder(scene, colliders, -8, 76, 8, 6);
+  addGaragePlaceholder(scene, colliders, 8, 76, 8, 6);
 
   return { colliders };
 }
