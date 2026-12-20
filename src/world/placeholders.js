@@ -5,6 +5,8 @@ function addBox(scene, colliders, x, z, width, depth, height, color) {
   const material = new THREE.MeshLambertMaterial({ color });
   const mesh = new THREE.Mesh(geometry, material);
   mesh.position.set(x, height / 2, z);
+  // Keep these simple placeholder buildings from being incorrectly culled.
+  mesh.frustumCulled = false;
   scene.add(mesh);
   colliders.push({
     min: new THREE.Vector3(x - width / 2, 0, z - depth / 2),
