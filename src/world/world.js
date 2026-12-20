@@ -83,12 +83,12 @@ export function createWorld(scene) {
   addRoad(scene, 85, 167.5, 10, 175, roadY); // 12 Kopernika
 
   // Beginning of Osiedle Europa, a compact grid of high-rise housing.
-  addRoad(scene, 232, 150, 10, 220, roadY); // 13 Holenderska
-  addRoad(scene, 282, 205, 10, 220, roadY); // 14 Duńska
-  addRoad(scene, 257, 150, 110, 10, roadY); // 15 Francuska
-  addRoad(scene, 257, 205, 110, 10, roadY); // 16 Norweska
-  addRoad(scene, 257, 260, 110, 10, roadY); // 17 Szwedzka
-  addRoad(scene, 307, 205, 10, 220, roadY); // 18 Czeska
+  addRoad(scene, 200, 195, 10, 190, roadY); // 13 Holenderska
+  addRoad(scene, 270, 195, 10, 190, roadY); // 14 Duńska
+  addRoad(scene, 235, 130, 70, 10, roadY); // 15 Francuska
+  addRoad(scene, 235, 175, 70, 10, roadY); // 16 Norweska
+  addRoad(scene, 235, 220, 70, 10, roadY); // 17 Szwedzka
+  addRoad(scene, 235, 265, 70, 10, roadY); // 18 Czeska
 
 
   // Dedicated asphalt junction pieces cover seams, never paving over sidewalks.
@@ -163,15 +163,14 @@ export function createWorld(scene) {
 
   // Osiedle Europa — three ten-storey prefabricated towers inspired by the
   // long high-rise slabs of Świnoujście, with open space between buildings.
-  addEuroTower01(scene,colliders,257,177,42,12,0,0xaaa99f,'OSIEDLE EUROPA');
-  addEuroTower01(scene,colliders,257,232,42,12,0,0x969b9a,'OSIEDLE EUROPA');
-  addEuroTower01(scene,colliders,257,287,42,12,0,0xb0afa5,'OSIEDLE EUROPA');
+  addEuroTower01(scene,colliders,235,152,42,12,0,0xaaa99f,'OSIEDLE EUROPA');
+  addEuroTower01(scene,colliders,235,197,42,12,0,0x969b9a,'OSIEDLE EUROPA');
 
   // A second playground and simple estate furniture in Europa.
-  addPlayground01(scene,colliders,218,232);
-  addBench02(scene,colliders,235,163,Math.PI/2);
-  addBench02(scene,colliders,279,245,-Math.PI/2);
-  addClothesline01(scene,colliders,279,175,0);
+  addPlayground01(scene,colliders,218,95);
+  addBench02(scene,colliders,218,115,Math.PI/2);
+  addBench02(scene,colliders,282,150,-Math.PI/2);
+  addClothesline01(scene,colliders,282,220,0);
 
   // Leafy woodland behind the garage complex, with a loose natural tree line.
   const forestTrees = [
@@ -184,9 +183,10 @@ export function createWorld(scene) {
   // Street-name plates at the new intersections.
   addStreetSigns01(scene,colliders,-35,190,Math.PI,'KASZTANOWA','BRZOZOWA');
   addStreetSigns01(scene,colliders,85,250,Math.PI,'SOSNOWA','KOPERNIKA');
-  addStreetSigns01(scene,colliders,232,150,Math.PI,'HOLENDERSKA','FRANCUSKA');
-  addStreetSigns01(scene,colliders,282,205,Math.PI,'DUŃSKA','NORWESKA');
-  addStreetSigns01(scene,colliders,307,260,Math.PI,'CZESKA','SZWEDZKA');
+  addStreetSigns01(scene,colliders,200,130,Math.PI,'HOLENDERSKA','FRANCUSKA');
+  addStreetSigns01(scene,colliders,270,175,Math.PI,'DUŃSKA','NORWESKA');
+  addStreetSigns01(scene,colliders,270,265,Math.PI,'DUŃSKA','CZESKA');
+  addStreetSigns01(scene,colliders,200,220,Math.PI,'HOLENDERSKA','SZWEDZKA');
 
   // Place the playground in the courtyard behind the western block row, away from the road.
   addPlayground01(scene, colliders, -48, 76);
