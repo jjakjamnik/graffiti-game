@@ -177,6 +177,10 @@ const mapObjects = [
   ...[[-48,24],[48,24],[-48,42],[48,42],[-48,60],[48,60],[-48,-24],[48,-24],[-48,-42],[48,-42],[-48,-60],[48,-60]]
     .map(([x,z]) => ({x,z,w:60,d:10,type:'block',label:'BLOK'})),
   {x:155,z:119,w:28,d:18,type:'market',label:'MARKET'},
+  {x:215,z:112,w:10,d:7.5,type:'shop',label:'SPOŻYWCZY'},
+  {x:238,z:112,w:9,d:7,type:'shop',label:'APTEKA'},
+  {x:260,z:112,w:10,d:7.5,type:'shop',label:'WARZYWA'},
+  {x:184,z:202,w:3.8,d:3,type:'kiosk',label:'RUCH'},
   ...Array.from({length:5},(_,i)=>[
     {x:111,z:-112+i*7.2,w:10,d:7,type:'garage',label:'GARAŻE'},
     {x:149,z:-112+i*7.2,w:10,d:7,type:'garage',label:'GARAŻE'}
@@ -193,6 +197,9 @@ const mapObjects = [
 ];
 const mapPOI = [
   {x:218,z:95,type:'playground',label:'PLAC ZABAW EUROPA'},
+  {x:238,z:112,type:'pharmacy',label:'APTEKA'},
+  {x:184,z:202,type:'kiosk',label:'RUCH EUROPA'},
+  {x:215,z:112,type:'shop',label:'SPOŻYWCZY'},
   {x:132,z:-174,type:'forest',label:'LAS LIŚCIASTY'},
   {x:155,z:119,type:'market',label:'MARKET'},
   {x:22,z:15,type:'kiosk',label:'RUCH'},
@@ -300,7 +307,7 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
     const x = px(poi.x);
     const y = pz(poi.z);
     const r = detailed ? Math.max(7, size / 85) : Math.max(4, size / 45);
-    ctx.fillStyle = poi.type === 'bus' ? '#e5e0d0' : poi.type === 'kiosk' ? '#d9b84f' : poi.type === 'playground' ? '#78a16e' : poi.type === 'market' ? '#d58a45' : '#c9c0a8';
+    ctx.fillStyle = poi.type === 'bus' ? '#e5e0d0' : poi.type === 'kiosk' ? '#d9b84f' : poi.type === 'playground' ? '#78a16e' : poi.type === 'market' ? '#d58a45' : poi.type === 'pharmacy' ? '#4e9a70' : '#c9c0a8';
     ctx.strokeStyle = '#30362f';
     ctx.lineWidth = Math.max(1, size / 380);
     ctx.beginPath();
@@ -311,7 +318,7 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
     ctx.font = 'bold ' + (detailed ? 12 : 8) + 'px Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const letter = poi.type === 'bus' ? 'P' : poi.type === 'kiosk' ? 'R' : poi.type === 'market' ? 'M' : poi.type === 'playground' ? 'Z' : poi.type === 'parking' ? 'A' : 'S';
+    const letter = poi.type === 'bus' ? 'P' : poi.type === 'kiosk' ? 'R' : poi.type === 'market' ? 'M' : poi.type === 'playground' ? 'Z' : poi.type === 'parking' ? 'A' : poi.type === 'pharmacy' ? '+' : 'S';
     ctx.fillText(letter, x, y + 0.5);
     if (detailed) {
       ctx.font = 'bold 12px Arial';
