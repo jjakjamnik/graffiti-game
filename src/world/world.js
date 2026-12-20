@@ -149,7 +149,8 @@ export function createWorld(scene) {
 
   addBusStop01(scene, colliders, -22, 13.15, Math.PI);
   addKioskRuch01(scene, colliders, 22, 15.0, Math.PI);
-  // Matching shelter on the opposite side of the main street, facing the kiosk.\n  addBusStop01(scene, colliders, 22, -13.15, 0);
+  // Matching shelter on the opposite side of the main street, facing the kiosk.
+  addBusStop01(scene, colliders, 22, -13.15, 0);
 
   // Keep the butcher between the grocery and greengrocer, clear of the north-south road.
   const shops = [
