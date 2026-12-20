@@ -126,10 +126,16 @@ export function createWorld(scene) {
   addBusStop01(scene, colliders, -22, 13.15, Math.PI);
   addKioskRuch01(scene, colliders, 22, 15.0, Math.PI);
 
-  [-48, -24, 0, 24, 48].forEach((sx, index) => {
-    const colors = [0xb7a58a, 0x9caa9a, 0xb5b0a1, 0xa89b8c, 0xb9b39f];
-    const signs = ['SPOŻYWCZY', 'WARZYWA', 'MIĘSNY', 'PRASA', 'USŁUGI'];
-    addShop01(scene, colliders, sx, -72, Math.PI, colors[index], signs[index]);
+  // Keep the butcher between the grocery and greengrocer, clear of the north-south road.
+  const shops = [
+    { x: -48, color: 0xb7a58a, sign: 'SPOŻYWCZY' },
+    { x: -36, color: 0xb5b0a1, sign: 'MIĘSNY' },
+    { x: -24, color: 0x9caa9a, sign: 'WARZYWA' },
+    { x: 24, color: 0xa89b8c, sign: 'PRASA' },
+    { x: 48, color: 0xb9b39f, sign: 'USŁUGI' }
+  ];
+  shops.forEach(({ x, color, sign }) => {
+    addShop01(scene, colliders, x, -72, Math.PI, color, sign);
   });
 
   // Garages remain out of the layout until their access lane is designed.
