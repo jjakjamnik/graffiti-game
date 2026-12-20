@@ -18,6 +18,8 @@ import { addNoticeBoard01 } from '../objects/noticeBoard01.js';
 import { addBench02 } from '../objects/bench02.js';
 import { addClothesline01 } from '../objects/clothesline01.js';
 import { addEuroTower01 } from '../buildings/euroTower01.js';
+import { addPharmacy01 } from '../buildings/pharmacy01.js';
+import { addStreetBin01, addNewspaperStand01, addWoodenCrates01, addBicycleRack01 } from '../objects/streetClutter01.js';
 
 function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, fixedWidth, fixedDepth) {
   const cuts = gapCenters
@@ -171,6 +173,27 @@ export function createWorld(scene) {
   // long high-rise slabs of Świnoujście, with open space between buildings.
   addEuroTower01(scene,colliders,235,152,42,12,0,0xaaa99f,'OSIEDLE EUROPA');
   addEuroTower01(scene,colliders,235,197,42,12,0,0x969b9a,'OSIEDLE EUROPA');
+
+  // Small commercial corner of Osiedle Europa: pharmacy, local shops and RUCH.
+  // Buildings are spaced along the southern edge, not piled into one courtyard.
+  addShop01(scene,colliders,215,112,Math.PI,0xb7ad98,'SPOŻYWCZY');
+  addPharmacy01(scene,colliders,238,112,Math.PI);
+  addShop01(scene,colliders,260,112,Math.PI,0xa9aaa0,'WARZYWA');
+  addKioskRuch01(scene,colliders,184,202,Math.PI/2);
+  addDumpster01(scene,colliders,282,236,Math.PI/2);
+  addPhoneBooth01(scene,colliders,184,153,Math.PI/2);
+
+  // Loose everyday street furniture, deliberately distributed across corners.
+  addStreetBin01(scene,190,137,0);
+  addStreetBin01(scene,260,232,Math.PI/2);
+  addNewspaperStand01(scene,258,119,Math.PI);
+  addWoodenCrates01(scene,224,103,0);
+  addBicycleRack01(scene,246,119,Math.PI/2);
+  addStreetLamp01(scene,180,158);
+  addStreetLamp01(scene,285,218);
+  addStreetLamp01(scene,180,244);
+  addBench02(scene,190,245,Math.PI/2);
+  addBench02(scene,282,145,Math.PI/2);
 
   // A second playground and simple estate furniture in Europa.
   addPlayground01(scene,colliders,218,95);
