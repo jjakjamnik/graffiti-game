@@ -45,6 +45,14 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
     const y = floor * floorHeight;
     box(group, width + 0.12, 0.12, depth + 0.16, 0, y, 0, materials.concrete);
   }
+  // Three full-height vertical expansion/panel joints along each long facade.
+  // These are subtle concrete relief lines, not metal strips.
+  for (const sideZ of [-1, 1]) {
+    for (const seamX of [-15, 0, 15]) {
+      box(group, 0.085, height - 0.65, 0.045, seamX, height / 2, sideZ * (depth / 2 + 0.055), materials.concrete);
+    }
+  }
+
   // Repeat the original 15 m facade module four times along the block.
   for (const moduleCenter of [-22.5, -7.5, 7.5, 22.5]) {
     for (const seamOffset of [-6.9, -3.45, 0, 3.45, 6.9]) {
