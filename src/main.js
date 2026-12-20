@@ -44,11 +44,10 @@ function resize() {
 window.addEventListener('resize', resize);
 
 function resumeGame() {
-  if (!hasStarted) hasStarted = true;
   try {
     const request = renderer.domElement.requestPointerLock();
     if (request && typeof request.catch === 'function') {
-      request.catch(() => showPointerLockMessage());
+      request.catch(showPointerLockMessage);
     }
   } catch {
     showPointerLockMessage();
@@ -56,7 +55,7 @@ function resumeGame() {
 }
 
 function showPointerLockMessage() {
-  status.textContent = 'Przeglądarka zablokowała przejęcie myszy. Zezwól stronie na sterowanie kursorem i kliknij ponownie.';
+  status.textContent = 'Nie udało się przejąć myszy. Sprawdź uprawnienia strony i kliknij „WEJDŹ DO GRY” ponownie.';
   status.classList.add('visible');
 }
 
@@ -84,6 +83,7 @@ document.addEventListener('pointerlockchange', () => {
   const locked = document.pointerLockElement === renderer.domElement;
   player.setEnabled(locked);
   if (locked) {
+    hasStarted = true;
     startScreen.classList.add('hidden');
     pauseScreen.classList.add('hidden');
     status.textContent = 'Eksplorujesz Osiedle Północ';
