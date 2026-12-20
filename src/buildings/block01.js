@@ -49,9 +49,10 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
     box(group, 0.045, height - 0.7, 0.035, seamX, height / 2, depth / 2 + 0.045, materials.facadeAlt);
   }
 
-  // Four rows of upper-floor windows plus a ground-floor row.
+  // Residential windows on the four upper floors. The ground floor
+  // is reserved for four separate stairwell entrances.
   const windowXs = [-5.25, -1.75, 1.75, 5.25];
-  for (let floor = 0; floor < floors; floor++) {
+  for (let floor = 1; floor < floors; floor++) {
     const y = floor * floorHeight + 1.55;
     for (const wx of windowXs) windowUnit(wx, y, depth / 2 + 0.07);
   }
@@ -73,15 +74,38 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
     }
   }
 
-  // Simple recessed-looking entrance, dark door, side glazing and canopy.
+  // Four distinct stairwell entrances along the front facade.
   const entranceZ = depth / 2 + 0.13;
-  box(group, 1.8, 2.35, 0.18, 0, 1.42, entranceZ, materials.frame);
-  box(group, 1.42, 2.12, 0.07, 0, 1.35, entranceZ + 0.12, materials.door);
-  box(group, 0.52, 1.82, 0.045, -0.39, 1.42, entranceZ + 0.17, materials.glassDark);
-  box(group, 0.045, 1.82, 0.04, -0.39, 1.42, entranceZ + 0.2, materials.frame);
-  box(group, 0.07, 0.07, 0.08, 0.48, 1.35, entranceZ + 0.2, materials.concrete);
-  box(group, 2.4, 0.16, 1.05, 0, 2.62, entranceZ + 0.45, materials.darkConcrete);
-  box(group, 2.2, 0.16, 0.7, 0, 0.12, entranceZ + 0.35, materials.concrete);
+  const entranceXs = [-5.4, -1.8, 1.8, 5.4];
+  for (const ex of entranceXs) {
+    box(group, 1.65, 2.35, 0.18, ex, 1.42, entranceZ, materials.frame);
+    box(group, 1.30, 2.12, 0.07, ex, 1.35, entranceZ + 0.12, materials.door);
+    box(group, 0.43, 1.82, 0.045, ex - 0.34, 1.42, entranceZ + 0.17, materials.glassDark);
+    box(group, 0.045, 1.82, 0.04, ex - 0.34, 1.42, entranceZ + 0.2, materials.frame);
+    box(group, 0.07, 0.07, 0.08, ex + 0.43, 1.35, entranceZ + 0.2, materials.concrete);
+    box(group, 2.0, 0.16, 1.05, ex, 2.62, entranceZ + 0.45, materials.darkConcrete);
+    box(group, 1.9, 0.16, 0.7, ex, 0.12, entranceZ + 0.35, materials.concrete);
+  }
+
+  // Two broad concrete lattice panels cast into each short side wall.
+  // Their ribs are concrete, not metal, recalling prefabricated 1990s details.
+  for (const side of [-1, 1]) {
+    const sideX = side * (width / 2 + 0.065);
+    for (const panelZ of [-2.55, 2.55]) {
+      const panelY = 3.95;
+      const panelW = 1.75;
+      const panelH = 1.05;
+      box(group, 0.10, panelH, panelW, sideX, panelY, panelZ, materials.darkConcrete);
+      for (let row = 0; row <= 3; row++) {
+        const yy = panelY - panelH / 2 + row * (panelH / 3);
+        box(group, 0.16, 0.12, panelW, sideX + side * 0.035, yy, panelZ, materials.concrete);
+      }
+      for (let col = 0; col <= 5; col++) {
+        const zz = panelZ - panelW / 2 + col * (panelW / 5);
+        box(group, 0.16, panelH, 0.12, sideX + side * 0.035, panelY, zz, materials.concrete);
+      }
+    }
+  }
 
   // Flat roof with a low parapet and a few ventilation housings.
   box(group, width + 0.35, 0.22, depth + 0.35, 0, height + 0.04, 0, materials.roof);
