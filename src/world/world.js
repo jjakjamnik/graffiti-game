@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import skyUrl from '../../assets/textures/sky.svg';
 import { GAME_CONFIG } from '../config.js';
-import { addGround, addRoad, addGrassPatch, addParkingLane, addSidewalk, addCurb } from './terrain.js';
+import { addGround, addRoad, addGrassPatch, addParkingLane } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
 import { addKioskRuch01 } from '../objects/kioskRuch01.js';
@@ -8,92 +9,78 @@ import { addGaragePlaceholder } from './placeholders.js';
 import { addShop01 } from '../objects/shop01.js';
 import { addPlayground01 } from '../objects/playground01.js';
 
-function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, width, depth) {
-  const cuts = gapCenters.map(c => [c-gapHalfWidth,c+gapHalfWidth]).sort((a,b)=>a[0]-b[0]);
-  let cursor=start;
-  for (const [a,b] of cuts) {
-    if (a>cursor) {
-      const length=a-cursor;
-      const center=(cursor+a)/2;
-      if(axis==='x') fn(center,fixed,width ?? length,depth ?? 2.4);
-      else fn(fixed,center,width ?? 2.4,depth ?? length);
-    }
-    cursor=Math.max(cursor,b);
-  }
-  if(cursor<end) {
-    const length=end-cursor;
-    const center=(cursor+end)/2;
-    if(axis==='x') fn(center,fixed,width ?? length,depth ?? 2.4);
-    else fn(fixed,center,width ?? 2.4,depth ?? length);
-  }
-}
-
 export function createWorld(scene) {
   const colliders = [];
   const size = GAME_CONFIG.world.size;
 
-  // No enclosing sky sphere: a flat sky background cannot appear as a giant dome.
-  scene.background = new THREE.Color(0x9caeb5);
+  const skyTexture = new THREE.TextureLoader().load(skyUrl);
+  skyTexture.colorSpace = THREE.SRGBColorSpace;
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(240, 32, 20),
+    new THREE.MeshBasicMaterial({ map: skyTexture, side: THREE.BackSide, fog: false })
+  );
+  sky.position.y = 5;
+  scene.add(sky);
 
-  const hemi = new THREE.HemisphereLight(0xe5eddf, 0x64645b, 1.8);
+  const hemi = new THREE.HemisphereLight(0xe5eddf, 0x64645b, 2.0);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe4bd, 1.7);
+  const sun = new THREE.DirectionalLight(0xffe4bd, 2.2);
   sun.position.set(-35, 65, 25);
   scene.add(sun);
 
   addGround(scene, size);
+  addRoad(scene, 0, 0, 180, 13);
+  addRoad(scene, 0, 0, 13, 180);
 
-  // Four connected street arms. The asphalt intersections are single, clean overlays.
-  const roadY = 0.006;
-  addRoad(scene, 0, 0, 180, 13, roadY);
-  addRoad(scene, 0, 0, 13, 180, roadY);
-  addRoad(scene, -85, 0, 8, 180, roadY);
-  addRoad(scene, 85, 0, 8, 180, roadY);
-  addRoad(scene, 0, -82, 180, 10, roadY);
+  // Three extra neighborhood streets: two outer north-south roads and one southern cross street.
+  addRoad(scene, -85, 0, 8, 180);
+  addRoad(scene, 85, 0, 8, 180);
+  addRoad(scene, 0, -82, 180, 10);
 
-  // Explicit asphalt junction patches cover every road crossing without sidewalk paint-through.
-  addRoad(scene, 0, 0, 13, 13, 0.009);
-  addRoad(scene, -85, -82, 10, 10, 0.009);
-  addRoad(scene, 85, -82, 10, 10, 0.009);
-  addRoad(scene, 0, -82, 13, 10, 0.009);
+  // Raised junction overlays prevent tiny gaps where road surfaces meet.
+  addRoad(scene, 0, 0, 13, 13, 0.012);
+  addRoad(scene, -85, 0, 8, 13, 0.012);
+  addRoad(scene, 85, 0, 8, 13, 0.012);
+  addRoad(scene, 0, -82, 13, 10, 0.012);
+  addRoad(scene, -85, -82, 8, 10, 0.012);
+  addRoad(scene, 85, -82, 8, 10, 0.012);
 
-  // Central road edges: curb, parking bay, curb, then sidewalk.
-  // Each strip is split at every crossing so it never runs across an intersecting road.
-  const roadLength=180;
-  const centralCuts=[0,-85,85];
-  for (const side of [-1,1]) {
-    const zRoad=side*6.65;
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'x',zRoad,-90,90,centralCuts,6.5,undefined,0.30);
-    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d),'x',side*9.15,-90,90,centralCuts,8.5,undefined,4.4);
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'x',side*11.45,-90,90,centralCuts,10.8,undefined,0.30);
-    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d),'x',side*13.0,-90,90,centralCuts,12.2,undefined,2.7);
-
-    const xRoad=side*6.65;
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'z',xRoad,-90,90,[0,-82],6.5,0.30,undefined);
-    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d),'z',side*9.15,-90,90,[0,-82],8.5,4.4,undefined);
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'z',side*11.45,-90,90,[0,-82],10.8,0.30,undefined);
-    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d),'z',side*13.0,-90,90,[0,-82],12.2,2.7,undefined);
+  for (const side of [-1, 1]) {
+    addParkingLane(scene, 0, side * 9.15, 150, 4.70);
+    addParkingLane(scene, side * 9.15, 0, 4.70, 150);
   }
 
-  // Secondary streets keep simple grass verges rather than crossing the main sidewalks.
   addPlayground01(scene, colliders, 0, 42);
   addGrassPatch(scene, 0, -42, 16, 12);
 
-  const greyFacades = [0x969a9a,0xa1a4a2,0x8e9293,0xa8aaa7,0x999d9e,0xb0b1ad,0x929697,0xa4a7a5,0x8b9091,0x9da09e,0xa9aba8,0x95999a];
-  const blockSpots = [
-    [-48,24,Math.PI],[48,24,Math.PI],[-48,42,Math.PI],[48,42,Math.PI],[-48,60,Math.PI],[48,60,Math.PI],
-    [-48,-24,0],[48,-24,0],[-48,-42,0],[48,-42,0],[-48,-60,0],[48,-60,0]
+  const greyFacades = [
+    0x969a9a, 0xa1a4a2, 0x8e9293, 0xa8aaa7,
+    0x999d9e, 0xb0b1ad, 0x929697, 0xa4a7a5,
+    0x8b9091, 0x9da09e, 0xa9aba8, 0x95999a
   ];
-  blockSpots.forEach(([bx,bz,rotation],index)=>addBlock01(scene,colliders,bx,bz,60,10,rotation,greyFacades[index]));
-
-  addBusStop01(scene,colliders,-22,13.15,Math.PI);
-  addKioskRuch01(scene,colliders,22,15.0,Math.PI);
-
-  [-48,-24,0,24,48].forEach((sx,index)=>{
-    const colors=[0xb7a58a,0x9caa9a,0xb5b0a1,0xa89b8c,0xb9b39f];
-    addShop01(scene,colliders,sx,-72,Math.PI,colors[index],['SPOŻYWCZY','WARZYWA','MIĘSNY','PRASA','USŁUGI'][index]);
+  const blockSpots = [
+    [-48, 24, Math.PI], [48, 24, Math.PI],
+    [-48, 42, Math.PI], [48, 42, Math.PI],
+    [-48, 60, Math.PI], [48, 60, Math.PI],
+    [-48, -24, 0], [48, -24, 0],
+    [-48, -42, 0], [48, -42, 0],
+    [-48, -60, 0], [48, -60, 0]
+  ];
+  blockSpots.forEach(([bx, bz, rotation], index) => {
+    addBlock01(scene, colliders, bx, bz, 60, 10, rotation, greyFacades[index]);
   });
 
-  // Garages temporarily removed from the playable street layout until their access lane is designed.
+  addBusStop01(scene, colliders, -22, 13.15, Math.PI);
+  addKioskRuch01(scene, colliders, 22, 15.0, Math.PI);
+
+  [-48, -24, 0, 24, 48].forEach((sx, index) => {
+    const colors = [0xb7a58a, 0x9caa9a, 0xb5b0a1, 0xa89b8c, 0xb9b39f];
+    addShop01(scene, colliders, sx, -72, Math.PI, colors[index], ['SPOŻYWCZY', 'WARZYWA', 'MIĘSNY', 'PRASA', 'USŁUGI'][index]);
+  });
+
+  addGaragePlaceholder(scene, colliders, -13, 76, 8, 6);
+  addGaragePlaceholder(scene, colliders, 0, 76, 8, 6);
+  addGaragePlaceholder(scene, colliders, 13, 76, 8, 6);
+
   return { colliders };
 }
