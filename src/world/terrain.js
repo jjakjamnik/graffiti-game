@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-function plane(scene, width, depth, color, x, z, y = 0.005) {
+function plane(scene, width, depth, color, x, z, y = 0.005, materialOptions = {}) {
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(width, depth),
-    new THREE.MeshLambertMaterial({ color })
+    new THREE.MeshLambertMaterial({ color, ...materialOptions })
   );
   mesh.rotation.x = -Math.PI / 2;
   mesh.position.set(x, y, z);
@@ -71,4 +71,42 @@ export function addCurb(scene, x, z, width, depth) {
   curb.position.set(x, 0.08, z);
   scene.add(curb);
   return curb;
+}
+
+// Road markings are thin, slightly raised planes to avoid z-fighting.
+export function addRoadMarkings(scene) {
+  const paint = 0xe5e2d5;
+  // Dashed center lines on both streets.
+  for (let p = -70; p <= 70; p += 8) {
+    if (Math.abs(p) < 14) continue; // keep the intersection clear
+    plane(scene, 3.8, 0.13, paint, p, 0, 0.014);
+    plane(scene, 0.13, 3.8, paint, 0, p, 0.014);
+  }
+
+  // Subtle solid edge lines, ending before the crossing streets.
+  for (const side of [-1, 1]) {
+    plane(scene, 150, 0.09, 0xb9b8ae, 0, side * 5.85, 0.013);
+    plane(scene, 0.09, 150, 0xb9b8ae, side * 5.85, 0, 0.013);
+  }
+
+  // Zebra crossings on all four approaches to the central junction.
+  for (const crossX of [-10, 10]) {
+    for (let z = -5.4; z <= 5.4; z += 1.05) {
+      plane(scene, 3.2, 0.58, paint, crossX, z, 0.017);
+    }
+  }
+  for (const crossZ of [-10, 10]) {
+    for (let x = -5.4; x <= 5.4; x += 1.05) {
+      plane(scene, 0.58, 3.2, paint, x, crossZ, 0.017);
+    }
+  }
+
+  // Parking-space separators in the side parking strips.
+  for (let p = -70; p <= 70; p += 6) {
+    if (Math.abs(p) < 14) continue;
+    for (const side of [-1, 1]) {
+      plane(scene, 0.07, 4.15, 0xd0cec2, p, side * 9.15, 0.014);
+      plane(scene, 4.15, 0.07, 0xd0cec2, side * 9.15, p, 0.014);
+    }
+  }
 }
