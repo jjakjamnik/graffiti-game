@@ -103,7 +103,7 @@ function updateJoystick(event) {
   const scale = length > radius ? radius / length : 1;
   const x = dx * scale, y = dy * scale;
   mobileStick.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-  player.setTouchMovement(x / radius, y / radius);
+  player.setTouchMovement(x / radius, -y / radius);
 }
 mobileJoystick.addEventListener('pointerdown', event => { joystickPointer = event.pointerId; mobileJoystick.setPointerCapture(event.pointerId); updateJoystick(event); });
 mobileJoystick.addEventListener('pointermove', event => { if (event.pointerId === joystickPointer) updateJoystick(event); });
@@ -181,6 +181,10 @@ const mapObjects = [
     {x:111,z:-112+i*7.2,w:10,d:7,type:'garage',label:'GARAŻE'},
     {x:149,z:-112+i*7.2,w:10,d:7,type:'garage',label:'GARAŻE'}
   ]).flat(),
+  ...[[-48,165],[48,165],[-48,218],[48,218],[-48,270],[48,270]]
+    .map(([x,z])=>({x,z,w:42,d:10,type:'block',label:'BLOK'})),
+  ...[[257,177],[257,232],[257,287]]
+    .map(([x,z])=>({x,z,w:42,d:12,type:'tower',label:'EUROPA'})),
   {x:-48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
   {x:-36,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
   {x:-24,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
@@ -188,6 +192,8 @@ const mapObjects = [
   {x:48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'}
 ];
 const mapPOI = [
+  {x:218,z:232,type:'playground',label:'PLAC ZABAW EUROPA'},
+  {x:132,z:-174,type:'forest',label:'LAS LIŚCIASTY'},
   {x:155,z:119,type:'market',label:'MARKET'},
   {x:22,z:15,type:'kiosk',label:'RUCH'},
   {x:-22,z:13,type:'bus',label:'PRZYSTANEK'},
@@ -280,7 +286,7 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
   }
 
   for (const b of mapObjects) {
-    ctx.fillStyle = b.type === 'market' ? '#9a7652' : b.type === 'block' ? '#858b87' : b.type === 'garage' ? '#6d7471' : '#a69a82';
+    ctx.fillStyle = b.type === 'market' ? '#9a7652' : b.type === 'block' ? '#858b87' : b.type === 'tower' ? '#747e82' : b.type === 'garage' ? '#6d7471' : '#a69a82';
     ctx.fillRect(px(b.x - b.w / 2), pz(b.z - b.d / 2), px(b.w), px(b.d));
     if (detailed && b.type === 'market') {
       ctx.fillStyle = '#fff0c8';
