@@ -86,7 +86,7 @@ export function createWorld(scene) {
   addRoad(scene, 200, 195, 10, 190, roadY); // 13 Holenderska
   addRoad(scene, 270, 195, 10, 190, roadY); // 14 Duńska
   addRoad(scene, 235, 130, 70, 10, roadY); // 15 Francuska
-  addRoad(scene, 235, 175, 70, 10, roadY); // 16 Norweska
+  addRoad(scene, 200, 175, 140, 10, roadY); // 16 Norweska connects Europa to ul. 20 Kwietnia
   addRoad(scene, 235, 220, 70, 10, roadY); // 17 Szwedzka
   addRoad(scene, 235, 265, 70, 10, roadY); // 18 Czeska
 
@@ -187,6 +187,7 @@ export function createWorld(scene) {
   addStreetSigns01(scene,colliders,270,175,Math.PI,'DUŃSKA','NORWESKA');
   addStreetSigns01(scene,colliders,270,265,Math.PI,'DUŃSKA','CZESKA');
   addStreetSigns01(scene,colliders,200,220,Math.PI,'HOLENDERSKA','SZWEDZKA');
+  addStreetSigns01(scene,colliders,200,175,Math.PI,'20 KWIETNIA','NORWESKA');
 
   // Place the playground in the courtyard behind the western block row, away from the road.
   addPlayground01(scene, colliders, -48, 76);
