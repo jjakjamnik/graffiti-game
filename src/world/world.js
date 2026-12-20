@@ -27,6 +27,14 @@ export function createWorld(scene) {
   addRoad(scene, 85, 0, 8, 180);
   addRoad(scene, 0, -82, 180, 10);
 
+  // Slightly raised asphalt patches keep every crossing visually continuous.
+  addRoad(scene, 0, 0, 13, 13, 0.012);
+  addRoad(scene, -85, 0, 8, 13, 0.012);
+  addRoad(scene, 85, 0, 8, 13, 0.012);
+  addRoad(scene, 0, -82, 13, 10, 0.012);
+  addRoad(scene, -85, -82, 8, 10, 0.012);
+  addRoad(scene, 85, -82, 8, 10, 0.012);
+
   for (const side of [-1, 1]) {
     addParkingLane(scene, 0, side * 9.15, 150, 4.70);
     addParkingLane(scene, side * 9.15, 0, 4.70, 150);
