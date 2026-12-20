@@ -91,15 +91,14 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
   }
 
   // Two modest concrete balconies on each of the four residential floors.
+  // Their walking surface is level with the bottom edge of the balcony doors.
   for (let floor = 1; floor < floors; floor++) {
-    const y = floor * floorHeight + 0.78;
+    const y = floor * floorHeight + 0.185;
     for (const center of moduleCenters) for (const offset of [-5.25, 5.25]) {
       const bx = center + offset;
       const front = depth / 2 + 0.72;
       box(group, 2.45, 0.18, 1.55, bx, y, front, materials.concrete);
       box(group, 2.45, 0.09, 0.08, bx, y + 0.08, front + 0.73, materials.darkConcrete);
-      // Side railings only: the balcony front stays open for the exit.
-      // Each side has a top rail and slim vertical bars running front-to-back.
       // Enclosed balcony railing: both sides and the outer front edge.
       for (const side of [-1, 1]) {
         const railX = bx + side * 1.15;
