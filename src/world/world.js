@@ -8,6 +8,13 @@ import { addShop01 } from '../objects/shop01.js';
 import { addPlayground01 } from '../objects/playground01.js';
 import { addGarage01 } from '../objects/garage01.js';
 import { addSupermarket01 } from '../buildings/supermarket01.js';
+import { addStreetLamp01 } from '../objects/streetLamp01.js';
+import { addPhoneBooth01 } from '../objects/phoneBooth01.js';
+import { addDumpster01 } from '../objects/dumpster01.js';
+import { addStreetSigns01 } from '../objects/streetSigns01.js';
+import { addTree01 } from '../objects/tree01.js';
+import { addFiat126p01 } from '../objects/fiat126p01.js';
+import { addNoticeBoard01 } from '../objects/noticeBoard01.js';
 
 function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, fixedWidth, fixedDepth) {
   const cuts = gapCenters
@@ -171,6 +178,21 @@ export function createWorld(scene) {
     addGarage01(scene, colliders, 111, gz, Math.PI / 2, garageColors[i]);
     addGarage01(scene, colliders, 149, gz, -Math.PI / 2, garageColors[(i + 2) % garageColors.length]);
   }
+  // New late-1990s estate props: lamps, phone booth, communal dumpster,
+  // street plates, trees, a parked Maluch and the wooden notice board.
+  for (const [lx,lz] of [[-70,15.8],[-25,15.8],[25,15.8],[70,15.8],[-70,-15.8],[70,-15.8]]) {
+    addStreetLamp01(scene, colliders, lx, lz);
+  }
+  addPhoneBooth01(scene, colliders, 32, 15.9, Math.PI);
+  addDumpster01(scene, colliders, 63, -70, Math.PI);
+  addStreetSigns01(scene, colliders, 7.7, 15.0, Math.PI, 'PÓŁNOCNA', 'KOLEJOWA');
+  addTree01(scene, colliders, -70, 68, 'birch', 1.0);
+  addTree01(scene, colliders, 70, 68, 'pine', 1.05);
+  addTree01(scene, colliders, -70, -50, 'pine', 0.9);
+  addTree01(scene, colliders, 70, -50, 'birch', 1.0);
+  addFiat126p01(scene, colliders, -25, 9.15, 0, 0xc7a64b);
+  addNoticeBoard01(scene, colliders, 62, -56, Math.PI);
+
   // Supermarket and parking forecourt on the new cross street.
   addSupermarket01(scene, colliders, 155, 119, Math.PI);
   addParkingLane(scene, 155, 105, 42, 7);
