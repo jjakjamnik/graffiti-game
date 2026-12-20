@@ -112,24 +112,40 @@ document.addEventListener('pointerlockerror', () => {
 });
 
 const mapObjects = [
-  {x:-48,z:24,w:60,d:10},{x:48,z:24,w:60,d:10},{x:-48,z:42,w:60,d:10},{x:48,z:42,w:60,d:10},
-  {x:-48,z:60,w:60,d:10},{x:48,z:60,w:60,d:10},{x:-48,z:-24,w:60,d:10},{x:48,z:-24,w:60,d:10},
-  {x:-48,z:-42,w:60,d:10},{x:48,z:-42,w:60,d:10},{x:-48,z:-60,w:60,d:10},{x:48,z:-60,w:60,d:10},
-  {x:155,z:119,w:28,d:18},{x:130,z:-112,w:10,d:7},{x:149,z:-112,w:10,d:7},
-  {x:130,z:-104.8,w:10,d:7},{x:149,z:-104.8,w:10,d:7},{x:130,z:-97.6,w:10,d:7},{x:149,z:-97.6,w:10,d:7},
-  {x:130,z:-90.4,w:10,d:7},{x:149,z:-90.4,w:10,d:7},{x:130,z:-83.2,w:10,d:7},{x:149,z:-83.2,w:10,d:7}
+  ...[[-48,24],[48,24],[-48,42],[48,42],[-48,60],[48,60],[-48,-24],[48,-24],[-48,-42],[48,-42],[-48,-60],[48,-60]]
+    .map(([x,z]) => ({x,z,w:60,d:10,type:'block',label:'BLOK'})),
+  {x:155,z:119,w:28,d:18,type:'market',label:'MARKET'},
+  ...Array.from({length:5},(_,i)=>[
+    {x:111,z:-112+i*7.2,w:10,d:7,type:'garage',label:'GARAŻE'},
+    {x:149,z:-112+i*7.2,w:10,d:7,type:'garage',label:'GARAŻE'}
+  ]).flat(),
+  {x:-48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
+  {x:-36,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
+  {x:-24,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
+  {x:24,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
+  {x:48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'}
+];
+const mapPOI = [
+  {x:155,z:119,type:'market',label:'MARKET'},
+  {x:22,z:15,type:'kiosk',label:'RUCH'},
+  {x:-22,z:13,type:'bus',label:'PRZYSTANEK'},
+  {x:22,z:-13,type:'bus',label:'PRZYSTANEK'},
+  {x:-48,z:76,type:'playground',label:'PLAC ZABAW'},
+  {x:-48,z:-72,type:'shop',label:'SKLEPY'},
+  {x:155,z:105,type:'parking',label:'PARKING'}
 ];
 const streets = [
   {x:0,z:0,w:180,d:13},{x:0,z:0,w:13,d:180},{x:-85,z:0,w:8,d:180},{x:85,z:0,w:8,d:180},
   {x:0,z:-82,w:180,d:10},{x:130,z:0,w:13,d:360},{x:115,z:85,w:100,d:13},{x:107.5,z:-72,w:55,d:8}
 ];
-function drawMap(ctx, size, playerState, rotate) {
+function drawMap(ctx, size, playerState, rotate, detailed = false) {
   const s = size / 360;
   ctx.clearRect(0,0,size,size);
   ctx.fillStyle = '#b7b49f'; ctx.fillRect(0,0,size,size);
   ctx.save();
   ctx.translate(size/2,size/2);
-  if (rotate) ctx.rotate(-playerState.yaw);
+  // GTA-style radar: rotate the world around the player so the direction of travel stays at the top.
+  if (rotate) ctx.rotate(playerState.yaw);
   ctx.translate(-playerState.x*s, playerState.z*s);
   const px = (x) => x*s, pz = (z) => z*s;
   ctx.fillStyle = '#777c78';
@@ -141,29 +157,48 @@ function drawMap(ctx, size, playerState, rotate) {
     }
   }
   ctx.setLineDash([]);
-  ctx.fillStyle = '#8d8e86';
-  for (const b of mapObjects) ctx.fillRect(px(b.x-b.w/2),pz(b.z-b.d/2),px(b.w),px(b.d));
-  ctx.fillStyle = '#d2c8a9';
-  for (const p of [{x:22,z:15},{x:-22,z:13},{x:22,z:-13},{x:-48,z:76},{x:155,z:105}]) ctx.fillRect(px(p.x-2),pz(p.z-1),px(4),px(2));
-  ctx.restore();
-  if (rotate) {
-    ctx.save(); ctx.translate(size/2,size/2); ctx.rotate(-playerState.yaw);
-    ctx.fillStyle='#f0c66f'; ctx.strokeStyle='#282a25'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.moveTo(0,-12); ctx.lineTo(8,9); ctx.lineTo(0,5); ctx.lineTo(-8,9); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-  } else {
-    ctx.save(); ctx.translate(size/2,size/2);
-    ctx.fillStyle='#f0c66f'; ctx.strokeStyle='#282a25'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.arc(0,0,7,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0,-17); ctx.lineTo(-5,-6); ctx.lineTo(5,-6); ctx.closePath(); ctx.fill(); ctx.restore();
+  for (const b of mapObjects) {
+    ctx.fillStyle = b.type === 'market' ? '#9a7652' : b.type === 'block' ? '#858b87' : b.type === 'garage' ? '#6d7471' : '#a69a82';
+    ctx.fillRect(px(b.x-b.w/2),pz(b.z-b.d/2),px(b.w),px(b.d));
+    if (detailed && b.type === 'market') {
+      ctx.fillStyle='#fff0c8'; ctx.font='bold 13px Arial'; ctx.textAlign='center';
+      ctx.fillText('MARKET',px(b.x),pz(b.z)+5);
+    }
   }
+  for (const poi of mapPOI) {
+    const x=px(poi.x), y=pz(poi.z);
+    const r = detailed ? Math.max(7,size/85) : Math.max(4,size/45);
+    ctx.fillStyle = poi.type==='bus' ? '#e5e0d0' : poi.type==='kiosk' ? '#d9b84f' : poi.type==='playground' ? '#78a16e' : poi.type==='market' ? '#d58a45' : '#c9c0a8';
+    ctx.strokeStyle='#30362f'; ctx.lineWidth=Math.max(1,size/380);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#222820'; ctx.font='bold '+(detailed?12:8)+'px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const letter = poi.type==='bus'?'P':poi.type==='kiosk'?'R':poi.type==='market'?'M':poi.type==='playground'?'Z':poi.type==='parking'?'A':'S';
+    ctx.fillText(letter,x,y+0.5);
+    if (detailed) {
+      ctx.font='bold 12px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
+      ctx.lineWidth=3; ctx.strokeStyle='#d5d0bc'; ctx.strokeText(poi.label,x+r+5,y); ctx.fillStyle='#20251f'; ctx.fillText(poi.label,x+r+5,y);
+    }
+  }
+  if (detailed) {
+    for (const b of mapObjects.filter(item=>item.type==='block')) {
+      ctx.fillStyle='#222820'; ctx.font='bold 10px Arial'; ctx.textAlign='center';
+      ctx.fillText('BLOK',px(b.x),pz(b.z)+3);
+    }
+  }
+  ctx.restore();
+  // Player marker is fixed and points north/up on the radar; the map rotates underneath it.
+  ctx.save(); ctx.translate(size/2,size/2);
+  ctx.fillStyle='#f0c66f'; ctx.strokeStyle='#282a25'; ctx.lineWidth=Math.max(1,size/180);
+  ctx.beginPath(); ctx.moveTo(0,-size*0.055); ctx.lineTo(size*0.035,size*0.045); ctx.lineTo(0,size*0.025); ctx.lineTo(-size*0.035,size*0.045); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
 }
 function animate() {
   requestAnimationFrame(animate);
   const delta = Math.min(clock.getDelta(), 0.05);
   player.update(delta);
   const state = player.getMapState();
-  drawMap(miniContext, 220, state, true);
-  if (mapOpen) drawMap(mapContext, 760, state, false);
+  drawMap(miniContext, 220, state, true, false);
+  if (mapOpen) drawMap(mapContext, 760, state, false, true);
   renderer.render(scene, camera);
 }
 animate();
