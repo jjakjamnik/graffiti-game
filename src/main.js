@@ -183,7 +183,7 @@ const mapObjects = [
   ]).flat(),
   ...[[-48,165],[48,165],[-48,218],[48,218],[-48,270],[48,270]]
     .map(([x,z])=>({x,z,w:42,d:10,type:'block',label:'BLOK'})),
-  ...[[257,177],[257,232],[257,287]]
+  ...[[235,152],[235,197]]
     .map(([x,z])=>({x,z,w:42,d:12,type:'tower',label:'EUROPA'})),
   {x:-48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
   {x:-36,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
@@ -192,7 +192,7 @@ const mapObjects = [
   {x:48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'}
 ];
 const mapPOI = [
-  {x:218,z:232,type:'playground',label:'PLAC ZABAW EUROPA'},
+  {x:218,z:95,type:'playground',label:'PLAC ZABAW EUROPA'},
   {x:132,z:-174,type:'forest',label:'LAS LIŚCIASTY'},
   {x:155,z:119,type:'market',label:'MARKET'},
   {x:22,z:15,type:'kiosk',label:'RUCH'},
@@ -215,12 +215,12 @@ const streets = [
   {x:-35,z:222.5,w:10,d:75,number:10,name:'ul. Brzozowa',labelX:-35,labelZ:222},
   {x:47.5,z:250,w:175,d:10,number:11,name:'ul. Sosnowa',labelX:47,labelZ:250},
   {x:85,z:167.5,w:10,d:175,number:12,name:'ul. Kopernika',labelX:85,labelZ:168},
-  {x:232,z:150,w:10,d:220,number:13,name:'ul. Holenderska',labelX:232,labelZ:140},
-  {x:282,z:205,w:10,d:220,number:14,name:'ul. Duńska',labelX:282,labelZ:195},
-  {x:257,z:150,w:110,d:10,number:15,name:'ul. Francuska',labelX:257,labelZ:150},
-  {x:257,z:205,w:110,d:10,number:16,name:'ul. Norweska',labelX:257,labelZ:205},
-  {x:257,z:260,w:110,d:10,number:17,name:'ul. Szwedzka',labelX:257,labelZ:260},
-  {x:307,z:205,w:10,d:220,number:18,name:'ul. Czeska',labelX:307,labelZ:215}
+  {x:200,z:195,w:10,d:190,number:13,name:'ul. Holenderska',labelX:200,labelZ:145},
+  {x:270,z:195,w:10,d:190,number:14,name:'ul. Duńska',labelX:270,labelZ:145},
+  {x:235,z:130,w:70,d:10,number:15,name:'ul. Francuska',labelX:235,labelZ:130},
+  {x:235,z:175,w:70,d:10,number:16,name:'ul. Norweska',labelX:235,labelZ:175},
+  {x:235,z:220,w:70,d:10,number:17,name:'ul. Szwedzka',labelX:235,labelZ:220},
+  {x:235,z:265,w:70,d:10,number:18,name:'ul. Czeska',labelX:235,labelZ:265}
 ];
 function drawMap(ctx, size, playerState, rotate, detailed = false) {
   const s = size / 560;
