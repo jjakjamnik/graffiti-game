@@ -140,57 +140,116 @@ const streets = [
 ];
 function drawMap(ctx, size, playerState, rotate, detailed = false) {
   const s = size / 360;
-  ctx.clearRect(0,0,size,size);
-  ctx.fillStyle = '#b7b49f'; ctx.fillRect(0,0,size,size);
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = '#b7b49f';
+  ctx.fillRect(0, 0, size, size);
   ctx.save();
-  ctx.translate(size/2,size/2);
-  // GTA-style radar: rotate the world around the player so the direction of travel stays at the top.
-  if (rotate) ctx.rotate(playerState.yaw);
-  ctx.translate(-playerState.x*s, playerState.z*s);
-  const px = (x) => x*s, pz = (z) => z*s;
+
+  if (rotate) {
+    // Radar: gracz pozostaje w środku, a świat obraca się przeciwnie do kierunku patrzenia.
+    ctx.translate(size / 2, size / 2);
+    ctx.rotate(-playerState.yaw);
+    ctx.translate(-playerState.x * s, -playerState.z * s);
+  } else {
+    // Pełna mapa ma stały układ całego obszaru od -180 do +180 metrów.
+    ctx.translate(size / 2, size / 2);
+    ctx.translate(180 * s, 180 * s);
+  }
+
+  const px = (x) => x * s;
+  const pz = (z) => z * s;
   ctx.fillStyle = '#777c78';
-  for (const road of streets) ctx.fillRect(px(road.x-road.w/2),pz(road.z-road.d/2),px(road.w),px(road.d));
-  ctx.strokeStyle = '#d5cfb8'; ctx.lineWidth = Math.max(1,size/500);
+  for (const road of streets) {
+    ctx.fillRect(px(road.x - road.w / 2), pz(road.z - road.d / 2), px(road.w), px(road.d));
+  }
+
+  ctx.strokeStyle = '#d5cfb8';
+  ctx.lineWidth = Math.max(1, size / 500);
+  ctx.setLineDash([px(5), px(5)]);
   for (const road of streets) {
     if (road.w > road.d) {
-      ctx.setLineDash([px(5),px(5)]); ctx.beginPath(); ctx.moveTo(px(road.x-road.w/2),pz(road.z)); ctx.lineTo(px(road.x+road.w/2),pz(road.z)); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(px(road.x - road.w / 2), pz(road.z));
+      ctx.lineTo(px(road.x + road.w / 2), pz(road.z));
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(px(road.x), pz(road.z - road.d / 2));
+      ctx.lineTo(px(road.x), pz(road.z + road.d / 2));
+      ctx.stroke();
     }
   }
   ctx.setLineDash([]);
+
   for (const b of mapObjects) {
     ctx.fillStyle = b.type === 'market' ? '#9a7652' : b.type === 'block' ? '#858b87' : b.type === 'garage' ? '#6d7471' : '#a69a82';
-    ctx.fillRect(px(b.x-b.w/2),pz(b.z-b.d/2),px(b.w),px(b.d));
+    ctx.fillRect(px(b.x - b.w / 2), pz(b.z - b.d / 2), px(b.w), px(b.d));
     if (detailed && b.type === 'market') {
-      ctx.fillStyle='#fff0c8'; ctx.font='bold 13px Arial'; ctx.textAlign='center';
-      ctx.fillText('MARKET',px(b.x),pz(b.z)+5);
+      ctx.fillStyle = '#fff0c8';
+      ctx.font = 'bold 13px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('MARKET', px(b.x), pz(b.z) + 5);
     }
   }
+
   for (const poi of mapPOI) {
-    const x=px(poi.x), y=pz(poi.z);
-    const r = detailed ? Math.max(7,size/85) : Math.max(4,size/45);
-    ctx.fillStyle = poi.type==='bus' ? '#e5e0d0' : poi.type==='kiosk' ? '#d9b84f' : poi.type==='playground' ? '#78a16e' : poi.type==='market' ? '#d58a45' : '#c9c0a8';
-    ctx.strokeStyle='#30362f'; ctx.lineWidth=Math.max(1,size/380);
-    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle='#222820'; ctx.font='bold '+(detailed?12:8)+'px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    const letter = poi.type==='bus'?'P':poi.type==='kiosk'?'R':poi.type==='market'?'M':poi.type==='playground'?'Z':poi.type==='parking'?'A':'S';
-    ctx.fillText(letter,x,y+0.5);
+    const x = px(poi.x);
+    const y = pz(poi.z);
+    const r = detailed ? Math.max(7, size / 85) : Math.max(4, size / 45);
+    ctx.fillStyle = poi.type === 'bus' ? '#e5e0d0' : poi.type === 'kiosk' ? '#d9b84f' : poi.type === 'playground' ? '#78a16e' : poi.type === 'market' ? '#d58a45' : '#c9c0a8';
+    ctx.strokeStyle = '#30362f';
+    ctx.lineWidth = Math.max(1, size / 380);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#222820';
+    ctx.font = 'bold ' + (detailed ? 12 : 8) + 'px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const letter = poi.type === 'bus' ? 'P' : poi.type === 'kiosk' ? 'R' : poi.type === 'market' ? 'M' : poi.type === 'playground' ? 'Z' : poi.type === 'parking' ? 'A' : 'S';
+    ctx.fillText(letter, x, y + 0.5);
     if (detailed) {
-      ctx.font='bold 12px Arial'; ctx.textAlign='left'; ctx.textBaseline='middle';
-      ctx.lineWidth=3; ctx.strokeStyle='#d5d0bc'; ctx.strokeText(poi.label,x+r+5,y); ctx.fillStyle='#20251f'; ctx.fillText(poi.label,x+r+5,y);
+      ctx.font = 'bold 12px Arial';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#d5d0bc';
+      ctx.strokeText(poi.label, x + r + 5, y);
+      ctx.fillStyle = '#20251f';
+      ctx.fillText(poi.label, x + r + 5, y);
     }
   }
+
   if (detailed) {
-    for (const b of mapObjects.filter(item=>item.type==='block')) {
-      ctx.fillStyle='#222820'; ctx.font='bold 10px Arial'; ctx.textAlign='center';
-      ctx.fillText('BLOK',px(b.x),pz(b.z)+3);
+    for (const b of mapObjects.filter(item => item.type === 'block')) {
+      ctx.fillStyle = '#222820';
+      ctx.font = 'bold 10px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('BLOK', px(b.x), pz(b.z) + 3);
     }
   }
   ctx.restore();
-  // Player marker is fixed and points north/up on the radar; the map rotates underneath it.
-  ctx.save(); ctx.translate(size/2,size/2);
-  if (!rotate) ctx.rotate(-playerState.yaw);
-  ctx.fillStyle='#f0c66f'; ctx.strokeStyle='#282a25'; ctx.lineWidth=Math.max(1,size/180);
-  ctx.beginPath(); ctx.moveTo(0,-size*0.055); ctx.lineTo(size*0.035,size*0.045); ctx.lineTo(0,size*0.025); ctx.lineTo(-size*0.035,size*0.045); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Wskaźnik gracza: na radarze stale w środku, na mapie miasta w prawdziwej pozycji.
+  ctx.save();
+  if (rotate) {
+    ctx.translate(size / 2, size / 2);
+  } else {
+    ctx.translate(size / 2 + playerState.x * s, size / 2 + playerState.z * s);
+  }
+  ctx.rotate(-playerState.yaw);
+  ctx.fillStyle = '#f0c66f';
+  ctx.strokeStyle = '#282a25';
+  ctx.lineWidth = Math.max(1, size / 180);
+  ctx.beginPath();
+  ctx.moveTo(0, -size * 0.018);
+  ctx.lineTo(size * 0.012, size * 0.014);
+  ctx.lineTo(0, size * 0.008);
+  ctx.lineTo(-size * 0.012, size * 0.014);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
   ctx.restore();
 }
 function animate() {
