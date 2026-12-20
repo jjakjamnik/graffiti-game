@@ -67,9 +67,11 @@ export function createWorld(scene) {
 
   // Eastern extension: connecting avenue, cross street and garage access.
   addRoad(scene, 130, 0, 13, 360, roadY);
-  addRoad(scene, 115, 85, 100, 13, roadY);
+  // Szczecińska runs west to Lipowa and east through the avenue junction.
+  addRoad(scene, 38, 85, 254, 13, roadY);
   addRoad(scene, 107.5, -72, 55, 8, roadY);
   addRoad(scene, 130, 85, 13, 13, 0.009);
+  addRoad(scene, -85, 85, 8, 13, 0.009);
   addRoad(scene, 130, -72, 10, 8, 0.009);
 
   // Dedicated asphalt junction pieces cover seams, never paving over sidewalks.
@@ -81,7 +83,7 @@ export function createWorld(scene) {
   // Road edge layout: asphalt -> curb -> parking bay -> curb -> sidewalk.
   // Every strip is physically split before each intersecting road.
   const horizontalJunctions = [0, -85, 85];
-  const verticalJunctions = [0, -82];
+  const verticalJunctions = [0, -82, 85];
 
   for (const side of [-1, 1]) {
     addStraightSegments(
@@ -127,10 +129,10 @@ export function createWorld(scene) {
     addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'z', 130 + side*11.45, -180, 180, [85], 10.8, 0.30, undefined);
     addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d), 'z', 130 + side*13.0, -180, 180, [85], 12.2, 2.7, undefined);
 
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'x', 85 + side*6.65, 65, 165, [130], 6.5, undefined, 0.30);
-    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d), 'x', 85 + side*9.15, 65, 165, [130], 8.5, undefined, 4.4);
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'x', 85 + side*11.45, 65, 165, [130], 10.8, undefined, 0.30);
-    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d), 'x', 85 + side*13.0, 65, 165, [130], 12.2, undefined, 2.7);
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'x', 85 + side*6.65, -90, 165, [-85,130], 6.5, undefined, 0.30);
+    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d), 'x', 85 + side*9.15, -90, 165, [-85,130], 8.5, undefined, 4.4);
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'x', 85 + side*11.45, -90, 165, [-85,130], 10.8, undefined, 0.30);
+    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d), 'x', 85 + side*13.0, -90, 165, [-85,130], 12.2, undefined, 2.7);
   }
 
   // Place the playground in the courtyard behind the western block row, away from the road.
