@@ -85,8 +85,12 @@ export function addRoadMarkings(scene) {
 
   // Subtle solid edge lines, ending before the crossing streets.
   for (const side of [-1, 1]) {
-    plane(scene, 150, 0.09, 0xb9b8ae, 0, side * 5.85, 0.013);
-    plane(scene, 0.09, 150, 0xb9b8ae, side * 5.85, 0, 0.013);
+    for (const segmentX of [-40.75, 40.75]) {
+      plane(scene, 68.5, 0.09, 0xb9b8ae, segmentX, side * 5.85, 0.013);
+    }
+    for (const segmentZ of [-40.75, 40.75]) {
+      plane(scene, 0.09, 68.5, 0xb9b8ae, side * 5.85, segmentZ, 0.013);
+    }
   }
 
   // Zebra crossings on all four approaches to the central junction.
