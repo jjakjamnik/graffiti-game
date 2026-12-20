@@ -9,9 +9,9 @@ export const GAME_CONFIG = {
   player: {
     eyeHeight: 1.68,
     radius: 0.36,
-    walkSpeed: 4.2,
-    sprintSpeed: 6.8,
-    mouseSensitivity: 0.0022,
+    walkSpeed: 5.2,
+    sprintSpeed: 8.4,
+    mouseSensitivity: 0.0016,
     maxPitch: Math.PI * 0.46
   },
   graphics: {
