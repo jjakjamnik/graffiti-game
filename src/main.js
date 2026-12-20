@@ -45,7 +45,19 @@ window.addEventListener('resize', resize);
 
 function resumeGame() {
   if (!hasStarted) hasStarted = true;
-  renderer.domElement.requestPointerLock();
+  try {
+    const request = renderer.domElement.requestPointerLock();
+    if (request && typeof request.catch === 'function') {
+      request.catch(() => showPointerLockMessage());
+    }
+  } catch {
+    showPointerLockMessage();
+  }
+}
+
+function showPointerLockMessage() {
+  status.textContent = 'Przeglądarka zablokowała przejęcie myszy. Zezwól stronie na sterowanie kursorem i kliknij ponownie.';
+  status.classList.add('visible');
 }
 
 function pauseGame() {
@@ -84,10 +96,7 @@ document.addEventListener('pointerlockchange', () => {
   }
 });
 
-document.addEventListener('pointerlockerror', () => {
-  status.textContent = 'Nie udało się przejąć myszy. Kliknij ponownie.';
-  status.classList.add('visible');
-});
+document.addEventListener('pointerlockerror', showPointerLockMessage);
 
 function animate() {
   requestAnimationFrame(animate);
