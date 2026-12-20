@@ -202,12 +202,22 @@ const streets = [
   {x:-85,z:0,w:8,d:180,number:3,name:'ul. Lipowa',labelX:-85,labelZ:58},
   {x:85,z:0,w:8,d:180,number:4,name:'ul. Jana Matejki',labelX:85,labelZ:58},
   {x:0,z:-82,w:180,d:10,number:5,name:'ul. Akacjowa',labelX:-58,labelZ:-82},
-  {x:130,z:0,w:13,d:360,number:6,name:'ul. 20 Kwietnia',labelX:130,labelZ:150},
+  {x:130,z:0,w:13,d:520,number:6,name:'ul. 20 Kwietnia',labelX:130,labelZ:150},
   {x:38,z:85,w:254,d:13,number:7,name:'ul. Szczecińska',labelX:38,labelZ:85},
-  {x:130,z:-112,w:32,d:65,number:8,name:'ul. Spokojna',labelX:130,labelZ:-112}
+  {x:130,z:-112,w:32,d:65,number:8,name:'ul. Spokojna',labelX:130,labelZ:-112},
+  {x:22.5,z:190,w:215,d:10,number:9,name:'ul. Kasztanowa',labelX:22,labelZ:190},
+  {x:-35,z:222.5,w:10,d:75,number:10,name:'ul. Brzozowa',labelX:-35,labelZ:222},
+  {x:47.5,z:250,w:175,d:10,number:11,name:'ul. Sosnowa',labelX:47,labelZ:250},
+  {x:85,z:167.5,w:10,d:175,number:12,name:'ul. Kopernika',labelX:85,labelZ:168},
+  {x:232,z:150,w:10,d:220,number:13,name:'ul. Holenderska',labelX:232,labelZ:140},
+  {x:282,z:205,w:10,d:220,number:14,name:'ul. Duńska',labelX:282,labelZ:195},
+  {x:257,z:150,w:110,d:10,number:15,name:'ul. Francuska',labelX:257,labelZ:150},
+  {x:257,z:205,w:110,d:10,number:16,name:'ul. Norweska',labelX:257,labelZ:205},
+  {x:257,z:260,w:110,d:10,number:17,name:'ul. Szwedzka',labelX:257,labelZ:260},
+  {x:307,z:205,w:10,d:220,number:18,name:'ul. Czeska',labelX:307,labelZ:215}
 ];
 function drawMap(ctx, size, playerState, rotate, detailed = false) {
-  const s = size / 360;
+  const s = size / 560;
   ctx.clearRect(0, 0, size, size);
   ctx.fillStyle = '#b7b49f';
   ctx.fillRect(0, 0, size, size);
@@ -220,7 +230,7 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
     ctx.translate(-playerState.x * s, -playerState.z * s);
   } else {
     // Pełna mapa ma stały układ całego obszaru od -180 do +180 metrów.
-    ctx.translate(180 * s, 180 * s);
+    ctx.translate(280 * s, 280 * s);
   }
 
   const px = (x) => x * s;
