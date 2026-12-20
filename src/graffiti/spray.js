@@ -49,9 +49,13 @@ export function createSpraySystem(scene, camera, domElement) {
   });
   const marks = [];
   const crosshair = document.querySelector('.crosshair');
+  const STROKE_SPACING = 0.045;
   let enabled = false;
   let spraying = false;
   let sprayClock = 0;
+  let previousPoint = null;
+  let previousNormal = null;
+  let previousObject = null;
 
   function findTarget() {
     camera.updateMatrixWorld();
@@ -65,11 +69,10 @@ export function createSpraySystem(scene, camera, domElement) {
     ) || null;
   }
 
-  function addMark(hit) {
-    const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize();
+  function addMark(point, normal) {
     const mark = new THREE.Mesh(geometry, material);
     mark.userData.isGraffitiMark = true;
-    mark.position.copy(hit.point).addScaledVector(normal, 0.018);
+    mark.position.copy(point).addScaledVector(normal, 0.018);
     const orientation = new THREE.Quaternion().setFromUnitVectors(
       new THREE.Vector3(0, 0, 1),
       normal
@@ -90,6 +93,16 @@ export function createSpraySystem(scene, camera, domElement) {
     }
   }
 
+  function getWorldNormal(hit) {
+    return hit.face.normal.clone().transformDirection(hit.object.matrixWorld).normalize();
+  }
+
+  function resetStroke() {
+    previousPoint = null;
+    previousNormal = null;
+    previousObject = null;
+    sprayClock = 0;
+  }
   function onMouseDown(event) {
     if (event.button !== 0 || !enabled) return;
     event.preventDefault();
@@ -114,12 +127,43 @@ export function createSpraySystem(scene, camera, domElement) {
       crosshair?.classList.toggle('paintable', Boolean(target));
       crosshair?.classList.toggle('spraying', spraying && Boolean(target));
 
-      if (!spraying || !target) return;
+      if (!spraying || !target) {
+        resetStroke();
+        return;
+      }
+
+      const point = target.point.clone();
+      const normal = getWorldNormal(target);
       sprayClock -= delta;
-      if (sprayClock <= 0) {
-        addMark(target);
+
+      if (
+        previousPoint &&
+        previousObject === target.object &&
+        previousNormal.dot(normal) > 0.85
+      ) {
+        const distance = previousPoint.distanceTo(point);
+        if (distance >= STROKE_SPACING) {
+          const steps = Math.ceil(distance / STROKE_SPACING);
+          for (let i = 1; i <= steps; i++) {
+            const t = i / steps;
+            const interpolatedPoint = previousPoint.clone().lerp(point, t);
+            const interpolatedNormal = previousNormal.clone().lerp(normal, t).normalize();
+            addMark(interpolatedPoint, interpolatedNormal);
+          }
+          sprayClock = SPRAY_INTERVAL;
+        } else if (sprayClock <= 0) {
+          // A short stationary spray gradually builds up paint in one spot.
+          addMark(point, normal);
+          sprayClock = SPRAY_INTERVAL;
+        }
+      } else {
+        addMark(point, normal);
         sprayClock = SPRAY_INTERVAL;
       }
+
+      previousPoint = point;
+      previousNormal = normal;
+      previousObject = target.object;
     },
     setEnabled(value) {
       enabled = value;
