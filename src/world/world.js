@@ -1,53 +1,106 @@
 import * as THREE from 'three';
-import skyUrl from '../../assets/textures/sky.svg';
 import { GAME_CONFIG } from '../config.js';
-import { addGround, addRoad, addGrassPatch, addParkingLane } from './terrain.js';
+import { addGround, addRoad, addGrassPatch, addParkingLane, addSidewalk, addCurb } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
 import { addKioskRuch01 } from '../objects/kioskRuch01.js';
-import { addGaragePlaceholder } from './placeholders.js';
 import { addShop01 } from '../objects/shop01.js';
 import { addPlayground01 } from '../objects/playground01.js';
+
+function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, fixedWidth, fixedDepth) {
+  const cuts = gapCenters
+    .map(center => [center - gapHalfWidth, center + gapHalfWidth])
+    .sort((a, b) => a[0] - b[0]);
+
+  let cursor = start;
+  for (const [cutStart, cutEnd] of cuts) {
+    const segmentEnd = Math.min(end, cutStart);
+    if (segmentEnd > cursor) {
+      const length = segmentEnd - cursor;
+      const center = (cursor + segmentEnd) / 2;
+      if (axis === 'x') fn(center, fixed, fixedWidth ?? length, fixedDepth ?? 2.4);
+      else fn(fixed, center, fixedWidth ?? 2.4, fixedDepth ?? length);
+    }
+    cursor = Math.max(cursor, cutEnd);
+    if (cursor >= end) break;
+  }
+
+  if (cursor < end) {
+    const length = end - cursor;
+    const center = (cursor + end) / 2;
+    if (axis === 'x') fn(center, fixed, fixedWidth ?? length, fixedDepth ?? 2.4);
+    else fn(fixed, center, fixedWidth ?? 2.4, fixedDepth ?? length);
+  }
+}
 
 export function createWorld(scene) {
   const colliders = [];
   const size = GAME_CONFIG.world.size;
 
-  const skyTexture = new THREE.TextureLoader().load(skyUrl);
-  skyTexture.colorSpace = THREE.SRGBColorSpace;
-  const sky = new THREE.Mesh(
-    new THREE.SphereGeometry(240, 32, 20),
-    new THREE.MeshBasicMaterial({ map: skyTexture, side: THREE.BackSide, fog: false })
-  );
-  sky.position.y = 5;
-  scene.add(sky);
+  // A plain background avoids the oversized sky sphere that was visible from the street.
+  scene.background = new THREE.Color(0x9caeb5);
 
-  const hemi = new THREE.HemisphereLight(0xe5eddf, 0x64645b, 2.0);
+  const hemi = new THREE.HemisphereLight(0xe5eddf, 0x64645b, 1.8);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe4bd, 2.2);
+  const sun = new THREE.DirectionalLight(0xffe4bd, 1.7);
   sun.position.set(-35, 65, 25);
   scene.add(sun);
 
   addGround(scene, size);
-  addRoad(scene, 0, 0, 180, 13);
-  addRoad(scene, 0, 0, 13, 180);
 
-  // Three extra neighborhood streets: two outer north-south roads and one southern cross street.
-  addRoad(scene, -85, 0, 8, 180);
-  addRoad(scene, 85, 0, 8, 180);
-  addRoad(scene, 0, -82, 180, 10);
+  // Main road cross and the three connecting neighborhood streets.
+  const roadY = 0.006;
+  addRoad(scene, 0, 0, 180, 13, roadY);
+  addRoad(scene, 0, 0, 13, 180, roadY);
+  addRoad(scene, -85, 0, 8, 180, roadY);
+  addRoad(scene, 85, 0, 8, 180, roadY);
+  addRoad(scene, 0, -82, 180, 10, roadY);
 
-  // Raised junction overlays prevent tiny gaps where road surfaces meet.
-  addRoad(scene, 0, 0, 13, 13, 0.012);
-  addRoad(scene, -85, 0, 8, 13, 0.012);
-  addRoad(scene, 85, 0, 8, 13, 0.012);
-  addRoad(scene, 0, -82, 13, 10, 0.012);
-  addRoad(scene, -85, -82, 8, 10, 0.012);
-  addRoad(scene, 85, -82, 8, 10, 0.012);
+  // Dedicated asphalt junction pieces cover seams, never paving over sidewalks.
+  addRoad(scene, 0, 0, 13, 13, 0.009);
+  addRoad(scene, -85, -82, 8, 10, 0.009);
+  addRoad(scene, 85, -82, 8, 10, 0.009);
+  addRoad(scene, 0, -82, 13, 10, 0.009);
+
+  // Road edge layout: asphalt -> curb -> parking bay -> curb -> sidewalk.
+  // Every strip is physically split before each intersecting road.
+  const horizontalJunctions = [0, -85, 85];
+  const verticalJunctions = [0, -82];
 
   for (const side of [-1, 1]) {
-    addParkingLane(scene, 0, side * 9.15, 150, 4.70);
-    addParkingLane(scene, side * 9.15, 0, 4.70, 150);
+    addStraightSegments(
+      (x, z, w, d) => addCurb(scene, x, z, w, d),
+      'x', side * 6.65, -90, 90, horizontalJunctions, 6.5, undefined, 0.30
+    );
+    addStraightSegments(
+      (x, z, w, d) => addParkingLane(scene, x, z, w, d),
+      'x', side * 9.15, -90, 90, horizontalJunctions, 8.5, undefined, 4.4
+    );
+    addStraightSegments(
+      (x, z, w, d) => addCurb(scene, x, z, w, d),
+      'x', side * 11.45, -90, 90, horizontalJunctions, 10.8, undefined, 0.30
+    );
+    addStraightSegments(
+      (x, z, w, d) => addSidewalk(scene, x, z, w, d),
+      'x', side * 13.0, -90, 90, horizontalJunctions, 12.2, undefined, 2.7
+    );
+
+    addStraightSegments(
+      (x, z, w, d) => addCurb(scene, x, z, w, d),
+      'z', side * 6.65, -90, 90, verticalJunctions, 6.5, 0.30, undefined
+    );
+    addStraightSegments(
+      (x, z, w, d) => addParkingLane(scene, x, z, w, d),
+      'z', side * 9.15, -90, 90, verticalJunctions, 8.5, 4.4, undefined
+    );
+    addStraightSegments(
+      (x, z, w, d) => addCurb(scene, x, z, w, d),
+      'z', side * 11.45, -90, 90, verticalJunctions, 10.8, 0.30, undefined
+    );
+    addStraightSegments(
+      (x, z, w, d) => addSidewalk(scene, x, z, w, d),
+      'z', side * 13.0, -90, 90, verticalJunctions, 12.2, 2.7, undefined
+    );
   }
 
   addPlayground01(scene, colliders, 0, 42);
@@ -75,12 +128,10 @@ export function createWorld(scene) {
 
   [-48, -24, 0, 24, 48].forEach((sx, index) => {
     const colors = [0xb7a58a, 0x9caa9a, 0xb5b0a1, 0xa89b8c, 0xb9b39f];
-    addShop01(scene, colliders, sx, -72, Math.PI, colors[index], ['SPOŻYWCZY', 'WARZYWA', 'MIĘSNY', 'PRASA', 'USŁUGI'][index]);
+    const signs = ['SPOŻYWCZY', 'WARZYWA', 'MIĘSNY', 'PRASA', 'USŁUGI'];
+    addShop01(scene, colliders, sx, -72, Math.PI, colors[index], signs[index]);
   });
 
-  addGaragePlaceholder(scene, colliders, -13, 76, 8, 6);
-  addGaragePlaceholder(scene, colliders, 0, 76, 8, 6);
-  addGaragePlaceholder(scene, colliders, 13, 76, 8, 6);
-
+  // Garages remain out of the layout until their access lane is designed.
   return { colliders };
 }
