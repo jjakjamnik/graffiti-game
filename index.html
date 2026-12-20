@@ -4,34 +4,82 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#171b19" />
-    <title>Graffiti Game — Prototyp</title>
+    <title>Graffiti Game — Osiedle Północ</title>
   </head>
   <body>
     <div id="game-root">
       <div id="hud">
         <div class="brand">GRAFFITI <span>GAME</span></div>
-        <div class="location">OSIEDLE PÓŁNOC <span>· PROTOTYP</span></div>
+        <div class="location">OSIEDLE PÓŁNOC <span>· 1998</span></div>
         <div class="crosshair" aria-hidden="true"></div>
-        <div id="hint">WASD / STRZAŁKI — RUCH&nbsp;&nbsp; SHIFT — SPRINT&nbsp;&nbsp; P — PAUZA</div>
+        <div id="hint">WASD / STRZAŁKI — RUCH&nbsp;&nbsp; SHIFT — SPRINT&nbsp;&nbsp; M — MAPA&nbsp;&nbsp; P — PAUZA</div>
+        <canvas id="minimap" width="220" height="220" aria-label="Minimapa"></canvas>
       </div>
-      <div id="start-screen">
-        <div class="start-card">
-          <div class="eyebrow">WERSJA 0.1 · FUNDAMENTY</div>
-          <h1>Osiedle<br /><span>Północ</span></h1>
-          <p>Mały kawałek miasta. Wielki początek.</p>
-          <button id="start-button" type="button">WEJDŹ DO GRY</button>
-          <div class="controls">WASD lub strzałki — poruszanie · Mysz — rozglądanie · SHIFT — sprint · P — pauza</div>
+
+      <section id="start-screen" class="screen">
+        <div class="menu-card">
+          <div class="eyebrow">MIASTO CZEKA · WERSJA ROBOCZA</div>
+          <div class="logo-title">GRAFFITI<br><span>GAME</span></div>
+          <div class="menu-place">OSIEDLE PÓŁNOC <i>—</i> 1998</div>
+          <p class="tagline">To dopiero początek Twojej historii.</p>
+          <nav class="menu-buttons">
+            <button id="start-button" class="primary" type="button">ROZPOCZNIJ GRĘ <b>↗</b></button>
+            <button id="settings-button" type="button">USTAWIENIA</button>
+            <button id="controls-button" type="button">STEROWANIE</button>
+          </nav>
+          <div class="menu-foot">AUTORSKI PROTOTYP · OSIEDLE PÓŁNOC</div>
         </div>
-      </div>
-      <div id="pause-screen" class="hidden">
-        <div class="start-card">
+      </section>
+
+      <section id="settings-screen" class="screen hidden">
+        <div class="menu-card sub-card">
+          <div class="eyebrow">DOSTOSUJ ROZGRYWKĘ</div>
+          <h2>Ustawienia</h2>
+          <label class="setting-row"><span>Czułość myszy</span><strong id="sensitivity-value">0.0016</strong></label>
+          <input id="sensitivity" type="range" min="0.0005" max="0.004" step="0.0001" value="0.0016">
+          <label class="setting-row"><span>Jakość obrazu</span></label>
+          <select id="quality">
+            <option value="1">Wydajność</option>
+            <option value="1.25" selected>Zrównoważona</option>
+            <option value="1.5">Wyższa jakość</option>
+          </select>
+          <button id="settings-back" class="primary" type="button">ZAPISZ I WRÓĆ</button>
+        </div>
+      </section>
+
+      <section id="controls-screen" class="screen hidden">
+        <div class="menu-card sub-card">
+          <div class="eyebrow">PODSTAWOWE KOMENDY</div>
+          <h2>Sterowanie</h2>
+          <div class="key-list">
+            <div><span>Poruszanie się</span><kbd>W A S D</kbd><small>lub strzałki</small></div>
+            <div><span>Rozglądanie</span><kbd>MYSZ</kbd></div>
+            <div><span>Sprint</span><kbd>SHIFT</kbd></div>
+            <div><span>Mapa miasta</span><kbd>M</kbd></div>
+            <div><span>Pauza / wznowienie</span><kbd>P</kbd></div>
+            <div><span>Uwolnij kursor</span><kbd>ESC</kbd></div>
+          </div>
+          <button id="controls-back" class="primary" type="button">WRÓĆ</button>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="menu-card sub-card">
           <div class="eyebrow">GRA WSTRZYMANA</div>
-          <h1>Pauza</h1>
-          <p>Odpocznij chwilę. Osiedle poczeka.</p>
-          <button id="resume-button" type="button">WRÓĆ DO GRY</button>
-          <div class="controls">P — wznów · ESC — zwolnij kursor</div>
+          <h2>Pauza</h2>
+          <p>Osiedle nigdzie nie ucieknie.</p>
+          <button id="resume-button" class="primary" type="button">WRÓĆ DO GRY</button>
+          <button id="pause-controls-button" type="button">STEROWANIE</button>
         </div>
-      </div>
+      </section>
+
+      <section id="map-screen" class="screen hidden map-screen">
+        <div class="map-card">
+          <div class="map-heading"><div><div class="eyebrow">PLAN MIASTA</div><h2>Osiedle Północ</h2></div><div class="map-close">M — ZAMKNIJ</div></div>
+          <canvas id="world-map" width="760" height="760"></canvas>
+          <div class="map-legend"><span><i class="legend-player"></i> TY</span><span><i class="legend-building"></i> BUDYNKI</span><span><i class="legend-road"></i> ULICE</span></div>
+        </div>
+      </section>
       <div id="status" role="status">Ładowanie świata…</div>
     </div>
     <script type="module" src="/src/main.js"></script>
