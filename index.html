@@ -14,6 +14,20 @@
         <div class="crosshair" aria-hidden="true"></div>
         <div id="hint">WASD / STRZAŁKI — RUCH&nbsp;&nbsp; SHIFT — SPRINT&nbsp;&nbsp; LPM — MALUJ&nbsp;&nbsp; P — PAUZA</div>
         <canvas id="minimap" width="440" height="440" aria-label="Minimapa"></canvas>
+        <div id="mobile-look" aria-label="Przeciągnij, aby rozglądać się"></div>
+        <div id="mobile-controls">
+          <div id="mobile-joystick" aria-label="Joystick"><div id="mobile-stick"></div></div>
+          <div id="mobile-top-controls"><button id="mobile-map" type="button">MAPA</button><button id="mobile-pause" type="button">Ⅱ</button></div>
+          <div id="mobile-palette" aria-label="Wybór koloru">
+            <button data-color="0" style="--swatch:#c92f36" aria-label="Czerwony"></button><button data-color="1" style="--swatch:#2878c7" aria-label="Niebieski"></button>
+            <button data-color="2" style="--swatch:#171717" aria-label="Czarny"></button><button data-color="3" style="--swatch:#f0eee6" aria-label="Biały"></button>
+            <button data-color="4" style="--swatch:#319653" aria-label="Zielony"></button><button data-color="5" style="--swatch:#e5c52f" aria-label="Żółty"></button>
+            <button data-color="6" style="--swatch:#884bb5" aria-label="Fioletowy"></button><button data-color="7" style="--swatch:#e77b2d" aria-label="Pomarańczowy"></button>
+          </div>
+          <div id="mobile-size"><button id="mobile-size-down" type="button">−</button><span id="mobile-size-value">100%</span><button id="mobile-size-up" type="button">+</button></div>
+          <button id="mobile-spray" type="button">MALUJ</button>
+        </div>
+        <div id="rotate-notice"><div>↻</div><strong>OBRÓĆ TELEFON</strong><span>Gra działa w poziomie</span></div>
       </div>
 
       <section id="start-screen" class="screen">
@@ -92,6 +106,12 @@
       </section>
       <div id="status" role="status">Ładowanie świata…</div>
     </div>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Osiedle Północ" />
+    <link rel="icon" href="/assets/icons/Gemini_Generated_Image_cb808e070ffb0286.jpeg" />
+    <link rel="apple-touch-icon" href="/assets/icons/Gemini_Generated_Image_cb808e070ffb0286.jpeg" />
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
