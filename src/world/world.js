@@ -103,7 +103,8 @@ export function createWorld(scene) {
     );
   }
 
-  addPlayground01(scene, colliders, 0, 42);
+  // Place the playground in the courtyard behind the western block row, away from the road.
+  addPlayground01(scene, colliders, -48, 76);
   addGrassPatch(scene, 0, -42, 16, 12);
 
   const greyFacades = [
