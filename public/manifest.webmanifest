@@ -11,7 +11,7 @@
   "icons": [
     {
       "src": "/graffiti-game/assets/icons/Gemini_Generated_Image_cb808e070ffb0286.jpeg",
-      "sizes": "any",
+      "sizes": "1024x1024",
       "type": "image/jpeg",
       "purpose": "any"
     }
