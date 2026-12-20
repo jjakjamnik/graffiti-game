@@ -22,7 +22,7 @@ const showScreen = (name) => Object.entries(screens).forEach(([key, element]) =>
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(GAME_CONFIG.world.background);
 scene.fog = new THREE.Fog(GAME_CONFIG.world.background, GAME_CONFIG.world.fogNear, GAME_CONFIG.world.fogFar);
-const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 260);
+const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 420);
 camera.position.set(0, GAME_CONFIG.player.eyeHeight, 18);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, GAME_CONFIG.graphics.pixelRatioLimit));
@@ -182,7 +182,7 @@ const mapObjects = [
     {x:149,z:-112+i*7.2,w:10,d:7,type:'garage',label:'GARAŻE'}
   ]).flat(),
   ...[[-48,165],[48,165],[-48,218],[48,218],[-48,270],[48,270]]
-    .map(([x,z])=>({x,z,w:42,d:10,type:'block',label:'BLOK'})),
+    .map(([x,z])=>({x,z,w:60,d:10,type:'block',label:'BLOK'})),
   ...[[235,152],[235,197]]
     .map(([x,z])=>({x,z,w:42,d:12,type:'tower',label:'EUROPA'})),
   {x:-48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
