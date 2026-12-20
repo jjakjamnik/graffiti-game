@@ -11,8 +11,14 @@ export function createPlayerController(camera, domElement, colliders, config) {
   let yaw = 0;
   let pitch = 0;
 
+  const movementKeys = [
+    'KeyW', 'KeyA', 'KeyS', 'KeyD',
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    'ShiftLeft', 'ShiftRight'
+  ];
+
   const keyDown = (event) => {
-    if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight'].includes(event.code)) {
+    if (movementKeys.includes(event.code)) {
       event.preventDefault();
       keys.add(event.code);
     }
@@ -51,10 +57,10 @@ export function createPlayerController(camera, domElement, colliders, config) {
     right.set(Math.cos(yaw), 0, -Math.sin(yaw));
     move.set(0, 0, 0);
 
-    if (keys.has('KeyW')) move.add(forward);
-    if (keys.has('KeyS')) move.sub(forward);
-    if (keys.has('KeyD')) move.add(right);
-    if (keys.has('KeyA')) move.sub(right);
+    if (keys.has('KeyW') || keys.has('ArrowUp')) move.add(forward);
+    if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(forward);
+    if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
 
     if (move.lengthSq() > 0) move.normalize();
     const sprinting = keys.has('ShiftLeft') || keys.has('ShiftRight');
@@ -64,7 +70,6 @@ export function createPlayerController(camera, domElement, colliders, config) {
     const nextX = playerPosition.x + velocity.x;
     const nextZ = playerPosition.z + velocity.z;
 
-    // Separate axis checks allow sliding along walls instead of sticking.
     if (!collidesAt(nextX, playerPosition.z)) playerPosition.x = nextX;
     if (!collidesAt(playerPosition.x, nextZ)) playerPosition.z = nextZ;
 
