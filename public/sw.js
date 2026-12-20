@@ -1,4 +1,4 @@
-const CACHE='osiedle-polnoc-v1';
+const CACHE='osiedle-polnoc-v2';
 const BASE='/graffiti-game/';
 const CORE=[BASE,BASE+'index.html',BASE+'manifest.webmanifest'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));self.skipWaiting();});
