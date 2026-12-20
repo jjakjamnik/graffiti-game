@@ -45,22 +45,29 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
     const y = floor * floorHeight;
     box(group, width + 0.12, 0.12, depth + 0.16, 0, y, 0, materials.concrete);
   }
-  for (const seamX of [-6.9, -3.45, 0, 3.45, 6.9]) {
-    box(group, 0.045, height - 0.7, 0.035, seamX, height / 2, depth / 2 + 0.045, materials.facadeAlt);
+  // Repeat the original 15 m facade module four times along the block.
+  for (const moduleCenter of [-22.5, -7.5, 7.5, 22.5]) {
+    for (const seamOffset of [-6.9, -3.45, 0, 3.45, 6.9]) {
+      box(group, 0.045, height - 0.7, 0.035, moduleCenter + seamOffset, height / 2, depth / 2 + 0.045, materials.facadeAlt);
+    }
   }
 
   // Residential windows on the four upper floors. The ground floor
   // is reserved for four separate stairwell entrances.
-  const windowXs = [-5.25, -1.75, 1.75, 5.25];
+  const moduleCenters = [-22.5, -7.5, 7.5, 22.5];
+  const windowOffsets = [-5.25, -1.75, 1.75, 5.25];
   for (let floor = 1; floor < floors; floor++) {
     const y = floor * floorHeight + 1.55;
-    for (const wx of windowXs) windowUnit(wx, y, depth / 2 + 0.07);
+    for (const center of moduleCenters) {
+      for (const offset of windowOffsets) windowUnit(center + offset, y, depth / 2 + 0.07);
+    }
   }
 
   // Two modest concrete balconies on each of the four residential floors.
   for (let floor = 1; floor < floors; floor++) {
     const y = floor * floorHeight + 0.78;
-    for (const bx of [-5.25, 5.25]) {
+    for (const center of moduleCenters) for (const offset of [-5.25, 5.25]) {
+      const bx = center + offset;
       const front = depth / 2 + 0.72;
       box(group, 2.45, 0.18, 1.55, bx, y, front, materials.concrete);
       box(group, 2.45, 0.09, 0.08, bx, y + 0.08, front + 0.73, materials.darkConcrete);
@@ -76,7 +83,7 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
 
   // Four distinct stairwell entrances along the front facade.
   const entranceZ = depth / 2 + 0.13;
-  const entranceXs = [-5.4, -1.8, 1.8, 5.4];
+  const entranceXs = [-22.5, -7.5, 7.5, 22.5];
   for (const ex of entranceXs) {
     box(group, 1.65, 2.35, 0.18, ex, 1.42, entranceZ, materials.frame);
     box(group, 1.30, 2.12, 0.07, ex, 1.35, entranceZ + 0.12, materials.door);
@@ -113,7 +120,7 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
   box(group, width + 0.2, 0.55, 0.22, 0, height + 0.36, -depth / 2 + 0.08, materials.concrete);
   box(group, 0.22, 0.55, depth, -width / 2 + 0.08, height + 0.36, 0, materials.concrete);
   box(group, 0.22, 0.55, depth, width / 2 - 0.08, height + 0.36, 0, materials.concrete);
-  for (const [vx, vz] of [[-4.8, -2.7], [4.5, -2.4], [0, -3.1]]) {
+  for (const [vx, vz] of [-22.5, -7.5, 7.5, 22.5].map((cx, i) => [cx, -2.7 + (i % 2) * 0.5])) {
     box(group, 0.85, 0.85, 0.85, vx, height + 0.55, vz, materials.roof);
     box(group, 0.95, 0.12, 0.95, vx, height + 1.02, vz, materials.darkConcrete);
   }
