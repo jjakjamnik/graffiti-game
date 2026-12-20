@@ -48,10 +48,10 @@ export function createWorld(scene) {
 
   // Four blocks arranged in two rows, their 60 m long facades parallel
   // to the east-west street. Front entrances face the street.
-  addBlock01(scene, colliders, -36, 24, 60, 10, Math.PI);
-  addBlock01(scene, colliders, 36, 24, 60, 10, Math.PI);
-  addBlock01(scene, colliders, -36, -24, 60, 10, 0);
-  addBlock01(scene, colliders, 36, -24, 60, 10, 0);
+  addBlock01(scene, colliders, -48, 24, 60, 10, Math.PI);
+  addBlock01(scene, colliders, 48, 24, 60, 10, Math.PI);
+  addBlock01(scene, colliders, -48, -24, 60, 10, 0);
+  addBlock01(scene, colliders, 48, -24, 60, 10, 0);
 
   addGaragePlaceholder(scene, colliders, 20, -38, 8, 6);
   addGaragePlaceholder(scene, colliders, 30, -38, 8, 6);
