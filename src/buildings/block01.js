@@ -81,6 +81,7 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
       box(group, 2.45, 0.09, 0.08, bx, y + 0.08, front + 0.73, materials.darkConcrete);
       // Side railings only: the balcony front stays open for the exit.
       // Each side has a top rail and slim vertical bars running front-to-back.
+      // Enclosed balcony railing: both sides and the outer front edge.
       for (const side of [-1, 1]) {
         const railX = bx + side * 1.15;
         box(group, 0.07, 0.07, 1.48, railX, y + 1.0, front, materials.metal);
@@ -88,6 +89,11 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
           const railZ = front - 0.68 + post * 0.45;
           box(group, 0.055, 0.92, 0.055, railX, y + 0.54, railZ, materials.metal);
         }
+      }
+      const outerEdge = front + 0.73;
+      box(group, 2.38, 0.07, 0.07, bx, y + 1.0, outerEdge, materials.metal);
+      for (let post = -2; post <= 2; post++) {
+        box(group, 0.055, 0.92, 0.055, bx + post * 0.47, y + 0.54, outerEdge, materials.metal);
       }
     }
   }
