@@ -3,8 +3,10 @@ import * as THREE from 'three';
 // Small late-1990s Polish RUCH kiosk with a glazed sales counter.
 export function addKioskRuch01(scene, colliders, x, z, rotation = 0) {
   const group = new THREE.Group();
-  const cream = new THREE.MeshLambertMaterial({ color: 0xd8d0b8 });
-  const red = new THREE.MeshLambertMaterial({ color: 0xb51f27 });
+  const cream = new THREE.MeshLambertMaterial({ color: 0xd8d2bd });
+  const green = new THREE.MeshLambertMaterial({ color: 0x075b3b });
+  const yellow = new THREE.MeshLambertMaterial({ color: 0xe9c52a });
+  
   const dark = new THREE.MeshLambertMaterial({ color: 0x514b40 });
   const glass = new THREE.MeshLambertMaterial({
     color: 0xc9e0dc, transparent: true, opacity: 0.38, side: THREE.DoubleSide
@@ -20,14 +22,20 @@ export function addKioskRuch01(scene, colliders, x, z, rotation = 0) {
   // Compact 3.4 x 2.6 m kiosk body, with a low concrete plinth.
   box(3.55, 0.18, 2.75, 0, 0.09, 0, dark);
   box(3.35, 2.35, 2.55, 0, 1.34, 0, cream);
-  box(3.65, 0.18, 2.85, 0, 2.58, 0, red);
+  box(3.65, 0.18, 2.85, 0, 2.58, 0, green);
+  // Traditional RUCH green lower panels and yellow trim.
+  box(3.38, 0.88, 0.055, 0, 0.67, 1.285, green);
+  box(3.38, 0.88, 0.055, 0, 0.67, -1.285, green);
+  box(0.055, 0.88, 2.50, -1.68, 0.67, 0, green);
+  box(0.055, 0.88, 2.50, 1.68, 0.67, 0, green);
+  box(3.62, 0.12, 2.82, 0, 2.43, 0, yellow);
 
   // Front service window and lower counter.
   box(2.35, 0.95, 0.045, 0, 1.72, 1.29, glass);
-  box(2.55, 0.12, 0.24, 0, 1.18, 1.38, red);
-  box(2.55, 0.10, 0.08, 0, 2.23, 1.34, red);
+  box(2.55, 0.12, 0.24, 0, 1.18, 1.38, yellow);
+  box(2.55, 0.10, 0.08, 0, 2.23, 1.34, yellow);
   for (const px of [-1.22, 1.22]) {
-    box(0.10, 1.08, 0.08, px, 1.70, 1.34, red);
+    box(0.10, 1.08, 0.08, px, 1.70, 1.34, yellow);
   }
 
   // Side windows.
@@ -51,13 +59,19 @@ export function addKioskRuch01(scene, colliders, x, z, rotation = 0) {
   signCanvas.width = 512;
   signCanvas.height = 128;
   const ctx = signCanvas.getContext('2d');
-  ctx.fillStyle = '#f2eee2';
+  ctx.fillStyle = '#075b3b';
   ctx.fillRect(0, 0, 512, 128);
-  ctx.fillStyle = '#bd1e2d';
+  ctx.fillStyle = '#f2cf32';
+  ctx.beginPath();
+  ctx.ellipse(145, 64, 46, 34, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#075b3b';
+  for (let i = 0; i < 5; i++) ctx.fillRect(105, 39 + i * 12, 80, 5);
+  ctx.fillStyle = '#f2cf32';
   ctx.font = 'bold 88px Arial';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('RUCH', 256, 66);
+  ctx.fillText('RUCH', 340, 66);
   const signTexture = new THREE.CanvasTexture(signCanvas);
   signTexture.colorSpace = THREE.SRGBColorSpace;
   const fascia = new THREE.Mesh(
@@ -68,7 +82,7 @@ export function addKioskRuch01(scene, colliders, x, z, rotation = 0) {
   group.add(fascia);
 
   // A narrow rear service door.
-  box(0.78, 1.9, 0.06, 0, 1.12, -1.29, dark);
+  box(0.78, 1.9, 0.06, 0, 1.12, -1.29, green);
 
   group.position.set(x, 0, z);
   group.rotation.y = rotation;
