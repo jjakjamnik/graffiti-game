@@ -5,6 +5,8 @@ import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
 import { addKioskRuch01 } from '../objects/kioskRuch01.js';
 import { addGaragePlaceholder } from './placeholders.js';
+import { addShop01 } from '../objects/shop01.js';
+import { addPlayground01 } from '../objects/playground01.js';
 
 export function createWorld(scene) {
   const colliders = [];
@@ -20,12 +22,17 @@ export function createWorld(scene) {
   addRoad(scene, 0, 0, 150, 13);
   addRoad(scene, 0, 0, 13, 150);
 
+  // Three extra neighborhood streets: two outer north-south roads and one southern cross street.
+  addRoad(scene, -85, 0, 8, 150);
+  addRoad(scene, 85, 0, 8, 150);
+  addRoad(scene, 0, -82, 150, 10);
+
   for (const side of [-1, 1]) {
     addParkingLane(scene, 0, side * 9.15, 150, 4.70);
     addParkingLane(scene, side * 9.15, 0, 4.70, 150);
   }
 
-  addGrassPatch(scene, 0, 42, 16, 12);
+  addPlayground01(scene, colliders, 0, 42);
   addGrassPatch(scene, 0, -42, 16, 12);
 
   const greyFacades = [
@@ -49,6 +56,12 @@ export function createWorld(scene) {
 
   // RUCH kiosk on the opposite side of the main street, facing the road.
   addKioskRuch01(scene, colliders, 22, 15.0, Math.PI);
+
+  // A row of small late-1990s neighborhood shops facing the southern street.
+  [-48, -24, 0, 24, 48].forEach((sx, index) => {
+    const colors = [0xb7a58a, 0x9caa9a, 0xb5b0a1, 0xa89b8c, 0xb9b39f];
+    addShop01(scene, colliders, sx, -72, Math.PI, colors[index], ['SPOŻYWCZY', 'WARZYWA', 'MIĘSNY', 'PRASA', 'USŁUGI'][index]);
+  });
 
   // Three simple garages beyond the northern row.
   addGaragePlaceholder(scene, colliders, -13, 76, 8, 6);
