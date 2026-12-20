@@ -49,6 +49,11 @@ input[type=range] { width:100%; accent-color:#c8a86d; margin:8px 0 24px; }
 .map-legend span { display:flex; align-items:center; gap:7px; }
 .map-legend i { width:10px; height:10px; display:inline-block; }
 .legend-player { background:#f0c66f; border-radius:50%; }
+.legend-block { background:#858b87; }
+.legend-market { background:#d58a45; }
+.legend-bus { background:#e5e0d0; border:1px solid #30362f; border-radius:50%; }
+.legend-kiosk { background:#d9b84f; border-radius:50%; }
+.legend-shop { background:#c9c0a8; }
 .legend-building { background:#8d8e86; }
 .legend-road { background:#777c78; }
 @media(max-width:600px) {
