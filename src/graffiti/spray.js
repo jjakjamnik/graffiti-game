@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
 const SPRAY_COLOR = '#c92f36';
-const MAX_MARKS = 700;
-const SPRAY_INTERVAL = 0.04;
+const MAX_MARKS = 5000;
+const SPRAY_INTERVAL = 0.12;
 const MAX_DISTANCE = 4.5;
 
 function makeSprayTexture() {
