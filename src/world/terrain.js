@@ -39,6 +39,13 @@ export function addRoad(scene, x, z, width, depth, y = 0.005) {
   return plane(scene, width, depth, new THREE.MeshLambertMaterial({ map: texture }), x, z, y);
 }
 
+export function addSidewalk(scene, x, z, width, depth) {
+  const texture = sidewalkTexture.clone();
+  texture.repeat.set(Math.max(1, width / 4), Math.max(1, depth / 2));
+  texture.needsUpdate = true;
+  return plane(scene, width, depth, new THREE.MeshLambertMaterial({ map: texture }), x, z, 0.016);
+}
+
 export function addParkingLane(scene, x, z, width, depth) {
   const texture = sidewalkTexture.clone();
   texture.repeat.set(Math.max(1, width / 4), Math.max(1, depth / 2));

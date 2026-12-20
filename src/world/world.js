@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import skyUrl from '../../assets/textures/sky.svg';
 import { GAME_CONFIG } from '../config.js';
-import { addGround, addRoad, addGrassPatch, addParkingLane } from './terrain.js';
+import { addGround, addRoad, addGrassPatch, addParkingLane, addSidewalk, addCurb } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
 import { addKioskRuch01 } from '../objects/kioskRuch01.js';
@@ -46,8 +46,15 @@ export function createWorld(scene) {
   addRoad(scene, 85, -82, 8, 10, 0.012);
 
   for (const side of [-1, 1]) {
+    addCurb(scene, 0, side * 6.65, 150, 0.30);
     addParkingLane(scene, 0, side * 9.15, 150, 4.70);
+    addCurb(scene, 0, side * 11.65, 150, 0.30);
+    addSidewalk(scene, 0, side * 13.15, 150, 2.40);
+
+    addCurb(scene, side * 6.65, 0, 0.30, 150);
     addParkingLane(scene, side * 9.15, 0, 4.70, 150);
+    addCurb(scene, side * 11.65, 0, 0.30, 150);
+    addSidewalk(scene, side * 13.15, 0, 2.40, 150);
   }
 
   addPlayground01(scene, colliders, 0, 42);
