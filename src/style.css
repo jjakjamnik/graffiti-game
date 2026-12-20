@@ -8,7 +8,9 @@ canvas { display:block; }
 .brand span { color:#c8a86d; }
 .location { position:absolute; top:48px; left:25px; color:#f1eee5; font-size:10px; letter-spacing:2px; text-shadow:0 2px 8px #000; }
 .location span { color:#d7d0bd; opacity:.8; }
-.crosshair { position:absolute; left:50%; top:50%; width:5px; height:5px; border:1px solid #fff; border-radius:50%; transform:translate(-50%,-50%); opacity:.8; }
+.crosshair { position:absolute; left:50%; top:50%; width:5px; height:5px; border:1px solid #fff; border-radius:50%; transform:translate(-50%,-50%); opacity:.8; transition:width .08s,height .08s,border-color .08s,box-shadow .08s; }
+.crosshair.paintable { width:9px; height:9px; border-color:#e4b46c; box-shadow:0 0 7px #e4b46c99; }
+.crosshair.spraying { width:12px; height:12px; border-color:#e34b50; box-shadow:0 0 9px #e34b50cc; }
 #hint { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); color:#fff; font-size:11px; letter-spacing:1px; white-space:nowrap; text-shadow:0 2px 5px #000; }
 #minimap { position:absolute; left:22px; bottom:22px; width:min(300px, calc(100vw - 32px)); height:auto; aspect-ratio:1; border:3px solid #e4dcc7; border-radius:50%; box-shadow:0 4px 18px #0009; background:#b7b49f; }
 .screen { position:fixed; inset:0; z-index:5; display:grid; place-items:center; padding:22px; background:linear-gradient(125deg,#101713ed,#1c241dd9); backdrop-filter:blur(5px); }
