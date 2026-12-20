@@ -2,15 +2,15 @@ import * as THREE from 'three';
 
 // Reusable low-poly model: Polish five-storey prefabricated residential block.
 // Local front facade faces +Z; rotation lets each instance face its street.
-export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotation = 0) {
+export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotation = 0, facadeColor = 0x9b9d9b) {
   const group = new THREE.Group();
   const floorHeight = 2.8;
   const floors = 5; // ground floor + four residential floors
   const height = floorHeight * floors;
 
   const materials = {
-    facade: new THREE.MeshLambertMaterial({ color: 0xb9b09e }),
-    facadeAlt: new THREE.MeshLambertMaterial({ color: 0xc6bdab }),
+    facade: new THREE.MeshLambertMaterial({ color: facadeColor }),
+    facadeAlt: new THREE.MeshLambertMaterial({ color: 0xb3b5b2 }),
     base: new THREE.MeshLambertMaterial({ color: 0x777a73 }),
     concrete: new THREE.MeshLambertMaterial({ color: 0xaaa99e }),
     darkConcrete: new THREE.MeshLambertMaterial({ color: 0x777b78 }),
@@ -103,16 +103,16 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
       // Enclosed balcony railing: both sides and the outer front edge.
       for (const side of [-1, 1]) {
         const railX = bx + side * 1.15;
-        box(group, 0.07, 0.07, 1.48, railX, y + 0.82, front, materials.metal);
+        box(group, 0.07, 0.07, 1.48, railX, y + 0.60, front, materials.metal);
         for (let post = 0; post <= 3; post++) {
           const railZ = front - 0.68 + post * 0.45;
-          box(group, 0.055, 0.72, 0.055, railX, y + 0.45, railZ, materials.metal);
+          box(group, 0.055, 0.54, 0.055, railX, y + 0.32, railZ, materials.metal);
         }
       }
       const outerEdge = front + 0.73;
-      box(group, 2.38, 0.07, 0.07, bx, y + 0.82, outerEdge, materials.metal);
+      box(group, 2.38, 0.07, 0.07, bx, y + 0.60, outerEdge, materials.metal);
       for (let post = -2; post <= 2; post++) {
-        box(group, 0.055, 0.72, 0.055, bx + post * 0.47, y + 0.45, outerEdge, materials.metal);
+        box(group, 0.055, 0.54, 0.055, bx + post * 0.47, y + 0.32, outerEdge, materials.metal);
       }
     }
   }
