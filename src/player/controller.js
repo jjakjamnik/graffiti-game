@@ -14,17 +14,9 @@ export function createPlayerController(camera, domElement, colliders, config) {
   let targetYaw = 0;
   let targetPitch = 0;
 
-  const movementKeys = [
-    'KeyW', 'KeyA', 'KeyS', 'KeyD',
-    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    'ShiftLeft', 'ShiftRight'
-  ];
-
+  const movementKeys = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
   const keyDown = (event) => {
-    if (movementKeys.includes(event.code)) {
-      event.preventDefault();
-      keys.add(event.code);
-    }
+    if (movementKeys.includes(event.code)) { event.preventDefault(); keys.add(event.code); }
   };
   const keyUp = (event) => keys.delete(event.code);
   const mouseMove = (event) => {
@@ -42,62 +34,45 @@ export function createPlayerController(camera, domElement, colliders, config) {
   function collidesAt(x, z) {
     const r = config.radius;
     for (const box of colliders) {
-      if (
-        x + r > box.min.x && x - r < box.max.x &&
-        z + r > box.min.z && z - r < box.max.z
-      ) return true;
+      if (x + r > box.min.x && x - r < box.max.x && z + r > box.min.z && z - r < box.max.z) return true;
     }
     return false;
   }
 
   function update(delta) {
     if (!enabled) return;
-
     const lookBlend = 1 - Math.exp(-(config.lookSmoothing ?? 24) * delta);
     yaw += (targetYaw - yaw) * lookBlend;
     pitch += (targetPitch - pitch) * lookBlend;
     camera.rotation.order = 'YXZ';
     camera.rotation.y = yaw;
     camera.rotation.x = pitch;
-
     forward.set(-Math.sin(yaw), 0, -Math.cos(yaw));
     right.set(Math.cos(yaw), 0, -Math.sin(yaw));
     move.set(0, 0, 0);
-
     if (keys.has('KeyW') || keys.has('ArrowUp')) move.add(forward);
     if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(forward);
     if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
     if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
-
     if (move.lengthSq() > 0) move.normalize();
     const sprinting = keys.has('ShiftLeft') || keys.has('ShiftRight');
-    const speed = sprinting ? config.sprintSpeed : config.walkSpeed;
-    targetVelocity.copy(move).multiplyScalar(speed);
-
+    targetVelocity.copy(move).multiplyScalar(sprinting ? config.sprintSpeed : config.walkSpeed);
     const movementBlend = 1 - Math.exp(-(config.movementSmoothing ?? 14) * delta);
     velocity.lerp(targetVelocity, movementBlend);
-
     const nextX = playerPosition.x + velocity.x * delta;
     const nextZ = playerPosition.z + velocity.z * delta;
-
-    if (!collidesAt(nextX, playerPosition.z)) playerPosition.x = nextX;
-    else velocity.x = 0;
-
-    if (!collidesAt(playerPosition.x, nextZ)) playerPosition.z = nextZ;
-    else velocity.z = 0;
-
+    if (!collidesAt(nextX, playerPosition.z)) playerPosition.x = nextX; else velocity.x = 0;
+    if (!collidesAt(playerPosition.x, nextZ)) playerPosition.z = nextZ; else velocity.z = 0;
     camera.position.copy(playerPosition);
   }
 
   return {
     update,
+    getMapState() { return { x: playerPosition.x, z: playerPosition.z, yaw }; },
+    setMouseSensitivity(value) { config.mouseSensitivity = value; },
     setEnabled(value) {
       enabled = value;
-      if (!value) {
-        keys.clear();
-        velocity.set(0, 0, 0);
-        targetVelocity.set(0, 0, 0);
-      }
+      if (!value) { keys.clear(); velocity.set(0,0,0); targetVelocity.set(0,0,0); }
     },
     dispose() {
       window.removeEventListener('keydown', keyDown);
