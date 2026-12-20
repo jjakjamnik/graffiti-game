@@ -36,6 +36,15 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
     box(group, w - 0.16, 0.055, 0.035, px, py, pz + 0.11, materials.frame);
   }
 
+  function balconyDoor(px, py, pz, w = 1.35, h = 2.15) {
+    // Tall glazed balcony exit instead of an ordinary window.
+    box(group, w, h, 0.12, px, py - 0.20, pz, materials.frame);
+    box(group, w - 0.16, h - 0.16, 0.055, px, py - 0.20, pz + 0.075, materials.glass);
+    box(group, 0.06, h - 0.16, 0.035, px, py - 0.20, pz + 0.11, materials.frame);
+    box(group, w - 0.16, 0.055, 0.035, px, py - 0.20 + h / 2 - 0.08, pz + 0.11, materials.frame);
+    box(group, 0.045, 0.12, 0.045, px + 0.43, py - 0.22, pz + 0.14, materials.metal);
+  }
+
   // Main prefabricated concrete body and darker ground-floor plinth.
   box(group, width, height - 0.35, depth, 0, height / 2 + 0.18, 0, materials.facade);
   box(group, width + 0.12, 0.55, depth + 0.12, 0, 0.28, 0, materials.base);
@@ -67,7 +76,16 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
   for (let floor = 1; floor < floors; floor++) {
     const y = floor * floorHeight + 1.55;
     for (const center of moduleCenters) {
-      for (const offset of windowOffsets) windowUnit(center + offset, y, depth / 2 + 0.07);
+      for (const offset of windowOffsets) {
+        const px = center + offset;
+        if (offset === -5.25 || offset === 5.25) {
+          balconyDoor(px, y, depth / 2 + 0.07);
+        } else {
+          windowUnit(px, y, depth / 2 + 0.07);
+        }
+        // The opposite long facade has ordinary windows only, no balconies.
+        windowUnit(px, y, -depth / 2 - 0.07);
+      }
     }
   }
 
