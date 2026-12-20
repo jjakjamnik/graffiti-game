@@ -69,10 +69,10 @@ export function createWorld(scene) {
     addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d),'x',side*13.0,-90,90,centralCuts,12.2,undefined,2.7);
 
     const xRoad=side*6.65;
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'z',xRoad,-90,90,[0],6.5,0.30,undefined);
-    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d),'z',side*9.15,-90,90,[0],8.5,4.4,undefined);
-    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'z',side*11.45,-90,90,[0],10.8,0.30,undefined);
-    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d),'z',side*13.0,-90,90,[0],12.2,2.7,undefined);
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'z',xRoad,-90,90,[0,-82],6.5,0.30,undefined);
+    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d),'z',side*9.15,-90,90,[0,-82],8.5,4.4,undefined);
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d),'z',side*11.45,-90,90,[0,-82],10.8,0.30,undefined);
+    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d),'z',side*13.0,-90,90,[0,-82],12.2,2.7,undefined);
   }
 
   // Secondary streets keep simple grass verges rather than crossing the main sidewalks.
