@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GAME_CONFIG } from '../config.js';
-import { addGround, addRoad, addGrassPatch, addParkingLane, addCrosswalk } from './terrain.js';
+import { addGround, addRoad, addGrassPatch, addParkingLane } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
 import { addKioskRuch01 } from '../objects/kioskRuch01.js';
@@ -24,12 +24,6 @@ export function createWorld(scene) {
     addParkingLane(scene, 0, side * 9.15, 150, 4.70);
     addParkingLane(scene, side * 9.15, 0, 4.70, 150);
   }
-
-  // Zebra crossings: each white bar is perpendicular to the traffic direction.
-  addCrosswalk(scene, 'east-west', -10.5, 0);
-  addCrosswalk(scene, 'east-west', 10.5, 0);
-  addCrosswalk(scene, 'north-south', 0, -10.5);
-  addCrosswalk(scene, 'north-south', 0, 10.5);
 
   addGrassPatch(scene, 0, 42, 16, 12);
   addGrassPatch(scene, 0, -42, 16, 12);
