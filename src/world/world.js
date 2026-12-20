@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { GAME_CONFIG } from '../config.js';
 import { addGround, addRoad, addSidewalk, addGrassPatch } from './terrain.js';
-import { addBlockPlaceholder, addGaragePlaceholder } from './placeholders.js';
+import { addBlock01 } from '../buildings/block01.js';
+import { addGaragePlaceholder } from './placeholders.js';
 
 export function createWorld(scene) {
   const colliders = [];
@@ -32,9 +33,9 @@ export function createWorld(scene) {
   addGrassPatch(scene, -28, -35, 30, 20);
   addGrassPatch(scene, 29, 35, 28, 20);
 
-  addBlockPlaceholder(scene, colliders, -25, -2, 15, 10, 5);
-  addBlockPlaceholder(scene, colliders, 25, 2, 15, 10, 5);
-  addBlockPlaceholder(scene, colliders, -25, 43, 15, 10, 5);
+  addBlock01(scene, colliders, -25, -2, 15, 10, Math.PI / 2);
+  addBlock01(scene, colliders, 25, 2, 15, 10, -Math.PI / 2);
+  addBlock01(scene, colliders, -25, 43, 15, 10, Math.PI);
   addGaragePlaceholder(scene, colliders, 20, -34, 8, 6);
   addGaragePlaceholder(scene, colliders, 30, -34, 8, 6);
 
