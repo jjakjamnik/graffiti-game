@@ -59,10 +59,10 @@ export function createWorld(scene) {
   addRoad(scene, 0, -82, 180, 10, roadY);
 
   // Eastern extension: connecting avenue, cross street and garage access.
-  addRoad(scene, 130, 0, 10, 360, roadY);
-  addRoad(scene, 115, 85, 100, 10, roadY);
+  addRoad(scene, 130, 0, 13, 360, roadY);
+  addRoad(scene, 115, 85, 100, 13, roadY);
   addRoad(scene, 107.5, -72, 55, 8, roadY);
-  addRoad(scene, 130, 85, 10, 10, 0.009);
+  addRoad(scene, 130, 85, 13, 13, 0.009);
   addRoad(scene, 130, -72, 10, 8, 0.009);
 
   // Dedicated asphalt junction pieces cover seams, never paving over sidewalks.
@@ -112,6 +112,20 @@ export function createWorld(scene) {
     );
   }
 
+  // Curbs, parking strips and sidewalks for the new eastern streets.
+  // Keep the same section as the main avenue: 13 m asphalt, curb, parking, curb, sidewalk.
+  for (const side of [-1, 1]) {
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'z', 130 + side*6.65, -180, 180, [85], 6.5, 0.30, undefined);
+    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d), 'z', 130 + side*9.15, -180, 180, [85], 8.5, 4.4, undefined);
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'z', 130 + side*11.45, -180, 180, [85], 10.8, 0.30, undefined);
+    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d), 'z', 130 + side*13.0, -180, 180, [85], 12.2, 2.7, undefined);
+
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'x', 85 + side*6.65, 65, 165, [130], 6.5, undefined, 0.30);
+    addStraightSegments((x,z,w,d)=>addParkingLane(scene,x,z,w,d), 'x', 85 + side*9.15, 65, 165, [130], 8.5, undefined, 4.4);
+    addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'x', 85 + side*11.45, 65, 165, [130], 10.8, undefined, 0.30);
+    addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d), 'x', 85 + side*13.0, 65, 165, [130], 12.2, undefined, 2.7);
+  }
+
   // Place the playground in the courtyard behind the western block row, away from the road.
   addPlayground01(scene, colliders, -48, 76);
   addGrassPatch(scene, 0, -42, 16, 12);
@@ -135,6 +149,7 @@ export function createWorld(scene) {
 
   addBusStop01(scene, colliders, -22, 13.15, Math.PI);
   addKioskRuch01(scene, colliders, 22, 15.0, Math.PI);
+  // Matching shelter on the opposite side of the main street, facing the kiosk.\n  addBusStop01(scene, colliders, 22, -13.15, 0);
 
   // Keep the butcher between the grocery and greengrocer, clear of the north-south road.
   const shops = [
@@ -156,11 +171,11 @@ export function createWorld(scene) {
     addGarage01(scene, colliders, 149, gz, -Math.PI / 2, garageColors[(i + 2) % garageColors.length]);
   }
   // Supermarket and parking forecourt on the new cross street.
-  addSupermarket01(scene, colliders, 155, 119);
-  addParkingLane(scene, 155, 103, 42, 7);
+  addSupermarket01(scene, colliders, 155, 119, Math.PI);
+  addParkingLane(scene, 155, 105, 42, 7);
   for (let i = 0; i < 5; i++) {
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 5.4), new THREE.MeshLambertMaterial({ color: 0xd8d4c7 }));
-    stripe.position.set(136 + i * 9.2, 0.03, 103);
+    stripe.position.set(136 + i * 9.2, 0.03, 105);
     scene.add(stripe);
   }
   return { colliders };

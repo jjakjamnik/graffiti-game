@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-export function addSupermarket01(scene, colliders, x, z) {
+export function addSupermarket01(scene, colliders, x, z, rotation = 0) {
   const group=new THREE.Group();
   const wall=new THREE.MeshLambertMaterial({color:0xb8b3a5});
   const trim=new THREE.MeshLambertMaterial({color:0x777a75});
@@ -13,7 +13,7 @@ export function addSupermarket01(scene, colliders, x, z) {
   add(2.2,2.35,0.18,0,1.75,depth/2+0.1,trim);
   add(1.92,2.12,0.07,0,1.75,depth/2+0.2,glass);
   add(18,0.72,0.22,0,3.55,depth/2+0.18,sign);
-  group.position.set(x,0,z); scene.add(group);
+  group.position.set(x,0,z); group.rotation.y=rotation; scene.add(group);
   colliders.push({min:new THREE.Vector3(x-width/2-0.2,0,z-depth/2-0.2),max:new THREE.Vector3(x+width/2+0.2,height+0.3,z+depth/2+0.2)});
   return group;
 }
