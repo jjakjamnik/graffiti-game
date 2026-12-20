@@ -5,6 +5,7 @@ import {
   addParkingLane, addCurb
 } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
+import { addBusStop01 } from '../objects/busStop01.js';
 import { addGaragePlaceholder } from './placeholders.js';
 
 export function createWorld(scene) {
@@ -46,15 +47,31 @@ export function createWorld(scene) {
   addGrassPatch(scene, -38, -42, 26, 22);
   addGrassPatch(scene, 38, -42, 26, 22);
 
-  // Four blocks arranged in two rows, their 60 m long facades parallel
-  // to the east-west street. Front entrances face the street.
-  addBlock01(scene, colliders, -48, 24, 60, 10, Math.PI);
-  addBlock01(scene, colliders, 48, 24, 60, 10, Math.PI);
-  addBlock01(scene, colliders, -48, -24, 60, 10, 0);
-  addBlock01(scene, colliders, 48, -24, 60, 10, 0);
+  // Twelve blocks: three parallel rows on each side of the main street.
+  // Each facade remains 60 m long; the rows sit progressively farther back.
+  const greyFacades = [
+    0x969a9a, 0xa1a4a2, 0x8e9293, 0xa8aaa7,
+    0x999d9e, 0xb0b1ad, 0x929697, 0xa4a7a5,
+    0x8b9091, 0x9da09e, 0xa9aba8, 0x95999a
+  ];
+  const blockSpots = [
+    [-48, 24, Math.PI], [48, 24, Math.PI],
+    [-48, 42, Math.PI], [48, 42, Math.PI],
+    [-48, 60, Math.PI], [48, 60, Math.PI],
+    [-48, -24, 0], [48, -24, 0],
+    [-48, -42, 0], [48, -42, 0],
+    [-48, -60, 0], [48, -60, 0]
+  ];
+  blockSpots.forEach(([bx, bz, rotation], index) => {
+    addBlock01(scene, colliders, bx, bz, 60, 10, rotation, greyFacades[index]);
+  });
 
-  addGaragePlaceholder(scene, colliders, 20, -38, 8, 6);
-  addGaragePlaceholder(scene, colliders, 30, -38, 8, 6);
+  // One classic metal-and-glass bus shelter beside the main street.
+  addBusStop01(scene, colliders, -22, 13.15, 0);
+
+  // Two garages placed in the open space between the inner block ends.
+  addGaragePlaceholder(scene, colliders, -8, -42, 8, 6);
+  addGaragePlaceholder(scene, colliders, 8, -42, 8, 6);
 
   return { colliders };
 }
