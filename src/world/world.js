@@ -6,6 +6,7 @@ import {
 } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
+import { addRuchKiosk, addNeighborhoodShop, addSupermarket, addRailwayStation, addRailwayTracks, addSmallBridge, addForestPatch } from '../objects/districtExtras.js';
 import { addGaragePlaceholder } from './placeholders.js';
 
 export function createWorld(scene) {
@@ -67,9 +68,22 @@ export function createWorld(scene) {
   // One classic metal-and-glass bus shelter beside the main street.
   addBusStop01(scene, colliders, -22, 13.15, Math.PI);
 
-  // Two garages placed beyond the northern row, clear of the block footprints.
-  addGaragePlaceholder(scene, colliders, -8, 76, 8, 6);
-  addGaragePlaceholder(scene, colliders, 8, 76, 8, 6);
+  // One of each agreed neighborhood landmark, spread around the outskirts.
+  addRuchKiosk(scene, colliders, -82, 0, Math.PI / 2);
+  addNeighborhoodShop(scene, colliders, 82, 0, -Math.PI / 2);
+  addSupermarket(scene, colliders, 0, -80, 0);
+
+  // A quiet railway corner at the edge of the map.
+  addRailwayTracks(scene, 0, 68, 170, 0);
+  addRailwayStation(scene, 0, 80, Math.PI);
+
+  // Small walkable bridge and a wooded edge with a path to explore.
+  addSmallBridge(scene, colliders, 40, -75, 0);
+  addForestPatch(scene, colliders, 65, 78);
+
+  // Two standalone garages remain part of the starter neighborhood.
+  addGaragePlaceholder(scene, colliders, -42, 80, 8, 6);
+  addGaragePlaceholder(scene, colliders, -30, 80, 8, 6);
 
   return { colliders };
 }
