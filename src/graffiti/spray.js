@@ -186,6 +186,9 @@ export function createSpraySystem(scene, camera, domElement) {
   domElement.addEventListener('contextmenu', onContextMenu);
 
   return {
+    setSpraying(value) { spraying = Boolean(value); if (!spraying) resetStroke(); },
+    setColor(index) { if (index >= 0 && index < SPRAY_COLORS.length) { colorIndex = index; updateColorIndicator(); } },
+    changeSize(amount) { changeSpraySize(amount); },
     update(delta) {
       if (!enabled) return;
       const target = findTarget();
