@@ -53,24 +53,6 @@ export function addParkingLane(scene, x, z, width, depth) {
   plane(scene, width, depth, new THREE.MeshLambertMaterial({ color: 0x777b78 }), x, z, 0.009);
 }
 
-export function addCrosswalk(scene, roadAxis, x, z) {
-  const paint = new THREE.MeshLambertMaterial({ color: 0xe2e0d5 });
-  const count = 9;
-  const stripeWidth = 0.62;
-  const roadWidth = 10.8;
-  const gap = 0.42;
-
-  // The long dimension of every bar crosses the road, never follows traffic.
-  for (let i = 0; i < count; i++) {
-    const offset = (i - (count - 1) / 2) * (stripeWidth + gap);
-    const width = roadAxis === 'east-west' ? stripeWidth : roadWidth;
-    const depth = roadAxis === 'east-west' ? roadWidth : stripeWidth;
-    const px = x + (roadAxis === 'east-west' ? offset : 0);
-    const pz = z + (roadAxis === 'north-south' ? offset : 0);
-    plane(scene, width, depth, paint, px, pz, 0.021);
-  }
-}
-
 export function addGrassPatch(scene, x, z, width, depth) {
   plane(scene, width, depth, new THREE.MeshLambertMaterial({ color: 0x71875d }), x, z, 0.002);
 }
