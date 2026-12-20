@@ -75,7 +75,7 @@ input[type=range] { width:100%; accent-color:#c8a86d; margin:8px 0 24px; }
 #mobile-controls,#mobile-look,#rotate-notice { display:none; }
 @media (pointer:coarse) {
  #mobile-controls { display:block; position:fixed; inset:0; z-index:4; pointer-events:none; }
- #mobile-look { display:block; position:fixed; z-index:2; top:0; right:0; bottom:0; width:58%; touch-action:none; }
+ #mobile-look { display:block; position:fixed; pointer-events:auto; z-index:2; top:0; right:0; bottom:0; width:58%; touch-action:none; }
  #mobile-joystick { position:absolute; left:22px; bottom:24px; width:132px; height:132px; border:2px solid #e8dfc488; border-radius:50%; background:#151b17a8; box-shadow:0 4px 20px #0008; pointer-events:auto; touch-action:none; }
  #mobile-stick { position:absolute; left:50%; top:50%; width:56px; height:56px; margin:-28px; border-radius:50%; background:#c8a86dcc; border:2px solid #f1e5c5; box-shadow:0 2px 9px #0008; }
  #mobile-top-controls { position:absolute; top:12px; right:12px; display:flex; gap:8px; pointer-events:auto; }
