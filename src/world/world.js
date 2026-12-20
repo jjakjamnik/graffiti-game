@@ -79,7 +79,7 @@ export function createWorld(scene) {
 
   // Small walkable bridge and a wooded edge with a path to explore.
   addSmallBridge(scene, colliders, 40, -75, 0);
-  addForestPatch(scene, colliders, 65, 78);
+  addForestPatch(scene, colliders, 65, -78);
 
   // Two standalone garages remain part of the starter neighborhood.
   addGaragePlaceholder(scene, colliders, -42, 80, 8, 6);
