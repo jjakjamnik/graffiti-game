@@ -3,6 +3,7 @@ import * as THREE from 'three';
 export function createPlayerController(camera, domElement, colliders, config) {
   const keys = new Set();
   const velocity = new THREE.Vector3();
+  const targetVelocity = new THREE.Vector3();
   const forward = new THREE.Vector3();
   const right = new THREE.Vector3();
   const move = new THREE.Vector3();
@@ -10,6 +11,8 @@ export function createPlayerController(camera, domElement, colliders, config) {
   let enabled = false;
   let yaw = 0;
   let pitch = 0;
+  let targetYaw = 0;
+  let targetPitch = 0;
 
   const movementKeys = [
     'KeyW', 'KeyA', 'KeyS', 'KeyD',
@@ -26,12 +29,9 @@ export function createPlayerController(camera, domElement, colliders, config) {
   const keyUp = (event) => keys.delete(event.code);
   const mouseMove = (event) => {
     if (!enabled) return;
-    yaw -= event.movementX * config.mouseSensitivity;
-    pitch -= event.movementY * config.mouseSensitivity;
-    pitch = THREE.MathUtils.clamp(pitch, -config.maxPitch, config.maxPitch);
-    camera.rotation.order = 'YXZ';
-    camera.rotation.y = yaw;
-    camera.rotation.x = pitch;
+    targetYaw -= event.movementX * config.mouseSensitivity;
+    targetPitch -= event.movementY * config.mouseSensitivity;
+    targetPitch = THREE.MathUtils.clamp(targetPitch, -config.maxPitch, config.maxPitch);
   };
 
   window.addEventListener('keydown', keyDown);
@@ -53,6 +53,13 @@ export function createPlayerController(camera, domElement, colliders, config) {
   function update(delta) {
     if (!enabled) return;
 
+    const lookBlend = 1 - Math.exp(-(config.lookSmoothing ?? 24) * delta);
+    yaw += (targetYaw - yaw) * lookBlend;
+    pitch += (targetPitch - pitch) * lookBlend;
+    camera.rotation.order = 'YXZ';
+    camera.rotation.y = yaw;
+    camera.rotation.x = pitch;
+
     forward.set(-Math.sin(yaw), 0, -Math.cos(yaw));
     right.set(Math.cos(yaw), 0, -Math.sin(yaw));
     move.set(0, 0, 0);
@@ -65,13 +72,19 @@ export function createPlayerController(camera, domElement, colliders, config) {
     if (move.lengthSq() > 0) move.normalize();
     const sprinting = keys.has('ShiftLeft') || keys.has('ShiftRight');
     const speed = sprinting ? config.sprintSpeed : config.walkSpeed;
-    velocity.copy(move).multiplyScalar(speed * delta);
+    targetVelocity.copy(move).multiplyScalar(speed);
 
-    const nextX = playerPosition.x + velocity.x;
-    const nextZ = playerPosition.z + velocity.z;
+    const movementBlend = 1 - Math.exp(-(config.movementSmoothing ?? 14) * delta);
+    velocity.lerp(targetVelocity, movementBlend);
+
+    const nextX = playerPosition.x + velocity.x * delta;
+    const nextZ = playerPosition.z + velocity.z * delta;
 
     if (!collidesAt(nextX, playerPosition.z)) playerPosition.x = nextX;
+    else velocity.x = 0;
+
     if (!collidesAt(playerPosition.x, nextZ)) playerPosition.z = nextZ;
+    else velocity.z = 0;
 
     camera.position.copy(playerPosition);
   }
@@ -80,7 +93,11 @@ export function createPlayerController(camera, domElement, colliders, config) {
     update,
     setEnabled(value) {
       enabled = value;
-      if (!value) keys.clear();
+      if (!value) {
+        keys.clear();
+        velocity.set(0, 0, 0);
+        targetVelocity.set(0, 0, 0);
+      }
     },
     dispose() {
       window.removeEventListener('keydown', keyDown);
