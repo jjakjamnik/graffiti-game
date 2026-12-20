@@ -152,7 +152,6 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
     ctx.translate(-playerState.x * s, -playerState.z * s);
   } else {
     // Pełna mapa ma stały układ całego obszaru od -180 do +180 metrów.
-    ctx.translate(size / 2, size / 2);
     ctx.translate(180 * s, 180 * s);
   }
 
