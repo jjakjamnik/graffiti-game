@@ -15,6 +15,9 @@ import { addStreetSigns01 } from '../objects/streetSigns01.js';
 import { addTree01 } from '../objects/tree01.js';
 import { addFiat126p01 } from '../objects/fiat126p01.js';
 import { addNoticeBoard01 } from '../objects/noticeBoard01.js';
+import { addBench02 } from '../objects/bench02.js';
+import { addClothesline01 } from '../objects/clothesline01.js';
+import { addEuroTower01 } from '../buildings/euroTower01.js';
 
 function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, fixedWidth, fixedDepth) {
   const cuts = gapCenters
@@ -44,7 +47,7 @@ function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWid
 
 export function createWorld(scene) {
   const colliders = [];
-  const size = 360; // Expanded Osiedle Polnoc map.
+  const size = 560; // Two connected estates plus the woodland edge.
 
   // A plain background avoids the oversized sky sphere that was visible from the street.
   scene.background = new THREE.Color(0x9caeb5);
@@ -66,13 +69,27 @@ export function createWorld(scene) {
   addRoad(scene, 0, -82, 180, 10, roadY);
 
   // Eastern extension: connecting avenue, cross street and garage access.
-  addRoad(scene, 130, 0, 13, 360, roadY);
+  addRoad(scene, 130, 0, 13, 520, roadY);
   // Szczecińska runs west to Lipowa and east through the avenue junction.
   addRoad(scene, 38, 85, 254, 13, roadY);
   addRoad(scene, 107.5, -72, 55, 8, roadY);
   addRoad(scene, 130, 85, 13, 13, 0.009);
   addRoad(scene, -85, 85, 8, 13, 0.009);
   addRoad(scene, 130, -72, 10, 8, 0.009);
+  // Northern extension of Osiedle Północ: four connected streets.
+  addRoad(scene, 22.5, 190, 215, 10, roadY); // 9 Kasztanowa
+  addRoad(scene, -35, 222.5, 10, 75, roadY); // 10 Brzozowa
+  addRoad(scene, 47.5, 250, 175, 10, roadY); // 11 Sosnowa
+  addRoad(scene, 85, 167.5, 10, 175, roadY); // 12 Kopernika
+
+  // Beginning of Osiedle Europa, a compact grid of high-rise housing.
+  addRoad(scene, 232, 150, 10, 220, roadY); // 13 Holenderska
+  addRoad(scene, 282, 205, 10, 220, roadY); // 14 Duńska
+  addRoad(scene, 257, 150, 110, 10, roadY); // 15 Francuska
+  addRoad(scene, 257, 205, 110, 10, roadY); // 16 Norweska
+  addRoad(scene, 257, 260, 110, 10, roadY); // 17 Szwedzka
+  addRoad(scene, 307, 205, 10, 220, roadY); // 18 Czeska
+
 
   // Dedicated asphalt junction pieces cover seams, never paving over sidewalks.
   addRoad(scene, 0, 0, 13, 13, 0.009);
@@ -134,6 +151,42 @@ export function createWorld(scene) {
     addStraightSegments((x,z,w,d)=>addCurb(scene,x,z,w,d), 'x', 85 + side*11.45, -90, 165, [-85,130], 10.8, undefined, 0.30);
     addStraightSegments((x,z,w,d)=>addSidewalk(scene,x,z,w,d), 'x', 85 + side*13.0, -90, 165, [-85,130], 12.2, undefined, 2.7);
   }
+
+
+  // Osiedle Północ — new lower-rise residential quarter around streets 9–12.
+  const northBlocks = [
+    [-48,165,Math.PI], [48,165,Math.PI],
+    [-48,218,0], [48,218,0],
+    [-48,270,Math.PI], [48,270,Math.PI]
+  ];
+  northBlocks.forEach(([x,z,r],i)=>addBlock01(scene,colliders,x,z,42,10,r,greyFacades[(i+2)%greyFacades.length]));
+
+  // Osiedle Europa — three ten-storey prefabricated towers inspired by the
+  // long high-rise slabs of Świnoujście, with open space between buildings.
+  addEuroTower01(scene,colliders,257,177,42,12,0,0xaaa99f,'OSIEDLE EUROPA');
+  addEuroTower01(scene,colliders,257,232,42,12,0,0x969b9a,'OSIEDLE EUROPA');
+  addEuroTower01(scene,colliders,257,287,42,12,0,0xb0afa5,'OSIEDLE EUROPA');
+
+  // A second playground and simple estate furniture in Europa.
+  addPlayground01(scene,colliders,218,232);
+  addBench02(scene,colliders,235,163,Math.PI/2);
+  addBench02(scene,colliders,279,245,-Math.PI/2);
+  addClothesline01(scene,colliders,279,175,0);
+
+  // Leafy woodland behind the garage complex, with a loose natural tree line.
+  const forestTrees = [
+    [92,-151],[105,-158],[119,-150],[134,-160],[149,-151],[163,-162],
+    [96,-174],[112,-181],[128,-174],[145,-183],[161,-177],[176,-169],
+    [86,-190],[105,-198],[125,-194],[146,-201],[166,-194],[184,-187]
+  ];
+  forestTrees.forEach(([x,z],i)=>addTree01(scene,colliders,x,z,'birch',0.95+(i%3)*0.08));
+  for (const [x,z,w,d] of [[132,-174,92,42],[156,-195,72,25]]) addGrassPatch(scene,x,z,w,d);
+  // Street-name plates at the new intersections.
+  addStreetSigns01(scene,colliders,-35,190,Math.PI,'KASZTANOWA','BRZOZOWA');
+  addStreetSigns01(scene,colliders,85,250,Math.PI,'SOSNOWA','KOPERNIKA');
+  addStreetSigns01(scene,colliders,232,150,Math.PI,'HOLENDERSKA','FRANCUSKA');
+  addStreetSigns01(scene,colliders,282,205,Math.PI,'DUŃSKA','NORWESKA');
+  addStreetSigns01(scene,colliders,307,260,Math.PI,'CZESKA','SZWEDZKA');
 
   // Place the playground in the courtyard behind the western block row, away from the road.
   addPlayground01(scene, colliders, -48, 76);
