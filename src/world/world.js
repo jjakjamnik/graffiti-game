@@ -6,6 +6,8 @@ import { addBusStop01 } from '../objects/busStop01.js';
 import { addKioskRuch01 } from '../objects/kioskRuch01.js';
 import { addShop01 } from '../objects/shop01.js';
 import { addPlayground01 } from '../objects/playground01.js';
+import { addGarage01 } from '../objects/garage01.js';
+import { addSupermarket01 } from '../buildings/supermarket01.js';
 
 function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, fixedWidth, fixedDepth) {
   const cuts = gapCenters
@@ -35,7 +37,7 @@ function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWid
 
 export function createWorld(scene) {
   const colliders = [];
-  const size = GAME_CONFIG.world.size;
+  const size = 360; // Expanded Osiedle Polnoc map.
 
   // A plain background avoids the oversized sky sphere that was visible from the street.
   scene.background = new THREE.Color(0x9caeb5);
@@ -55,6 +57,13 @@ export function createWorld(scene) {
   addRoad(scene, -85, 0, 8, 180, roadY);
   addRoad(scene, 85, 0, 8, 180, roadY);
   addRoad(scene, 0, -82, 180, 10, roadY);
+
+  // Eastern extension: connecting avenue, cross street and garage access.
+  addRoad(scene, 130, 0, 10, 360, roadY);
+  addRoad(scene, 115, 85, 100, 10, roadY);
+  addRoad(scene, 107.5, -72, 55, 8, roadY);
+  addRoad(scene, 130, 85, 10, 10, 0.009);
+  addRoad(scene, 130, -72, 10, 8, 0.009);
 
   // Dedicated asphalt junction pieces cover seams, never paving over sidewalks.
   addRoad(scene, 0, 0, 13, 13, 0.009);
@@ -139,6 +148,20 @@ export function createWorld(scene) {
     addShop01(scene, colliders, x, -72, Math.PI, color, sign);
   });
 
-  // Garages remain out of the layout until their access lane is designed.
+  // Two facing rows of garages with a shared drive-through lane.
+  const garageColors = [0x858b88, 0x9b9b91, 0x6f7778, 0x9a8d7e, 0x777d78];
+  for (let i = 0; i < 5; i++) {
+    const gz = -112 + i * 7.2;
+    addGarage01(scene, colliders, 111, gz, Math.PI / 2, garageColors[i]);
+    addGarage01(scene, colliders, 149, gz, -Math.PI / 2, garageColors[(i + 2) % garageColors.length]);
+  }
+  // Supermarket and parking forecourt on the new cross street.
+  addSupermarket01(scene, colliders, 155, 119);
+  addParkingLane(scene, 155, 103, 42, 7);
+  for (let i = 0; i < 5; i++) {
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 5.4), new THREE.MeshLambertMaterial({ color: 0xd8d4c7 }));
+    stripe.position.set(136 + i * 9.2, 0.03, 103);
+    scene.add(stripe);
+  }
   return { colliders };
 }
