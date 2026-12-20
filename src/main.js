@@ -48,10 +48,19 @@ window.addEventListener('resize', resize);
 function beginPlay() {
   hasStarted = true;
   showScreen('start');
-  renderer.domElement.requestPointerLock();
+  if (matchMedia('(pointer: coarse)').matches) {
+    player.setEnabled(true);
+    spray.setEnabled(true);
+    document.querySelectorAll('.screen').forEach(element => element.classList.add('hidden'));
+    status.textContent = 'Eksplorujesz Osiedle Północ';
+    status.classList.add('visible');
+    window.setTimeout(() => status.classList.remove('visible'), 1800);
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+  } else renderer.domElement.requestPointerLock();
 }
 function pauseGame() {
   if (!hasStarted) return;
+  if (matchMedia('(pointer: coarse)').matches) { player.setEnabled(false); spray.setEnabled(false); showScreen('pause'); return; }
   if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
   else { player.setEnabled(false); showScreen('pause'); }
 }
@@ -74,6 +83,56 @@ document.querySelector('#controls-button').addEventListener('click', () => { pau
 document.querySelector('#settings-back').addEventListener('click', () => showScreen('start'));
 document.querySelector('#controls-back').addEventListener('click', () => showScreen(pauseControlsReturn ? 'pause' : 'start'));
 document.querySelector('#pause-controls-button').addEventListener('click', () => { pauseControlsReturn = true; showScreen('controls'); });
+
+
+document.querySelector('#mobile-pause').addEventListener('click', pauseGame);
+document.querySelector('#mobile-map').addEventListener('click', () => {
+  if (!hasStarted) return;
+  if (!mapOpen) { mapOpen = true; player.setEnabled(false); spray.setEnabled(false); showScreen('map'); }
+  else { mapOpen = false; showScreen('start'); beginPlay(); }
+});
+const mobileJoystick = document.querySelector('#mobile-joystick');
+const mobileStick = document.querySelector('#mobile-stick');
+let joystickPointer = null;
+function updateJoystick(event) {
+  const rect = mobileJoystick.getBoundingClientRect();
+  const dx = event.clientX - (rect.left + rect.width / 2);
+  const dy = event.clientY - (rect.top + rect.height / 2);
+  const radius = rect.width * 0.34;
+  const length = Math.hypot(dx, dy);
+  const scale = length > radius ? radius / length : 1;
+  const x = dx * scale, y = dy * scale;
+  mobileStick.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  player.setTouchMovement(x / radius, y / radius);
+}
+mobileJoystick.addEventListener('pointerdown', event => { joystickPointer = event.pointerId; mobileJoystick.setPointerCapture(event.pointerId); updateJoystick(event); });
+mobileJoystick.addEventListener('pointermove', event => { if (event.pointerId === joystickPointer) updateJoystick(event); });
+function releaseJoystick(event) { if (event.pointerId !== joystickPointer) return; joystickPointer = null; mobileStick.style.transform = ''; player.setTouchMovement(0,0); }
+mobileJoystick.addEventListener('pointerup', releaseJoystick);
+mobileJoystick.addEventListener('pointercancel', releaseJoystick);
+let lookPointer = null, lastLookX = 0, lastLookY = 0;
+const lookArea = document.querySelector('#mobile-look');
+lookArea.addEventListener('pointerdown', event => { if (!hasStarted || mapOpen || event.clientX < window.innerWidth * 0.4) return; lookPointer = event.pointerId; lastLookX = event.clientX; lastLookY = event.clientY; lookArea.setPointerCapture(event.pointerId); });
+lookArea.addEventListener('pointermove', event => { if (event.pointerId !== lookPointer) return; player.touchLook(event.clientX-lastLookX,event.clientY-lastLookY); lastLookX=event.clientX; lastLookY=event.clientY; });
+function endLook(event) { if (event.pointerId === lookPointer) lookPointer = null; }
+lookArea.addEventListener('pointerup', endLook); lookArea.addEventListener('pointercancel', endLook);
+const mobileSpray = document.querySelector('#mobile-spray');
+mobileSpray.addEventListener('pointerdown', event => { event.preventDefault(); mobileSpray.setPointerCapture(event.pointerId); spray.setSpraying(true); mobileSpray.classList.add('active'); });
+function endMobileSpray() { spray.setSpraying(false); mobileSpray.classList.remove('active'); }
+mobileSpray.addEventListener('pointerup', endMobileSpray); mobileSpray.addEventListener('pointercancel', endMobileSpray); mobileSpray.addEventListener('lostpointercapture', endMobileSpray);
+document.querySelectorAll('#mobile-palette button').forEach(button => button.addEventListener('click', () => {
+  const index = Number(button.dataset.color); spray.setColor(index);
+  document.querySelectorAll('#mobile-palette button').forEach(item => item.classList.toggle('active', item === button));
+}));
+document.querySelector('#mobile-palette button[data-color="0"]').classList.add('active');
+let mobileSpraySize = 1;
+function updateMobileSpraySize(delta) {
+  mobileSpraySize = Math.max(0.5, Math.min(2.5, Math.round((mobileSpraySize + delta) * 10) / 10));
+  spray.changeSize(delta);
+  document.querySelector('#mobile-size-value').textContent = Math.round(mobileSpraySize * 100) + '%';
+}
+document.querySelector('#mobile-size-down').addEventListener('click', () => updateMobileSpraySize(-0.1));
+document.querySelector('#mobile-size-up').addEventListener('click', () => updateMobileSpraySize(0.1));
 
 const sensitivity = document.querySelector('#sensitivity');
 const sensitivityValue = document.querySelector('#sensitivity-value');
@@ -265,4 +324,5 @@ function animate() {
   renderer.render(scene, camera);
 }
 animate();
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 window.addEventListener('beforeunload', () => { renderer.dispose(); player.dispose(); spray.dispose(); });
