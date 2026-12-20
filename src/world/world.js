@@ -19,13 +19,13 @@ export function createWorld(scene) {
   scene.add(sun);
 
   addGround(scene, size);
-  addRoad(scene, 0, 0, 150, 13);
-  addRoad(scene, 0, 0, 13, 150);
+  addRoad(scene, 0, 0, 180, 13);
+  addRoad(scene, 0, 0, 13, 180);
 
   // Three extra neighborhood streets: two outer north-south roads and one southern cross street.
-  addRoad(scene, -85, 0, 8, 150);
-  addRoad(scene, 85, 0, 8, 150);
-  addRoad(scene, 0, -82, 150, 10);
+  addRoad(scene, -85, 0, 8, 180);
+  addRoad(scene, 85, 0, 8, 180);
+  addRoad(scene, 0, -82, 180, 10);
 
   for (const side of [-1, 1]) {
     addParkingLane(scene, 0, side * 9.15, 150, 4.70);
