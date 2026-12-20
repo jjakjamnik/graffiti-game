@@ -98,7 +98,10 @@ export function addSmallBridge(scene,colliders,x,z,rotation=0) {
     for(let px=-8;px<=8;px+=2) part(g,.12,.95,.12,px,.52,side*2.55,rail);
   }
   for(const px of [-7,7]) part(g,1.2,1.1,5.7,px,-.45,0,concrete);
-  finish(scene,colliders,g,x,z,rotation,18,5.5,1.1);
+  // The deck is level with the ground so the player can walk across it.
+  g.position.set(x,0,z);
+  g.rotation.y=rotation;
+  scene.add(g);
 }
 
 // Walkable wooded edge: varied pines and birches with simple trunk collision.
