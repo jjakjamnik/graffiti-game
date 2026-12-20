@@ -47,16 +47,17 @@ export function createSpraySystem(scene, camera, domElement) {
   const raycaster = new THREE.Raycaster();
   const center = new THREE.Vector2(0, 0);
   const geometry = new THREE.PlaneGeometry(0.17, 0.17);
-  const material = new THREE.MeshBasicMaterial({
-    map: makeSprayTexture(),
-    color: SPRAY_COLORS[0].hex,
+  const sprayTexture = makeSprayTexture();
+  const materials = SPRAY_COLORS.map(({ hex }) => new THREE.MeshBasicMaterial({
+    map: sprayTexture,
+    color: hex,
     transparent: true,
     alphaTest: 0.015,
     depthWrite: false,
     side: THREE.DoubleSide,
     polygonOffset: true,
     polygonOffsetFactor: -2
-  });
+  }));
   const marks = [];
   const crosshair = document.querySelector('.crosshair');
   const STROKE_SPACING = 0.045;
@@ -76,7 +77,6 @@ export function createSpraySystem(scene, camera, domElement) {
   document.querySelector('#hud')?.append(colorIndicator);
   function updateColorIndicator() {
     const color = SPRAY_COLORS[colorIndex];
-    material.color.set(color.hex);
     colorIndicator.textContent = `${colorIndex + 1} · ${color.name}`;
     colorIndicator.style.setProperty('--spray-color', color.hex);
   }
@@ -122,7 +122,7 @@ export function createSpraySystem(scene, camera, domElement) {
   }
 
   function addMark(point, normal) {
-    const mark = new THREE.Mesh(geometry, material);
+    const mark = new THREE.Mesh(geometry, materials[colorIndex]);
     mark.userData.isGraffitiMark = true;
     mark.position.copy(point).addScaledVector(normal, 0.018);
     const orientation = new THREE.Quaternion().setFromUnitVectors(
@@ -233,8 +233,8 @@ export function createSpraySystem(scene, camera, domElement) {
       domElement.removeEventListener('contextmenu', onContextMenu);
       for (const mark of marks) scene.remove(mark);
       geometry.dispose();
-      material.map.dispose();
-      material.dispose();
+      sprayTexture.dispose();
+      for (const material of materials) material.dispose();
     }
   };
 }
