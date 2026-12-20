@@ -218,7 +218,7 @@ const streets = [
   {x:200,z:195,w:10,d:190,number:13,name:'ul. Holenderska',labelX:200,labelZ:145},
   {x:270,z:195,w:10,d:190,number:14,name:'ul. Duńska',labelX:270,labelZ:145},
   {x:235,z:130,w:70,d:10,number:15,name:'ul. Francuska',labelX:235,labelZ:130},
-  {x:235,z:175,w:70,d:10,number:16,name:'ul. Norweska',labelX:235,labelZ:175},
+  {x:200,z:175,w:140,d:10,number:16,name:'ul. Norweska',labelX:200,labelZ:175},
   {x:235,z:220,w:70,d:10,number:17,name:'ul. Szwedzka',labelX:235,labelZ:220},
   {x:235,z:265,w:70,d:10,number:18,name:'ul. Czeska',labelX:235,labelZ:265}
 ];
