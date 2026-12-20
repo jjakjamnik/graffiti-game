@@ -29,11 +29,12 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
     return mesh;
   }
 
-  function windowUnit(px, py, pz, w = 1.35, h = 1.55) {
+  function windowUnit(px, py, pz, w = 1.35, h = 1.55, outward = 1) {
+    // Place glazing and trim on the outside face, including the rear facade.
     box(group, w, h, 0.12, px, py, pz, materials.frame);
-    box(group, w - 0.16, h - 0.16, 0.055, px, py, pz + 0.075, materials.glass);
-    box(group, 0.055, h - 0.16, 0.035, px, py, pz + 0.11, materials.frame);
-    box(group, w - 0.16, 0.055, 0.035, px, py, pz + 0.11, materials.frame);
+    box(group, w - 0.16, h - 0.16, 0.055, px, py, pz + outward * 0.075, materials.glass);
+    box(group, 0.055, h - 0.16, 0.035, px, py, pz + outward * 0.11, materials.frame);
+    box(group, w - 0.16, 0.055, 0.035, px, py, pz + outward * 0.11, materials.frame);
   }
 
   function balconyDoor(px, py, pz, w = 1.35, h = 2.15) {
@@ -84,7 +85,7 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
           windowUnit(px, y, depth / 2 + 0.07);
         }
         // The opposite long facade has ordinary windows only, no balconies.
-        windowUnit(px, y, -depth / 2 - 0.07);
+        windowUnit(px, y, -depth / 2 - 0.07, 1.35, 1.55, -1);
       }
     }
   }
