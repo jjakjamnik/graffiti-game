@@ -121,10 +121,23 @@ export function createSpraySystem(scene, camera, domElement) {
     ) || null;
   }
 
-  function addMark(point, normal) {
+  function addMark(point, normal, surface) {
+    // Separate overlapping paint layers slightly so depth testing cannot make
+    // a newer color disappear behind an older, coplanar stamp.
+    let nearbyLayers = 0;
+    for (let i = marks.length - 1; i >= 0 && nearbyLayers < 20; i--) {
+      const existing = marks[i];
+      if (
+        existing.userData.surface === surface &&
+        existing.userData.surfaceNormal?.dot(normal) > 0.9 &&
+        existing.position.distanceTo(point) < 0.13
+      ) nearbyLayers++;
+    }
     const mark = new THREE.Mesh(geometry, materials[colorIndex]);
     mark.userData.isGraffitiMark = true;
-    mark.position.copy(point).addScaledVector(normal, 0.018);
+    mark.userData.surface = surface;
+    mark.userData.surfaceNormal = normal.clone();
+    mark.position.copy(point).addScaledVector(normal, 0.018 + nearbyLayers * 0.0015);
     const orientation = new THREE.Quaternion().setFromUnitVectors(
       new THREE.Vector3(0, 0, 1),
       normal
@@ -200,16 +213,16 @@ export function createSpraySystem(scene, camera, domElement) {
             const t = i / steps;
             const interpolatedPoint = previousPoint.clone().lerp(point, t);
             const interpolatedNormal = previousNormal.clone().lerp(normal, t).normalize();
-            addMark(interpolatedPoint, interpolatedNormal);
+            addMark(interpolatedPoint, interpolatedNormal, target.object);
           }
           sprayClock = SPRAY_INTERVAL;
         } else if (sprayClock <= 0) {
           // A short stationary spray gradually builds up paint in one spot.
-          addMark(point, normal);
+          addMark(point, normal, target.object);
           sprayClock = SPRAY_INTERVAL;
         }
       } else {
-        addMark(point, normal);
+        addMark(point, normal, target.object);
         sprayClock = SPRAY_INTERVAL;
       }
 
