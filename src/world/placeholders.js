@@ -24,5 +24,20 @@ export function addBlockPlaceholder(scene, colliders, x, z, width, depth, floors
 }
 
 export function addGaragePlaceholder(scene, colliders, x, z, width, depth) {
-  return addBox(scene, colliders, x, z, width, depth, 2.5, 0x777b79);
+  const garage = addBox(scene, colliders, x, z, width, depth, 2.5, 0x777b79);
+  const doorMaterial = new THREE.MeshLambertMaterial({ color: 0x9b9d98 });
+  const darkMaterial = new THREE.MeshLambertMaterial({ color: 0x343936 });
+  const door = new THREE.Mesh(new THREE.BoxGeometry(width * 0.76, 1.95, 0.10), doorMaterial);
+  door.position.set(x, 1.08, z + depth / 2 + 0.055);
+  scene.add(door);
+  // Horizontal ribs make the front unmistakably read as a sectional garage door.
+  for (let y = 0.22; y < 2.0; y += 0.28) {
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(width * 0.74, 0.045, 0.035), darkMaterial);
+    rib.position.set(x, y, z + depth / 2 + 0.12);
+    scene.add(rib);
+  }
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.07, 0.045), darkMaterial);
+  handle.position.set(x, 1.0, z + depth / 2 + 0.15);
+  scene.add(handle);
+  return garage;
 }
