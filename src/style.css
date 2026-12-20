@@ -19,6 +19,6 @@ h1 span { color: #c8a86d; }
 button { border: 0; padding: 15px 20px; width: 100%; color: #171b19; background: #c8a86d; font-weight: 900; letter-spacing: 2px; cursor: pointer; }
 button:hover { background: #e0c18a; }
 .controls { margin-top: 20px; color: #929b90; font-size: 10px; line-height: 1.6; }
-#status { position: fixed; z-index: 3; left: 50%; top: 22px; transform: translate(-50%, -8px); padding: 9px 14px; background: #182019d9; color: #f1eee5; font-size: 11px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+#status { position: fixed; z-index: 7; left: 50%; top: 22px; transform: translate(-50%, -8px); padding: 9px 14px; max-width: calc(100% - 32px); background: #182019f2; color: #f1eee5; font-size: 11px; line-height: 1.45; text-align: center; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
 #status.visible { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 560px) { .start-card { padding: 28px; } #hint { font-size: 9px; } }
