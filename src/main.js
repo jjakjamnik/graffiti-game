@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GAME_CONFIG } from './config.js';
 import { createWorld } from './world/world.js';
 import { createPlayerController } from './player/controller.js';
+import { createSpraySystem } from './graffiti/spray.js';
 import './style.css';
 
 const root = document.querySelector('#game-root');
@@ -30,6 +31,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 root.prepend(renderer.domElement);
 const world = createWorld(scene);
 const player = createPlayerController(camera, renderer.domElement, world.colliders, GAME_CONFIG.player);
+const spray = createSpraySystem(scene, camera, renderer.domElement);
 const clock = new THREE.Clock();
 let hasStarted = false;
 let mapOpen = false;
@@ -97,6 +99,7 @@ window.addEventListener('keydown', (event) => {
 document.addEventListener('pointerlockchange', () => {
   const locked = document.pointerLockElement === renderer.domElement;
   player.setEnabled(locked);
+  spray.setEnabled(locked);
   if (locked) {
     mapOpen = false;
     Object.values(screens).forEach(element => element.classList.add('hidden'));
@@ -255,10 +258,11 @@ function animate() {
   requestAnimationFrame(animate);
   const delta = Math.min(clock.getDelta(), 0.05);
   player.update(delta);
+  spray.update(delta);
   const state = player.getMapState();
   drawMap(miniContext, 440, state, true, false);
   if (mapOpen) drawMap(mapContext, 760, state, false, true);
   renderer.render(scene, camera);
 }
 animate();
-window.addEventListener('beforeunload', () => { renderer.dispose(); player.dispose(); });
+window.addEventListener('beforeunload', () => { renderer.dispose(); player.dispose(); spray.dispose(); });
