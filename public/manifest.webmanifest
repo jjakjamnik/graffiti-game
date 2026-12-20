@@ -1,0 +1,19 @@
+{
+  "name": "OSIEDLE PÓŁNOC 98'",
+  "short_name": "Osiedle Północ",
+  "description": "Gra FPP o graffiti na polskim osiedlu w 1998 roku.",
+  "start_url": "/graffiti-game/",
+  "scope": "/graffiti-game/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#171b19",
+  "theme_color": "#171b19",
+  "icons": [
+    {
+      "src": "/graffiti-game/assets/icons/Gemini_Generated_Image_cb808e070ffb0286.jpeg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
