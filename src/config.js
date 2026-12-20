@@ -4,7 +4,7 @@ export const GAME_CONFIG = {
     groundY: 0,
     background: 0x9ca99d,
     fogNear: 65,
-    fogFar: 155
+    fogFar: 300
   },
   player: {
     eyeHeight: 1.68,
