@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 const SPRAY_COLOR = '#c92f36';
 const MAX_MARKS = 700;
-const SPRAY_INTERVAL = 0.065;
+const SPRAY_INTERVAL = 0.04;
 const MAX_DISTANCE = 4.5;
 
 function makeSprayTexture() {
@@ -10,13 +10,25 @@ function makeSprayTexture() {
   canvas.width = 128;
   canvas.height = 128;
   const context = canvas.getContext('2d');
-  const gradient = context.createRadialGradient(64, 64, 5, 64, 64, 63);
-  gradient.addColorStop(0, 'rgba(201,47,54,0.96)');
-  gradient.addColorStop(0.38, 'rgba(201,47,54,0.82)');
-  gradient.addColorStop(0.72, 'rgba(201,47,54,0.34)');
-  gradient.addColorStop(1, 'rgba(201,47,54,0)');
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, 128, 128);
+  const image = context.createImageData(128, 128);
+  for (let y = 0; y < 128; y++) {
+    for (let x = 0; x < 128; x++) {
+      const dx = (x - 63.5) / 58;
+      const dy = (y - 63.5) / 58;
+      const angle = Math.atan2(dy, dx);
+      const edgeNoise = 0.035 * Math.sin(angle * 9) + 0.022 * Math.sin(angle * 17);
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const edge = 0.91 + edgeNoise;
+      const fade = THREE.MathUtils.clamp((edge - distance) / 0.09, 0, 1);
+      const alpha = distance < edge ? Math.round(238 * (0.9 + 0.1 * Math.random()) * fade) : 0;
+      const index = (y * 128 + x) * 4;
+      image.data[index] = 201;
+      image.data[index + 1] = 47;
+      image.data[index + 2] = 54;
+      image.data[index + 3] = alpha;
+    }
+  }
+  context.putImageData(image, 0, 0);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
@@ -25,7 +37,7 @@ function makeSprayTexture() {
 export function createSpraySystem(scene, camera, domElement) {
   const raycaster = new THREE.Raycaster();
   const center = new THREE.Vector2(0, 0);
-  const geometry = new THREE.PlaneGeometry(0.32, 0.32);
+  const geometry = new THREE.PlaneGeometry(0.17, 0.17);
   const material = new THREE.MeshBasicMaterial({
     map: makeSprayTexture(),
     transparent: true,
@@ -67,7 +79,7 @@ export function createSpraySystem(scene, camera, domElement) {
       Math.random() * Math.PI * 2
     );
     mark.quaternion.copy(orientation).multiply(twist);
-    const scale = 0.82 + Math.random() * 0.38;
+    const scale = 0.9 + Math.random() * 0.2;
     mark.scale.set(scale, scale, 1);
     scene.add(mark);
     marks.push(mark);
