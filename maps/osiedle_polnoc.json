@@ -1,0 +1,13 @@
+{
+  "mapId": "osiedle_polnoc",
+  "name": "Osiedle Północ",
+  "version": 1,
+  "description": "Testowa makieta terenu. Budynki są na razie prostymi bryłami.",
+  "objects": [
+    { "type": "blok_mieszkalny_01", "position": [-25, 0, -2], "rotation": 0, "color": "#b7ad98", "floors": 5 },
+    { "type": "blok_mieszkalny_01", "position": [25, 0, 2], "rotation": 90, "color": "#b7ad98", "floors": 5 },
+    { "type": "blok_mieszkalny_01", "position": [-25, 0, 43], "rotation": 0, "color": "#b7ad98", "floors": 5 },
+    { "type": "garaz_01", "position": [20, 0, -34], "rotation": 0, "color": "#777b79" },
+    { "type": "garaz_01", "position": [30, 0, -34], "rotation": 0, "color": "#777b79" }
+  ]
+}
