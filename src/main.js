@@ -188,6 +188,7 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
   ctx.restore();
   // Player marker is fixed and points north/up on the radar; the map rotates underneath it.
   ctx.save(); ctx.translate(size/2,size/2);
+  if (!rotate) ctx.rotate(-playerState.yaw);
   ctx.fillStyle='#f0c66f'; ctx.strokeStyle='#282a25'; ctx.lineWidth=Math.max(1,size/180);
   ctx.beginPath(); ctx.moveTo(0,-size*0.055); ctx.lineTo(size*0.035,size*0.045); ctx.lineTo(0,size*0.025); ctx.lineTo(-size*0.035,size*0.045); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
