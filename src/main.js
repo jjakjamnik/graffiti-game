@@ -197,8 +197,14 @@ const mapPOI = [
   {x:155,z:105,type:'parking',label:'PARKING'}
 ];
 const streets = [
-  {x:0,z:0,w:180,d:13},{x:0,z:0,w:13,d:180},{x:-85,z:0,w:8,d:180},{x:85,z:0,w:8,d:180},
-  {x:0,z:-82,w:180,d:10},{x:130,z:0,w:13,d:360},{x:115,z:85,w:100,d:13},{x:107.5,z:-72,w:55,d:8}
+  {x:0,z:0,w:180,d:13,number:1,labelX:-58,labelZ:0},
+  {x:0,z:0,w:13,d:180,number:2,labelX:0,labelZ:58},
+  {x:-85,z:0,w:8,d:180,number:3,labelX:-85,labelZ:58},
+  {x:85,z:0,w:8,d:180,number:4,labelX:85,labelZ:58},
+  {x:0,z:-82,w:180,d:10,number:5,labelX:-58,labelZ:-82},
+  {x:130,z:0,w:13,d:360,number:6,labelX:130,labelZ:150},
+  {x:115,z:85,w:100,d:13,number:7,labelX:150,labelZ:85},
+  {x:130,z:-112,w:32,d:65,number:8,labelX:130,labelZ:-112}
 ];
 function drawMap(ctx, size, playerState, rotate, detailed = false) {
   const s = size / 360;
@@ -241,6 +247,27 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
     }
   }
   ctx.setLineDash([]);
+
+  // Robocze numery ulic widoczne na pełnej mapie, poza minimapą.
+  if (detailed) {
+    for (const road of streets) {
+      const x = px(road.labelX), y = pz(road.labelZ);
+      const label = '[' + road.number + ']';
+      ctx.font = 'bold 16px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const width = ctx.measureText(label).width + 12;
+      ctx.fillStyle = '#f3e8c9';
+      ctx.strokeStyle = '#343a35';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(x - width/2, y - 12, width, 24, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#202820';
+      ctx.fillText(label, x, y);
+    }
+  }
 
   for (const b of mapObjects) {
     ctx.fillStyle = b.type === 'market' ? '#9a7652' : b.type === 'block' ? '#858b87' : b.type === 'garage' ? '#6d7471' : '#a69a82';
