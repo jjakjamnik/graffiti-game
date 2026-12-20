@@ -56,6 +56,28 @@ export function createSpraySystem(scene, camera, domElement) {
   let previousPoint = null;
   let previousNormal = null;
   let previousObject = null;
+  let spraySize = 1;
+  const sizeIndicator = document.createElement('div');
+  sizeIndicator.className = 'spray-size-indicator';
+  sizeIndicator.textContent = 'ROZPRYSK 100%';
+  document.querySelector('#hud')?.append(sizeIndicator);
+
+  function changeSpraySize(amount) {
+    spraySize = THREE.MathUtils.clamp(Math.round((spraySize + amount) * 10) / 10, 0.5, 2.5);
+    sizeIndicator.textContent = `ROZPRYSK ${Math.round(spraySize * 100)}%`;
+    sizeIndicator.classList.add('visible');
+  }
+  function onKeyDown(event) {
+    if (!enabled || event.repeat) return;
+    if (event.code === 'BracketLeft' || event.key === '[') {
+      event.preventDefault();
+      changeSpraySize(-0.1);
+    } else if (event.code === 'BracketRight' || event.key === ']') {
+      event.preventDefault();
+      changeSpraySize(0.1);
+    }
+  }
+  window.addEventListener('keydown', onKeyDown);
 
   function findTarget() {
     camera.updateMatrixWorld();
@@ -82,7 +104,7 @@ export function createSpraySystem(scene, camera, domElement) {
       Math.random() * Math.PI * 2
     );
     mark.quaternion.copy(orientation).multiply(twist);
-    const scale = 0.9 + Math.random() * 0.2;
+    const scale = (0.9 + Math.random() * 0.2) * spraySize;
     mark.scale.set(scale, scale, 1);
     scene.add(mark);
     marks.push(mark);
@@ -168,11 +190,14 @@ export function createSpraySystem(scene, camera, domElement) {
     setEnabled(value) {
       enabled = value;
       if (!value) spraying = false;
+      sizeIndicator.classList.toggle('visible', value);
       crosshair?.classList.remove('paintable', 'spraying');
     },
     dispose() {
       domElement.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
+      window.removeEventListener('keydown', onKeyDown);
+      sizeIndicator.remove();
       domElement.removeEventListener('contextmenu', onContextMenu);
       for (const mark of marks) scene.remove(mark);
       geometry.dispose();
