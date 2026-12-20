@@ -33,9 +33,9 @@ export function createWorld(scene) {
   addGrassPatch(scene, -28, -35, 30, 20);
   addGrassPatch(scene, 29, 35, 28, 20);
 
-  addBlock01(scene, colliders, -25, -2, 15, 10, Math.PI / 2);
-  addBlock01(scene, colliders, 25, 2, 15, 10, -Math.PI / 2);
-  addBlock01(scene, colliders, -25, 43, 15, 10, Math.PI);
+  addBlock01(scene, colliders, -25, -2, 60, 10, Math.PI / 2);
+  addBlock01(scene, colliders, 25, 2, 60, 10, -Math.PI / 2);
+  addBlock01(scene, colliders, -25, 43, 60, 10, Math.PI);
   addGaragePlaceholder(scene, colliders, 20, -34, 8, 6);
   addGaragePlaceholder(scene, colliders, 30, -34, 8, 6);
 
