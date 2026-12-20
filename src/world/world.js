@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GAME_CONFIG } from '../config.js';
 import {
   addGround, addRoad, addSidewalk, addGrassPatch,
-  addParkingLane, addCurb
+  addParkingLane, addCurb, addRoadMarkings
 } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
@@ -26,21 +26,27 @@ export function createWorld(scene) {
   addRoad(scene, 0, 0, 150, 13);
   addRoad(scene, 0, 0, 13, 150);
 
-  // East-west street: road -> curb -> parking -> curb -> sidewalk.
+  // Sidewalk/parking/curb strips are split into four arms.
+  // This leaves the middle junction open: no curb or pavement crosses the asphalt.
+  const armCenter = 40.75;
+  const armLength = 68.5;
   for (const side of [-1, 1]) {
-    addCurb(scene, 0, side * 6.65, 150, 0.30);
-    addParkingLane(scene, 0, side * 9.15, 150, 4.70);
-    addCurb(scene, 0, side * 11.65, 150, 0.30);
-    addSidewalk(scene, 0, side * 13.15, 150, 2.40);
+    for (const armX of [-armCenter, armCenter]) {
+      addCurb(scene, armX, side * 6.65, armLength, 0.30);
+      addParkingLane(scene, armX, side * 9.15, armLength, 4.70);
+      addCurb(scene, armX, side * 11.65, armLength, 0.30);
+      addSidewalk(scene, armX, side * 13.15, armLength, 2.40);
+    }
+    for (const armZ of [-armCenter, armCenter]) {
+      addCurb(scene, side * 6.65, armZ, 0.30, armLength);
+      addParkingLane(scene, side * 9.15, armZ, 4.70, armLength);
+      addCurb(scene, side * 11.65, armZ, 0.30, armLength);
+      addSidewalk(scene, side * 13.15, armZ, 2.40, armLength);
+    }
   }
 
-  // North-south street, arranged in the same order.
-  for (const side of [-1, 1]) {
-    addCurb(scene, side * 6.65, 0, 0.30, 150);
-    addParkingLane(scene, side * 9.15, 0, 4.70, 150);
-    addCurb(scene, side * 11.65, 0, 0.30, 150);
-    addSidewalk(scene, side * 13.15, 0, 2.40, 150);
-  }
+  // Lane dashes, asphalt edge lines, parking bays and zebra crossings.
+  addRoadMarkings(scene);
 
   // Small green courtyards fit in the gaps between the inner ends of the blocks.
   addGrassPatch(scene, 0, 42, 16, 12);
