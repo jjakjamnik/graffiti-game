@@ -153,6 +153,12 @@ export function createWorld(scene) {
   }
 
 
+  const greyFacades = [
+    0x969a9a, 0xa1a4a2, 0x8e9293, 0xa8aaa7,
+    0x999d9e, 0xb0b1ad, 0x929697, 0xa4a7a5,
+    0x8b9091, 0x9da09e, 0xa9aba8, 0x95999a
+  ];
+
   // Osiedle Północ — new lower-rise residential quarter around streets 9–12.
   const northBlocks = [
     [-48,165,Math.PI], [48,165,Math.PI],
@@ -193,11 +199,6 @@ export function createWorld(scene) {
   addPlayground01(scene, colliders, -48, 76);
   addGrassPatch(scene, 0, -42, 16, 12);
 
-  const greyFacades = [
-    0x969a9a, 0xa1a4a2, 0x8e9293, 0xa8aaa7,
-    0x999d9e, 0xb0b1ad, 0x929697, 0xa4a7a5,
-    0x8b9091, 0x9da09e, 0xa9aba8, 0x95999a
-  ];
   const blockSpots = [
     [-48, 24, Math.PI], [48, 24, Math.PI],
     [-48, 42, Math.PI], [48, 42, Math.PI],
