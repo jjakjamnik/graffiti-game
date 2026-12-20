@@ -1,4 +1,21 @@
 import * as THREE from 'three';
+import asphaltUrl from '../../assets/textures/asphalt.svg';
+import sidewalkUrl from '../../assets/textures/sidewalk.svg';
+import grassUrl from '../../assets/textures/grass.svg';
+
+const loader = new THREE.TextureLoader();
+function loadTiled(url, repeatX = 1, repeatY = 1) {
+  const texture = loader.load(url);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(repeatX, repeatY);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+const asphaltTexture = loadTiled(asphaltUrl, 1, 1);
+const sidewalkTexture = loadTiled(sidewalkUrl, 1, 1);
+const grassTexture = loadTiled(grassUrl, 1, 1);
 
 function plane(scene, width, depth, material, x, z, y = 0.005) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), material);
@@ -8,38 +25,11 @@ function plane(scene, width, depth, material, x, z, y = 0.005) {
   return mesh;
 }
 
-function makeAsphaltTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 128;
-  canvas.height = 128;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#414746';
-  ctx.fillRect(0, 0, 128, 128);
-  for (let i = 0; i < 520; i++) {
-    const x = (i * 47 + 13) % 128;
-    const y = (i * 83 + 29) % 128;
-    ctx.fillStyle = i % 3 === 0 ? '#555b58' : (i % 3 === 1 ? '#363c3a' : '#4b514e');
-    ctx.globalAlpha = 0.22;
-    ctx.fillRect(x, y, i % 5 === 0 ? 2 : 1, 1);
-  }
-  ctx.globalAlpha = 1;
-  for (let i = 0; i < 7; i++) {
-    ctx.fillStyle = '#303634';
-    ctx.globalAlpha = 0.10;
-    ctx.fillRect((i * 37) % 128, (i * 19) % 128, 18, 5);
-  }
-  ctx.globalAlpha = 1;
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
-const asphaltTexture = makeAsphaltTexture();
-
 export function addGround(scene, size) {
-  plane(scene, size, size, new THREE.MeshLambertMaterial({ color: 0x82916e }), 0, 0, -0.02);
+  const texture = grassTexture.clone();
+  texture.repeat.set(size / 9, size / 9);
+  texture.needsUpdate = true;
+  return plane(scene, size, size, new THREE.MeshLambertMaterial({ map: texture }), 0, 0, -0.02);
 }
 
 export function addRoad(scene, x, z, width, depth, y = 0.005) {
@@ -50,11 +40,17 @@ export function addRoad(scene, x, z, width, depth, y = 0.005) {
 }
 
 export function addParkingLane(scene, x, z, width, depth) {
-  plane(scene, width, depth, new THREE.MeshLambertMaterial({ color: 0x777b78 }), x, z, 0.009);
+  const texture = sidewalkTexture.clone();
+  texture.repeat.set(Math.max(1, width / 4), Math.max(1, depth / 2));
+  texture.needsUpdate = true;
+  return plane(scene, width, depth, new THREE.MeshLambertMaterial({ map: texture }), x, z, 0.009);
 }
 
 export function addGrassPatch(scene, x, z, width, depth) {
-  plane(scene, width, depth, new THREE.MeshLambertMaterial({ color: 0x71875d }), x, z, 0.002);
+  const texture = grassTexture.clone();
+  texture.repeat.set(Math.max(1, width / 4), Math.max(1, depth / 4));
+  texture.needsUpdate = true;
+  return plane(scene, width, depth, new THREE.MeshLambertMaterial({ map: texture }), x, z, 0.002);
 }
 
 export function addCurb(scene, x, z, width, depth) {

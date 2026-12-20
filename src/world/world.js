@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import skyUrl from '../../assets/textures/sky.svg';
 import { GAME_CONFIG } from '../config.js';
 import { addGround, addRoad, addGrassPatch, addParkingLane } from './terrain.js';
 import { addBlock01 } from '../buildings/block01.js';
@@ -11,6 +12,15 @@ import { addPlayground01 } from '../objects/playground01.js';
 export function createWorld(scene) {
   const colliders = [];
   const size = GAME_CONFIG.world.size;
+
+  const skyTexture = new THREE.TextureLoader().load(skyUrl);
+  skyTexture.colorSpace = THREE.SRGBColorSpace;
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(240, 32, 20),
+    new THREE.MeshBasicMaterial({ map: skyTexture, side: THREE.BackSide, fog: false })
+  );
+  sky.position.y = 5;
+  scene.add(sky);
 
   const hemi = new THREE.HemisphereLight(0xe5eddf, 0x64645b, 2.0);
   scene.add(hemi);
@@ -27,7 +37,7 @@ export function createWorld(scene) {
   addRoad(scene, 85, 0, 8, 180);
   addRoad(scene, 0, -82, 180, 10);
 
-  // Slightly raised asphalt patches keep every crossing visually continuous.
+  // Raised junction overlays prevent tiny gaps where road surfaces meet.
   addRoad(scene, 0, 0, 13, 13, 0.012);
   addRoad(scene, -85, 0, 8, 13, 0.012);
   addRoad(scene, 85, 0, 8, 13, 0.012);
@@ -61,17 +71,13 @@ export function createWorld(scene) {
   });
 
   addBusStop01(scene, colliders, -22, 13.15, Math.PI);
-
-  // RUCH kiosk on the opposite side of the main street, facing the road.
   addKioskRuch01(scene, colliders, 22, 15.0, Math.PI);
 
-  // A row of small late-1990s neighborhood shops facing the southern street.
   [-48, -24, 0, 24, 48].forEach((sx, index) => {
     const colors = [0xb7a58a, 0x9caa9a, 0xb5b0a1, 0xa89b8c, 0xb9b39f];
     addShop01(scene, colliders, sx, -72, Math.PI, colors[index], ['SPOŻYWCZY', 'WARZYWA', 'MIĘSNY', 'PRASA', 'USŁUGI'][index]);
   });
 
-  // Three simple garages beyond the northern row.
   addGaragePlaceholder(scene, colliders, -13, 76, 8, 6);
   addGaragePlaceholder(scene, colliders, 0, 76, 8, 6);
   addGaragePlaceholder(scene, colliders, 13, 76, 8, 6);

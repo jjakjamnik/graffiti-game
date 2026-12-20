@@ -12,8 +12,8 @@ export const GAME_CONFIG = {
     walkSpeed: 5.2,
     sprintSpeed: 8.4,
     mouseSensitivity: 0.0016,
-    lookSmoothing: 24,
-    movementSmoothing: 14,
+    lookSmoothing: 16,
+    movementSmoothing: 10,
     maxPitch: Math.PI * 0.46
   },
   graphics: {
