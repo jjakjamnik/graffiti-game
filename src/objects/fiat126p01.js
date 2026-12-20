@@ -1,40 +1,45 @@
 import * as THREE from 'three';
 
-// Parked low-poly Fiat 126p-inspired compact car (original game model).
+// More recognizable late-1990s Maluch: short rear-engine silhouette, curved-looking roof,
+// separate windshield/side glass, bumpers and compact wheels.
 export function addFiat126p01(scene, colliders, x, z, rotation = 0, color = 0xc7a64b) {
-  const group=new THREE.Group();
-  const body=new THREE.MeshLambertMaterial({color});
-  const dark=new THREE.MeshLambertMaterial({color:0x252b29});
-  const glass=new THREE.MeshLambertMaterial({color:0x78949a,transparent:true,opacity:0.58,side:THREE.DoubleSide});
-  const chrome=new THREE.MeshLambertMaterial({color:0xb7b9b1});
-  const light=new THREE.MeshLambertMaterial({color:0xe9dfbd});
-  const red=new THREE.MeshLambertMaterial({color:0x9d302b});
-  const box=(w,h,d,px,py,pz,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(px,py,pz);group.add(m);return m;};
-  // Rounded-looking compact body made from a few simple low-poly volumes.
-  box(3.15,0.72,1.42,0,0.70,0,body);
-  box(1.78,0.78,1.16,0,1.35,-0.10,body);
-  box(1.66,0.62,1.16,0,1.39,-0.10,glass);
-  box(0.08,0.82,1.5,-1.47,0.78,0,dark);
-  box(0.08,0.82,1.5,1.47,0.78,0,dark);
-  // Bumpers, lamps and rear/front trim.
-  box(0.16,0.18,1.55,0,0.48,0.80,chrome);
-  box(0.16,0.18,1.55,0,0.48,-0.80,chrome);
-  for(const px of [-1.18,1.18]) { box(0.12,0.22,0.28,px,0.86,0.75,light);box(0.12,0.20,0.25,px,0.84,-0.75,red); }
-  // Four dark tires with simple silver hubs.
-  for(const px of [-1.0,1.0]) for(const pz of [-0.48,0.48]) {
-    const wheel=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.20,12),dark);
-    wheel.rotation.x=Math.PI/2;wheel.position.set(px,0.42,pz);group.add(wheel);
-    const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.215,10),chrome);
-    hub.rotation.x=Math.PI/2;hub.position.set(px,0.42,pz+(pz<0?-0.11:0.11));group.add(hub);
-  }
-  // Simple period-style white registration plates.
-  for(const pz of [-0.84,0.84]) {
-    const plate=box(0.48,0.16,0.025,0,0.58,pz,light);
-    plate.material=light;
-  }
-  group.position.set(x,0,z);group.rotation.y=rotation;scene.add(group);
-  const c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation));
-  const hx=(3.4*c+1.75*s)/2,hz=(1.75*c+3.4*s)/2;
-  colliders.push({min:new THREE.Vector3(x-hx,0,z-hz),max:new THREE.Vector3(x+hx,1.9,z+hz)});
-  return group;
+ const g=new THREE.Group();
+ const paint=new THREE.MeshLambertMaterial({color}), glass=new THREE.MeshLambertMaterial({color:0x344c50,side:THREE.DoubleSide}), rubber=new THREE.MeshLambertMaterial({color:0x202321}), chrome=new THREE.MeshLambertMaterial({color:0xb8b8ad}), lamp=new THREE.MeshLambertMaterial({color:0xe9dfbd}), tail=new THREE.MeshLambertMaterial({color:0x9d302b}), black=new THREE.MeshLambertMaterial({color:0x303431});
+ const box=(w,h,d,px,py,pz,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(px,py,pz);g.add(m);return m;};
+ // Main rounded impression from overlapping tapered volumes.
+ const lower=new THREE.Mesh(new THREE.BoxGeometry(3.05,.72,1.42),paint);lower.position.set(0,.68,0);g.add(lower);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.82,.83,1.22),paint);cabin.position.set(-.05,1.31,-.10);g.add(cabin);
+ // sloping front and rear glass, with roof cap.
+ box(1.48,.57,.035,0,1.39,.525,glass);
+ box(1.42,.54,.035,0,1.39,-.725,glass);
+ box(1.72,.12,1.24,-.05,1.76,-.10,paint);
+ // Side windows and narrow pillars.
+ for(const side of [-1,1]){
+  box(1.30,.52,.025,-.05,1.39,side*.625,glass);
+  for(const px of [-.78,.66]) box(.075,.68,.045,px,1.38,side*.64,paint);
+  box(2.85,.09,.07,0,.91,side*.72,chrome);
+ }
+ // Front and rear panels, bumpers and period lights.
+ box(.18,.16,1.48,0,.48,.78,chrome); box(.18,.16,1.48,0,.48,-.78,chrome);
+ for(const side of [-1,1]){
+  box(.16,.20,.28,side*1.17,.82,.735,lamp);
+  box(.15,.20,.25,side*1.17,.82,-.735,tail);
+  box(.22,.08,.08,side*1.12,.52,.79,black);
+ }
+ // Wheel arches as dark trim and four small wheels.
+ for(const px of [-1.0,1.0]) for(const pz of [-.49,.49]){
+  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.19,12),rubber);wheel.rotation.x=Math.PI/2;wheel.position.set(px,.43,pz);g.add(wheel);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.205,10),chrome);hub.rotation.x=Math.PI/2;hub.position.set(px,.43,pz+(pz<0?-.105:.105));g.add(hub);
+ }
+ // Door seams, handles, mirrors and slim registration plates.
+ for(const side of [-1,1]){
+  for(const px of [-.48,.50]) box(.025,.56,.018,px,.99,side*.716,black);
+  box(.16,.045,.045,.18,1.20,side*.70,chrome);
+  box(.13,.10,.12,-.78,1.28,side*.72,paint);
+ }
+ for(const pz of [-.84,.84]) box(.48,.14,.025,0,.57,pz,chrome);
+ g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+ const c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation)),hx=(3.35*c+1.75*s)/2,hz=(1.75*c+3.35*s)/2;
+ colliders.push({min:new THREE.Vector3(x-hx,0,z-hz),max:new THREE.Vector3(x+hx,1.95,z+hz)});
+ return g;
 }
