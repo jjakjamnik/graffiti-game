@@ -19,7 +19,7 @@ import { addBench02 } from '../objects/bench02.js';
 import { addClothesline01 } from '../objects/clothesline01.js';
 import { addEuroTower01 } from '../buildings/euroTower01.js';
 import { addPharmacy01 } from '../buildings/pharmacy01.js';
-import { addStreetBin01, addNewspaperStand01, addWoodenCrates01, addBicycleRack01 } from '../objects/streetClutter01.js';
+import { addStreetBin01, addNewspaperStand01, addWoodenCrates01, addBicycleRack01, addMailbox01, addOldBicycle01 } from '../objects/streetClutter01.js';
 
 function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, fixedWidth, fixedDepth) {
   const cuts = gapCenters
@@ -189,6 +189,8 @@ export function createWorld(scene) {
   addNewspaperStand01(scene,258,119,Math.PI);
   addWoodenCrates01(scene,224,103,0);
   addBicycleRack01(scene,246,119,Math.PI/2);
+  addMailbox01(scene,190,224,Math.PI/2);
+  addOldBicycle01(scene,252,238,Math.PI/2);
   addStreetLamp01(scene,180,158);
   addStreetLamp01(scene,285,218);
   addStreetLamp01(scene,180,244);
