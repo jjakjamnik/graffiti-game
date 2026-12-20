@@ -13,6 +13,8 @@ export function createPlayerController(camera, domElement, colliders, config) {
   let pitch = 0;
   let targetYaw = 0;
   let targetPitch = 0;
+  let touchMoveX = 0;
+  let touchMoveY = 0;
 
   const movementKeys = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
   const keyDown = (event) => {
@@ -54,7 +56,9 @@ export function createPlayerController(camera, domElement, colliders, config) {
     if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(forward);
     if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
     if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
-    if (move.lengthSq() > 0) move.normalize();
+    move.x += right.x * touchMoveX + forward.x * touchMoveY;
+    move.z += right.z * touchMoveX + forward.z * touchMoveY;
+    if (move.lengthSq() > 1) move.normalize();
     const sprinting = keys.has('ShiftLeft') || keys.has('ShiftRight');
     targetVelocity.copy(move).multiplyScalar(sprinting ? config.sprintSpeed : config.walkSpeed);
     const movementBlend = 1 - Math.exp(-(config.movementSmoothing ?? 14) * delta);
@@ -70,9 +74,11 @@ export function createPlayerController(camera, domElement, colliders, config) {
     update,
     getMapState() { return { x: playerPosition.x, z: playerPosition.z, yaw }; },
     setMouseSensitivity(value) { config.mouseSensitivity = value; },
+    setTouchMovement(x, y) { touchMoveX = THREE.MathUtils.clamp(x, -1, 1); touchMoveY = THREE.MathUtils.clamp(y, -1, 1); },
+    touchLook(dx, dy) { targetYaw -= dx * config.mouseSensitivity * 2.2; targetPitch -= dy * config.mouseSensitivity * 2.2; targetPitch = THREE.MathUtils.clamp(targetPitch, -config.maxPitch, config.maxPitch); },
     setEnabled(value) {
       enabled = value;
-      if (!value) { keys.clear(); velocity.set(0,0,0); targetVelocity.set(0,0,0); }
+      if (!value) { keys.clear(); touchMoveX = 0; touchMoveY = 0; velocity.set(0,0,0); targetVelocity.set(0,0,0); }
     },
     dispose() {
       window.removeEventListener('keydown', keyDown);
