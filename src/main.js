@@ -198,7 +198,7 @@ function animate() {
   const delta = Math.min(clock.getDelta(), 0.05);
   player.update(delta);
   const state = player.getMapState();
-  drawMap(miniContext, 220, state, true, false);
+  drawMap(miniContext, 440, state, true, false);
   if (mapOpen) drawMap(mapContext, 760, state, false, true);
   renderer.render(scene, camera);
 }
