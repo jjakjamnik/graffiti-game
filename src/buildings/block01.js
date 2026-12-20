@@ -59,7 +59,7 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
   // Two modest concrete balconies on each of the four residential floors.
   for (let floor = 1; floor < floors; floor++) {
     const y = floor * floorHeight + 0.78;
-    for (const bx of [-3.5, 3.5]) {
+    for (const bx of [-5.25, 5.25]) {
       const front = depth / 2 + 0.72;
       box(group, 2.45, 0.18, 1.55, bx, y, front, materials.concrete);
       box(group, 2.45, 0.09, 0.08, bx, y + 0.08, front + 0.73, materials.darkConcrete);
