@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171b19" />
+    <title>Graffiti Game — Prototyp</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <div id="hud">
+        <div class="brand">GRAFFITI <span>GAME</span></div>
+        <div class="location">OSIEDLE PÓŁNOC <span>· PROTOTYP</span></div>
+        <div class="crosshair" aria-hidden="true"></div>
+        <div id="hint">WASD — ruch&nbsp;&nbsp; SHIFT — sprint&nbsp;&nbsp; ESC — kursor</div>
+      </div>
+      <div id="start-screen">
+        <div class="start-card">
+          <div class="eyebrow">WERSJA 0.1 · FUNDAMENTY</div>
+          <h1>Osiedle<br /><span>Północ</span></h1>
+          <p>Mały kawałek miasta. Wielki początek.</p>
+          <button id="start-button" type="button">WEJDŹ DO GRY</button>
+          <div class="controls">WASD — poruszanie · Mysz — rozglądanie · SHIFT — sprint</div>
+        </div>
+      </div>
+      <div id="status" role="status">Ładowanie świata…</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
