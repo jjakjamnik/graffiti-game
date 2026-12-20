@@ -79,13 +79,16 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
       const front = depth / 2 + 0.72;
       box(group, 2.45, 0.18, 1.55, bx, y, front, materials.concrete);
       box(group, 2.45, 0.09, 0.08, bx, y + 0.08, front + 0.73, materials.darkConcrete);
-      // Metal balcony rail: top rail and five slim vertical bars.
-      box(group, 2.38, 0.07, 0.07, bx, y + 1.0, front + 0.73, materials.metal);
-      for (let post = -2; post <= 2; post++) {
-        box(group, 0.055, 0.92, 0.055, bx + post * 0.47, y + 0.54, front + 0.73, materials.metal);
+      // Side railings only: the balcony front stays open for the exit.
+      // Each side has a top rail and slim vertical bars running front-to-back.
+      for (const side of [-1, 1]) {
+        const railX = bx + side * 1.15;
+        box(group, 0.07, 0.07, 1.48, railX, y + 1.0, front, materials.metal);
+        for (let post = 0; post <= 3; post++) {
+          const railZ = front - 0.68 + post * 0.45;
+          box(group, 0.055, 0.92, 0.055, railX, y + 0.54, railZ, materials.metal);
+        }
       }
-      box(group, 0.07, 0.95, 0.07, bx - 1.15, y + 0.52, front + 0.73, materials.metal);
-      box(group, 0.07, 0.95, 0.07, bx + 1.15, y + 0.52, front + 0.73, materials.metal);
     }
   }
 
