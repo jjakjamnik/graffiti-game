@@ -1,6 +1,15 @@
 import * as THREE from 'three';
 
-const SPRAY_COLOR = '#c92f36';
+const SPRAY_COLORS = [
+  { name: 'CZERWONY', hex: '#c92f36' },
+  { name: 'NIEBIESKI', hex: '#2878c7' },
+  { name: 'CZARNY', hex: '#171717' },
+  { name: 'BIAŁY', hex: '#f0eee6' },
+  { name: 'ZIELONY', hex: '#319653' },
+  { name: 'ŻÓŁTY', hex: '#e5c52f' },
+  { name: 'FIOLETOWY', hex: '#884bb5' },
+  { name: 'POMARAŃCZOWY', hex: '#e77b2d' }
+];
 const MAX_MARKS = 5000;
 const SPRAY_INTERVAL = 0.12;
 const MAX_DISTANCE = 4.5;
@@ -22,9 +31,9 @@ function makeSprayTexture() {
       const fade = THREE.MathUtils.clamp((edge - distance) / 0.09, 0, 1);
       const alpha = distance < edge ? Math.round(238 * (0.9 + 0.1 * Math.random()) * fade) : 0;
       const index = (y * 128 + x) * 4;
-      image.data[index] = 201;
-      image.data[index + 1] = 47;
-      image.data[index + 2] = 54;
+      image.data[index] = 255;
+      image.data[index + 1] = 255;
+      image.data[index + 2] = 255;
       image.data[index + 3] = alpha;
     }
   }
@@ -40,6 +49,7 @@ export function createSpraySystem(scene, camera, domElement) {
   const geometry = new THREE.PlaneGeometry(0.17, 0.17);
   const material = new THREE.MeshBasicMaterial({
     map: makeSprayTexture(),
+    color: SPRAY_COLORS[0].hex,
     transparent: true,
     alphaTest: 0.015,
     depthWrite: false,
@@ -57,9 +67,20 @@ export function createSpraySystem(scene, camera, domElement) {
   let previousNormal = null;
   let previousObject = null;
   let spraySize = 1;
+  let colorIndex = 0;
   const sizeIndicator = document.createElement('div');
   sizeIndicator.className = 'spray-size-indicator';
   sizeIndicator.textContent = 'ROZPRYSK 100%';
+  const colorIndicator = document.createElement('div');
+  colorIndicator.className = 'spray-color-indicator';
+  document.querySelector('#hud')?.append(colorIndicator);
+  function updateColorIndicator() {
+    const color = SPRAY_COLORS[colorIndex];
+    material.color.set(color.hex);
+    colorIndicator.textContent = `${colorIndex + 1} · ${color.name}`;
+    colorIndicator.style.setProperty('--spray-color', color.hex);
+  }
+  updateColorIndicator();
   document.querySelector('#hud')?.append(sizeIndicator);
 
   function changeSpraySize(amount) {
@@ -69,6 +90,15 @@ export function createSpraySystem(scene, camera, domElement) {
   }
   function onKeyDown(event) {
     if (!enabled || event.repeat) return;
+    if (event.code.startsWith('Digit')) {
+      const digit = Number(event.code.slice(5));
+      if (digit >= 1 && digit <= SPRAY_COLORS.length) {
+        event.preventDefault();
+        colorIndex = digit - 1;
+        updateColorIndicator();
+      }
+      return;
+    }
     if (event.code === 'BracketLeft' || event.key === '[') {
       event.preventDefault();
       changeSpraySize(-0.1);
@@ -191,6 +221,7 @@ export function createSpraySystem(scene, camera, domElement) {
       enabled = value;
       if (!value) spraying = false;
       sizeIndicator.classList.toggle('visible', value);
+      colorIndicator.classList.toggle('visible', value);
       crosshair?.classList.remove('paintable', 'spraying');
     },
     dispose() {
@@ -198,6 +229,7 @@ export function createSpraySystem(scene, camera, domElement) {
       window.removeEventListener('mouseup', onMouseUp);
       window.removeEventListener('keydown', onKeyDown);
       sizeIndicator.remove();
+      colorIndicator.remove();
       domElement.removeEventListener('contextmenu', onContextMenu);
       for (const mark of marks) scene.remove(mark);
       geometry.dispose();
