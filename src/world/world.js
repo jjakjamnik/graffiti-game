@@ -191,9 +191,9 @@ export function createWorld(scene) {
   addBicycleRack01(scene,246,119,Math.PI/2);
   addMailbox01(scene,190,224,Math.PI/2);
   addOldBicycle01(scene,252,238,Math.PI/2);
-  addStreetLamp01(scene,180,158);
-  addStreetLamp01(scene,285,218);
-  addStreetLamp01(scene,180,244);
+  addStreetLamp01(scene,colliders,180,158);
+  addStreetLamp01(scene,colliders,285,218);
+  addStreetLamp01(scene,colliders,180,244);
   addBench02(scene,colliders,190,245,Math.PI/2);
   addBench02(scene,colliders,282,145,Math.PI/2);
 
