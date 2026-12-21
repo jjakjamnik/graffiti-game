@@ -194,8 +194,8 @@ export function createWorld(scene) {
   addStreetLamp01(scene,180,158);
   addStreetLamp01(scene,285,218);
   addStreetLamp01(scene,180,244);
-  addBench02(scene,190,245,Math.PI/2);
-  addBench02(scene,282,145,Math.PI/2);
+  addBench02(scene,colliders,190,245,Math.PI/2);
+  addBench02(scene,colliders,282,145,Math.PI/2);
 
   // A second playground and simple estate furniture in Europa.
   addPlayground01(scene,colliders,218,95);
