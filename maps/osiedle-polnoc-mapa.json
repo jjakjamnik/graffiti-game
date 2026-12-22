@@ -18099,41 +18099,6 @@
       "rotation": 2
     },
     {
-      "id": "polnoc-02586",
-      "type": "garage",
-      "x": 84,
-      "z": 92,
-      "rotation": 2
-    },
-    {
-      "id": "polnoc-02587",
-      "type": "garage",
-      "x": 96,
-      "z": 92,
-      "rotation": 2
-    },
-    {
-      "id": "polnoc-02588",
-      "type": "garage",
-      "x": 108,
-      "z": 92,
-      "rotation": 2
-    },
-    {
-      "id": "polnoc-02589",
-      "type": "garage",
-      "x": 120,
-      "z": 92,
-      "rotation": 2
-    },
-    {
-      "id": "polnoc-02590",
-      "type": "garage",
-      "x": 84,
-      "z": 92,
-      "rotation": 2
-    },
-    {
       "id": "polnoc-02591",
       "type": "playground",
       "x": -60,
