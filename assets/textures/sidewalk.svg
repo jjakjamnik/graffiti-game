@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="8"/><feColorMatrix values=".5 0 0 0 .28 .5 0 0 0 .27 .5 0 0 0 .24 0 0 0 .18 0"/></filter></defs><rect width="512" height="512" fill="#aaa99e"/><rect width="512" height="512" filter="url(#noise)" opacity=".24"/><g fill="none" stroke="#777970" stroke-width="5" opacity=".68"><path d="M0 128H512M0 256H512M0 384H512M128 0V128M384 0V128M0 128V256M256 128V256M512 128V256M128 256V384M384 256V384M0 384V512M256 384V512M512 384V512"/></g><g stroke="#d4d0c3" stroke-width="2" opacity=".55"><path d="M0 124H512M0 252H512M0 380H512"/></g><g fill="#66685f" opacity=".12"><path d="M25 35l22-8 9 5-18 10zM300 180l32-7 12 6-29 8zM180 430l27-5 8 6-28 7z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <filter id="stone"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="18" stitchTiles="stitch"/><feColorMatrix values=".42 0 0 0 .30 .42 0 0 0 .29 .42 0 0 0 .26 0 0 0 .24 0"/></filter>
+ <pattern id="pores" width="53" height="47" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r="2" fill="#77786f" opacity=".22"/><circle cx="33" cy="31" r="1.5" fill="#e1ddcf" opacity=".5"/><path d="M17 7l5-2m13 34l5-2M2 42l4-1" stroke="#65675f" stroke-width="1.4" opacity=".22"/></pattern>
+ <linearGradient id="slab" x2="0" y2="1"><stop stop-color="#c1bfb3"/><stop offset=".48" stop-color="#aaa99e"/><stop offset="1" stop-color="#96968d"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="#77786f"/>
+<g>
+ <rect x="3" y="3" width="250" height="250" rx="2" fill="url(#slab)"/><rect x="259" y="3" width="250" height="250" rx="2" fill="url(#slab)"/>
+ <rect x="3" y="259" width="250" height="250" rx="2" fill="url(#slab)"/><rect x="259" y="259" width="250" height="250" rx="2" fill="url(#slab)"/>
+</g>
+<rect width="512" height="512" filter="url(#stone)" opacity=".34"/>
+<rect width="512" height="512" fill="url(#pores)"/>
+<g fill="none" stroke="#777970" stroke-width="3" opacity=".55"><path d="M256 0V512M0 256H512"/></g>
+<g fill="none" stroke="#e0ddd1" stroke-width="2" opacity=".58"><path d="M4 5H252M4 5V252M260 5H508M260 5V252M4 261H252M4 261V508M260 261H508M260 261V508"/></g>
+<g fill="#6e7068" opacity=".13"><path d="M36 58l30-8 22 5-28 9zM310 178l44-8 19 6-37 10zM170 420l35-6 21 9-40 7zM400 65l26-5 18 7-30 6z"/></g>
+</svg>
