@@ -23,7 +23,7 @@ if(previewPos&&!moveMode&&!areaMode&&defs[tool].kind!=='surface'){
  const d=defs[tool],lamp=tool==='lamp',rw=previewRotation%2?d.h:d.w,rh=previewRotation%2?d.w:d.h;
  const cx=lamp?snapVal(previewPos.x):snapVal(previewPos.x-d.w/2)+d.w/2,cz=lamp?snapVal(previewPos.z):snapVal(previewPos.z-d.h/2)+d.h/2;
  const px=cx-rw/2,pz=cz-rh/2;
- const overlaps=world.items.some(it=>{if(defs[it.type].kind==='surface')return false;const a=defs[it.type],aw=it.rotation%2?a.h:a.w,ah=it.rotation%2?a.w:a.h,ax=it.x+(a.w-aw)/2,az=it.z+(a.h-ah)/2;return px<ax+aw&&px+rw>ax&&pz<az+ah&&pz>az-rh&&pz+rh>az});
+ const overlaps=world.items.some(it=>{if(defs[it.type].kind==='surface')return false;const a=defs[it.type],aw=it.rotation%2?a.h:a.w,ah=it.rotation%2?a.w:a.h,ax=it.x+(a.w-aw)/2,az=it.z+(a.h-ah)/2;return px<ax+aw&&px+rw>ax&&pz<az+ah&&pz+rh>az});
  const ghost={type:tool,x:cx-d.w/2,z:cz-d.h/2,rotation:previewRotation};
  ctx.save();ctx.globalAlpha=.48;drawObject(ghost);ctx.globalAlpha=1;ctx.translate(px+d.w/2,pz+d.h/2);ctx.strokeStyle=overlaps?'#d94b3f':'#e9f2c5';ctx.lineWidth=.22;ctx.setLineDash([.55,.3]);ctx.strokeRect(-rw/2,-rh/2,rw,rh);ctx.setLineDash([]);ctx.restore();
  previewLabel={x:cx,z:cz,text:rw+' × '+rh+' m'+(lamp?' · narożnik siatki':'')+(previewRotation?' · obrót '+(previewRotation*90)+'°':''),overlaps};
