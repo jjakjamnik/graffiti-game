@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import defaultMap from '../maps/osiedle-polnoc-mapa.json';
 const GRID=4, view=document.querySelector('#view');
 const defs={
  block:{name:'Blok mieszkalny',cat:'buildings',w:60,d:10,h:14,color:0xa8a69a},
