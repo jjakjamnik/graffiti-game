@@ -3,8 +3,8 @@ import * as THREE from 'three';
 // Compact public telephone booth inspired by Polish street furniture of the 1990s.
 export function addPhoneBooth01(scene, colliders, x, z, rotation = 0) {
   const group = new THREE.Group();
-  const red = new THREE.MeshLambertMaterial({color:0x9d302b});
-  const dark = new THREE.MeshLambertMaterial({color:0x373d3a});
+  const red = new THREE.MeshLambertMaterial({color:0x172d58});
+  const dark = new THREE.MeshLambertMaterial({color:0x101c32});
   const glass = new THREE.MeshLambertMaterial({color:0xb8d0ca,transparent:true,opacity:0.30,side:THREE.DoubleSide});
   const phone = new THREE.MeshLambertMaterial({color:0xd6c6a0});
   const box=(w,h,d,px,py,pz,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(px,py,pz);group.add(m);return m;};
