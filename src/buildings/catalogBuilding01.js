@@ -1,0 +1,56 @@
+import * as THREE from 'three';
+
+const dimensions={
+ netto:[28,20,6],grocery:[10,8,4],greengrocer:[9,8,3.5],liquor:[9,8,3.5],
+ zabka:[10,8,4],school:[42,28,9],church:[28,20,11],postoffice:[18,12,5],shop:[10,8,4]
+};
+const labels={netto:'NETTO',grocery:'SPOŻYWCZY',greengrocer:'WARZYWA',liquor:'MONOPOLOWY',zabka:'ŻABKA',school:'SZKOŁA PODSTAWOWA',church:'KOŚCIÓŁ',postoffice:'POCZTA',shop:'SKLEP'};
+const colors={netto:0xd5d0c2,grocery:0xb8a88c,greengrocer:0x9ca77f,liquor:0x968577,zabka:0x9aab79,school:0xb9b4a4,church:0xb9b09d,postoffice:0xc9bca5,shop:0xb9a17c};
+
+export function addCatalogBuilding01(scene,colliders,x,z,rotation=0,type='shop'){
+ const [w,d,h]=dimensions[type]||dimensions.shop,g=new THREE.Group();
+ const wall=new THREE.MeshLambertMaterial({color:colors[type]||0xb9a17c});
+ const trim=new THREE.MeshLambertMaterial({color:0x6d7069});
+ const glass=new THREE.MeshLambertMaterial({color:0x597176,side:THREE.DoubleSide});
+ const dark=new THREE.MeshLambertMaterial({color:0x3e4541});
+ const box=(bw,bh,bd,px,py,pz,material)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),material);m.position.set(px,py,pz);g.add(m);return m;};
+ box(w,h,d,0,h/2,0,wall);box(w+.35,.18,d+.35,0,h+.08,0,trim);
+ // Repeated windows and a clearly visible front entrance.
+ const windowCount=type==='school'?9:Math.max(2,Math.floor(w/3.2));
+ for(let i=0;i<windowCount;i++){
+  const px=-w/2+1.8+i*((w-3.6)/Math.max(1,windowCount-1));
+  if(Math.abs(px)<1.2&&type!=='school')continue;
+  const wy=type==='school'?5.2:Math.min(2.0,h*.52);
+  box(type==='school'?1.5:1.55,type==='school'?1.5:1.45,.08,px,wy,d/2+.05,trim);
+  box(type==='school'?1.28:1.34,type==='school'?1.28:1.25,.035,px,wy,d/2+.10,glass);
+ }
+ if(type!=='school'&&type!=='church'){
+  box(1.25,2.25,.12,0,1.15,d/2+.06,dark);
+  box(1.0,2.0,.04,0,1.15,d/2+.13,glass);
+ }
+ // Store fascia / school plaque.
+ const canvas=document.createElement('canvas');canvas.width=768;canvas.height=144;
+ const ctx=canvas.getContext('2d');
+ const signColor=type==='netto'?'#174b8b':type==='zabka'?'#238347':type==='postoffice'?'#a52e32':type==='pharmacy'?'#246b49':'#6b4c37';
+ ctx.fillStyle=signColor;ctx.fillRect(0,0,768,144);
+ ctx.fillStyle='#f5f0df';ctx.font='bold 64px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(labels[type]||'SKLEP',384,74,730);
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w-1,12),Math.min(1.2,h*.22)),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+ sign.position.set(0,h-.75,d/2+.13);g.add(sign);
+ if(type==='church'){
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(11,5,4),new THREE.MeshLambertMaterial({color:0x756b5e}));
+  roof.position.set(0,h+2.3,0);roof.rotation.y=Math.PI/4;g.add(roof);
+  box(4.2,12,4.2,-9,6.0,d/2-3,wall);
+  const spire=new THREE.Mesh(new THREE.ConeGeometry(2.3,5,4),new THREE.MeshLambertMaterial({color:0x62584d}));
+  spire.position.set(-9,14.5,d/2-3);spire.rotation.y=Math.PI/4;g.add(spire);
+  box(.18,2.2,.18,-9,18,d/2-3,trim);box(1.0,.16,.16,-9,18.3,d/2-3,trim);
+ }
+ if(type==='school'){
+  box(5.5,.7,.25,0,h-.9,d/2+.16,0x8c4d35);
+ }
+ g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+ const c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation));
+ const hx=(w*c+d*s)/2+.25,hz=(d*c+w*s)/2+.25;
+ colliders.push({min:new THREE.Vector3(x-hx,0,z-hz),max:new THREE.Vector3(x+hx,h+7,z+hz)});
+ return g;
+}
