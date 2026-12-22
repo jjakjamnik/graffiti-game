@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#26352d">
+  <title>WARSZTAT MIASTA — OSIEDLE PÓŁNOC 98'</title>
+  <link rel="stylesheet" href="./src/editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PÓŁNOC <b>WARSZTAT MIASTA</b></div>
+    <div class="top-actions"><span id="save-state">NOWY PROJEKT</span><button id="save">ZAPISZ</button><button id="export">EKSPORTUJ JSON</button><label class="file-button">WCZYTAJ JSON<input id="import" type="file" accept=".json,application/json"></label><a href="./">WRÓĆ DO GRY</a></div>
+  </header>
+  <main class="layout">
+    <aside class="tools">
+      <div class="panel-title">KATALOG ELEMENTÓW</div>
+      <p class="hint">Wybierz element, następnie klikaj na planszy. Możesz też przeciągać drogi i nawierzchnie.</p>
+      <div class="category">NAWIERZCHNIE</div>
+      <div class="palette" id="surfaces">
+        <button data-kind="grass"><i class="swatch grass"></i> Trawnik</button>
+        <button data-kind="asphalt"><i class="swatch asphalt"></i> Asfalt</button>
+        <button data-kind="sidewalk"><i class="swatch sidewalk"></i> Chodnik</button>
+        <button data-kind="dirt"><i class="swatch dirt"></i> Ziemia</button>
+      </div>
+      <div class="category">BUDYNKI</div>
+      <div class="palette" id="buildings">
+        <button data-kind="block"><i class="symbol block"></i> Blok mieszkalny</button>
+        <button data-kind="tower"><i class="symbol tower"></i> Wieżowiec Europa</button>
+        <button data-kind="shop"><i class="symbol shop"></i> Sklep osiedlowy</button>
+        <button data-kind="kiosk"><i class="symbol kiosk"></i> Kiosk RUCH</button>
+        <button data-kind="garage"><i class="symbol garage"></i> Garaż</button>
+      </div>
+      <div class="category">OBIEKTY</div>
+      <div class="palette" id="props">
+        <button data-kind="tree"><i class="symbol tree"></i> Drzewo</button>
+        <button data-kind="lamp"><i class="symbol lamp"></i> Latarnia</button>
+        <button data-kind="bench"><i class="symbol bench"></i> Ławka</button>
+        <button data-kind="car"><i class="symbol car"></i> Samochód</button>
+        <button data-kind="bin"><i class="symbol bin"></i> Śmietnik</button>
+        <button data-kind="playground"><i class="symbol play"></i> Plac zabaw</button>
+      </div>
+      <div class="category">NARZĘDZIA</div>
+      <div class="tool-actions">
+        <button id="select-tool">↖ Zaznacz / przesuń</button>
+        <button id="rotate-tool">↻ Obróć obiekt (R)</button>
+        <button id="delete-tool">✕ Usuń zaznaczony</button>
+        <button id="clear-tool" class="danger">Wyczyść planszę</button>
+      </div>
+      <div class="selected-box"><b>AKTYWNY ELEMENT</b><span id="selected-name">Trawnik</span><small id="selected-size">Pole 4 × 4 m</small></div>
+    </aside>
+    <section class="workarea">
+      <div class="toolbar">
+        <div><b>MAPA:</b> OSIEDLE PÓŁNOC · ROBOCZA</div>
+        <div class="view-actions"><button id="zoom-out">−</button><span id="zoom-label">100%</span><button id="zoom-in">+</button><button id="grid-toggle" class="active">SIATKA</button><button id="snap-toggle" class="active">PRZYCIĄGANIE</button></div>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap"><canvas id="city-canvas"></canvas>
+        <div class="canvas-help">LEWY KLIK — POSTAW / ZAZNACZ · R — OBRÓĆ · DELETE — USUŃ · KÓŁKO — ZOOM</div>
+      </div>
+      <footer class="statusbar"><span id="cursor-pos">X: 0 m · Z: 0 m</span><span id="object-count">OBIEKTY: 0</span><span>SIATKA: 4 m</span><span>WERSJA TESTOWA 0.1</span></footer>
+    </section>
+  </main>
+  <script type="module" src="./src/editor.js"></script>
+</body>
+</html>
