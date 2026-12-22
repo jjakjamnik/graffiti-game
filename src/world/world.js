@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GAME_CONFIG } from '../config.js';
-import { addGround, addRoad, addGrassPatch, addParkingLane, addSidewalk, addCurb, addSurfaceTiles } from './terrain.js';
+import { addGround, addRoad, addGrassPatch, addParkingLane, addSidewalk, addCurb, addSurfaceTiles, setSky } from './terrain.js';
 import editorLayout from '../../maps/osiedle-polnoc-mapa.json';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
@@ -170,8 +170,8 @@ export function createWorld(scene) {
   // this hand-authored street plan during normal gameplay.
   const size = 560; // Two connected estates plus the woodland edge.
 
-  // A plain background avoids the oversized sky sphere that was visible from the street.
-  scene.background = new THREE.Color(0x9caeb5);
+  // Real panoramic sky texture; fog continues to affect distant world geometry.
+  setSky(scene);
 
   const hemi = new THREE.HemisphereLight(0xe5eddf, 0x64645b, 1.8);
   scene.add(hemi);
