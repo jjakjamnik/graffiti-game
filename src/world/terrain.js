@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import asphaltUrl from '../../assets/textures/asphalt.svg';
+import asphaltUrl from '../../road_texture.jpeg';
 import sidewalkUrl from '../../assets/textures/sidewalk.svg';
-import grassUrl from '../../assets/textures/grass.svg';
+import grassUrl from '../../grass_texture.jpeg';
+import skyUrl from '../../sky_texture.jpeg';
 
 const loader = new THREE.TextureLoader();
 function loadTiled(url, repeatX = 1, repeatY = 1) {
@@ -16,6 +17,14 @@ function loadTiled(url, repeatX = 1, repeatY = 1) {
 const asphaltTexture = loadTiled(asphaltUrl, 1, 1);
 const sidewalkTexture = loadTiled(sidewalkUrl, 1, 1);
 const grassTexture = loadTiled(grassUrl, 1, 1);
+
+// Equirectangular panorama used as the game's sky background.
+export function setSky(scene) {
+  const sky = loader.load(skyUrl);
+  sky.mapping = THREE.EquirectangularReflectionMapping;
+  sky.colorSpace = THREE.SRGBColorSpace;
+  scene.background = sky;
+}
 
 function plane(scene, width, depth, material, x, z, y = 0.005) {
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), material);
