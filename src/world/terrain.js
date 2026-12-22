@@ -66,3 +66,46 @@ export function addCurb(scene, x, z, width, depth) {
   scene.add(curb);
   return curb;
 }
+
+
+// Draw editor surface cells in four instanced batches instead of hundreds of meshes.
+export function addSurfaceTiles(scene, items, grid = 4) {
+  const surfaceDefs = {
+    grass: { texture: grassTexture, y: 0.001 },
+    dirt: { color: 0x9b8568, y: 0.003 },
+    asphalt: { texture: asphaltTexture, y: 0.006 },
+    sidewalk: { texture: sidewalkTexture, y: 0.016 }
+  };
+  const helper = new THREE.Object3D();
+  const geometry = new THREE.PlaneGeometry(grid, grid);
+  for (const [type, def] of Object.entries(surfaceDefs)) {
+    const cells = items.filter(item => item.type === type);
+    if (!cells.length) continue;
+    let material;
+    if (def.texture) {
+      const texture = def.texture.clone();
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(1, 1);
+      texture.needsUpdate = true;
+      material = new THREE.MeshLambertMaterial({ map: texture });
+    } else {
+      material = new THREE.MeshLambertMaterial({ color: def.color });
+    }
+    const batch = new THREE.InstancedMesh(geometry, material, cells.length);
+    batch.name = 'editor-surface-' + type;
+    batch.receiveShadow = true;
+    batch.castShadow = false;
+    for (let i = 0; i < cells.length; i++) {
+      const cell = cells[i];
+      helper.position.set(cell.x + grid / 2, def.y, cell.z + grid / 2);
+      helper.rotation.set(-Math.PI / 2, 0, 0);
+      helper.scale.set(1, 1, 1);
+      helper.updateMatrix();
+      batch.setMatrixAt(i, helper.matrix);
+    }
+    batch.instanceMatrix.needsUpdate = true;
+    batch.computeBoundingSphere();
+    scene.add(batch);
+  }
+}
