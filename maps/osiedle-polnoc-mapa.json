@@ -18046,91 +18046,91 @@
       "id": "polnoc-02578",
       "type": "garage",
       "x": -128,
-      "z": 76,
+      "z": 92,
       "rotation": 0
     },
     {
       "id": "polnoc-02579",
       "type": "garage",
       "x": -116,
-      "z": 76,
+      "z": 92,
       "rotation": 0
     },
     {
       "id": "polnoc-02580",
       "type": "garage",
       "x": -104,
-      "z": 76,
+      "z": 92,
       "rotation": 0
     },
     {
       "id": "polnoc-02581",
       "type": "garage",
       "x": -92,
-      "z": 76,
+      "z": 92,
       "rotation": 0
     },
     {
       "id": "polnoc-02582",
       "type": "garage",
-      "x": -80,
-      "z": 76,
-      "rotation": 0
+      "x": 84,
+      "z": 92,
+      "rotation": 2
     },
     {
       "id": "polnoc-02583",
       "type": "garage",
-      "x": -68,
-      "z": 76,
-      "rotation": 0
+      "x": 96,
+      "z": 92,
+      "rotation": 2
     },
     {
       "id": "polnoc-02584",
       "type": "garage",
-      "x": -56,
-      "z": 76,
-      "rotation": 0
+      "x": 108,
+      "z": 92,
+      "rotation": 2
     },
     {
       "id": "polnoc-02585",
       "type": "garage",
-      "x": 52,
-      "z": 112,
+      "x": 120,
+      "z": 92,
       "rotation": 2
     },
     {
       "id": "polnoc-02586",
       "type": "garage",
-      "x": 64,
-      "z": 112,
+      "x": 84,
+      "z": 92,
       "rotation": 2
     },
     {
       "id": "polnoc-02587",
       "type": "garage",
-      "x": 76,
-      "z": 112,
+      "x": 96,
+      "z": 92,
       "rotation": 2
     },
     {
       "id": "polnoc-02588",
       "type": "garage",
-      "x": 88,
-      "z": 112,
+      "x": 108,
+      "z": 92,
       "rotation": 2
     },
     {
       "id": "polnoc-02589",
       "type": "garage",
-      "x": 100,
-      "z": 112,
+      "x": 120,
+      "z": 92,
       "rotation": 2
     },
     {
       "id": "polnoc-02590",
       "type": "garage",
-      "x": 112,
-      "z": 112,
+      "x": 84,
+      "z": 92,
       "rotation": 2
     },
     {
