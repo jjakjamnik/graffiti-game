@@ -1,6 +1,19 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import defaultMap from '../maps/osiedle-polnoc-mapa.json';
+import asphaltUrl from '../assets/textures/asphalt.svg';
+import sidewalkUrl from '../assets/textures/sidewalk.svg';
+import grassUrl from '../assets/textures/grass.svg';
+const surfaceTextureLoader = new THREE.TextureLoader();
+const surfaceTextures = {
+ grass: surfaceTextureLoader.load(grassUrl),
+ asphalt: surfaceTextureLoader.load(asphaltUrl),
+ sidewalk: surfaceTextureLoader.load(sidewalkUrl)
+};
+for (const texture of Object.values(surfaceTextures)) {
+ texture.wrapS = THREE.RepeatWrapping; texture.wrapT = THREE.RepeatWrapping;
+ texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 8;
+}
 const GRID=4, view=document.querySelector('#view');
 const defs={
  block:{name:'Blok mieszkalny',cat:'buildings',w:60,d:10,h:14,color:0xa8a69a},
@@ -87,10 +100,13 @@ function rebuildSurfaceBatches(){
  clearSurfaceBatches();
  for(const type of ['grass','asphalt','sidewalk','dirt']){
   const d=defs[type],tiles=items.filter(it=>it.type===type);if(!tiles.length)continue;
-  const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(d.w,.06,d.d),mat(d.color),tiles.length);
-  const matrix=new THREE.Matrix4();
-  tiles.forEach((it,i)=>{matrix.makeTranslation(it.x+d.w/2,.01,it.z+d.d/2);mesh.setMatrixAt(i,matrix)});
-  mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=false;scene.add(mesh);surfaceBatchMeshes.push(mesh);
+  const texture=surfaceTextures[type];
+  if(texture){const tiled=texture.clone();tiled.wrapS=THREE.RepeatWrapping;tiled.wrapT=THREE.RepeatWrapping;tiled.repeat.set(1,1);tiled.needsUpdate=true;}
+  const surfaceMaterial=texture?new THREE.MeshStandardMaterial({map:texture,roughness:1}):mat(d.color);
+  const mesh=new THREE.InstancedMesh(new THREE.PlaneGeometry(d.w,d.d),surfaceMaterial,tiles.length);
+  const matrix=new THREE.Matrix4(),rotation=new THREE.Matrix4().makeRotationX(-Math.PI/2);
+  tiles.forEach((it,i)=>{matrix.makeTranslation(it.x+d.w/2,.045,it.z+d.d/2);matrix.multiply(rotation);mesh.setMatrixAt(i,matrix)});
+  mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=false;mesh.renderOrder=2;scene.add(mesh);surfaceBatchMeshes.push(mesh);
  }
 }
 function saveUndo(){undoStack.push(items.map(i=>({...i})));if(undoStack.length>100)undoStack.shift();updateUndoButton()}
