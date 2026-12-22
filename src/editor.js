@@ -5,7 +5,10 @@ const defs={
  block:{name:'Blok mieszkalny',w:60,h:10,kind:'building'},tower:{name:'Wieżowiec Europa',w:42,h:12,kind:'building'},shop:{name:'Sklep osiedlowy',w:10,h:8,kind:'building'},kiosk:{name:'Kiosk RUCH',w:4,h:3,kind:'building'},garage:{name:'Garaż',w:10,h:7,kind:'building'},
  tree:{name:'Drzewo',w:3,h:3,kind:'prop'},lamp:{name:'Latarnia',w:1,h:1,kind:'prop'},bench:{name:'Ławka',w:4.8,h:1.8,kind:'prop'},car:{name:'Samochód',w:4.8,h:8.8,kind:'prop'},bin:{name:'Śmietnik',w:3.2,h:2.4,kind:'prop'},playground:{name:'Plac zabaw',w:12,h:12,kind:'prop'}
 };
-function snapshot(){undoStack.push(JSON.stringify(world.items));if(undoStack.length>100)undoStack.shift();updateUndoButton()}\nfunction undo(){if(!undoStack.length)return;world.items=JSON.parse(undoStack.pop());selected=null;selectedCells.clear();draw();updateUndoButton();document.querySelector('#save-state').textContent='COFNIĘTO OSTATNI RUCH'}\nfunction updateUndoButton(){const b=document.querySelector('#undo-tool');if(b){b.disabled=!undoStack.length;b.title=undoStack.length+' kroków do cofnięcia'}}\nfunction resize(){const r=wrap.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(r.width*d);canvas.height=Math.floor(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}new ResizeObserver(resize).observe(wrap);
+function snapshot(){undoStack.push(JSON.stringify(world.items));if(undoStack.length>100)undoStack.shift();updateUndoButton()}
+function undo(){if(!undoStack.length)return;world.items=JSON.parse(undoStack.pop());selected=null;selectedCells.clear();draw();updateUndoButton();document.querySelector('#save-state').textContent='COFNIĘTO OSTATNI RUCH'}
+function updateUndoButton(){const b=document.querySelector('#undo-tool');if(b){b.disabled=!undoStack.length;b.title=undoStack.length+' kroków do cofnięcia'}}
+function resize(){const r=wrap.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(r.width*d);canvas.height=Math.floor(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}new ResizeObserver(resize).observe(wrap);
 function scale(){return 10*zoom}function origin(){return{x:wrap.clientWidth/2,y:wrap.clientHeight/2}}
 function worldToScreen(x,z){const o=origin(),s=scale();return{x:o.x+x*s,y:o.y+z*s}}
 function screenToWorld(x,y){const o=origin(),s=scale();return{x:(x-o.x)/s,z:(y-o.y)/s}}
