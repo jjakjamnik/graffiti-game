@@ -8,13 +8,14 @@ const defs={
 function snapshot(){undoStack.push(JSON.stringify(world.items));if(undoStack.length>100)undoStack.shift();updateUndoButton()}
 function undo(){if(!undoStack.length)return;world.items=JSON.parse(undoStack.pop());selected=null;selectedCells.clear();draw();updateUndoButton();document.querySelector('#save-state').textContent='COFNIĘTO OSTATNI RUCH'}
 function updateUndoButton(){const b=document.querySelector('#undo-tool');if(b){b.disabled=!undoStack.length;b.title=undoStack.length+' kroków do cofnięcia'}}
-function resize(){const r=wrap.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(r.width*d);canvas.height=Math.floor(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}new ResizeObserver(resize).observe(wrap);
-function scale(){return 10*zoom}function origin(){return{x:wrap.clientWidth/2,y:wrap.clientHeight/2}}
+let initialScrollDone=false;
+function resize(){const r=wrap.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);const cw=Math.max(2600,Math.ceil(r.width*2.5)),ch=Math.max(1900,Math.ceil(r.height*2.5));canvas.style.width=cw+'px';canvas.style.height=ch+'px';canvas.width=Math.floor(cw*d);canvas.height=Math.floor(ch*d);ctx.setTransform(d,0,0,d,0,0);if(!initialScrollDone){wrap.scrollLeft=(cw-r.width)/2;wrap.scrollTop=(ch-r.height)/2;initialScrollDone=true}draw()}new ResizeObserver(resize).observe(wrap);
+function scale(){return 10*zoom}function origin(){return{x:canvas.clientWidth/2,y:canvas.clientHeight/2}}
 function worldToScreen(x,z){const o=origin(),s=scale();return{x:o.x+x*s,y:o.y+z*s}}
 function screenToWorld(x,y){const o=origin(),s=scale();return{x:(x-o.x)/s,z:(y-o.y)/s}}
 function snapVal(v){return snap?Math.round(v/GRID)*GRID:v}
 function color(kind){return({grass:'#899875',asphalt:'#666c68',sidewalk:'#c1bcae',dirt:'#a48d6a'})[kind]}
-function draw(){const w=wrap.clientWidth,h=wrap.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#9ba08e';ctx.fillRect(0,0,w,h);const o=origin(),s=scale();ctx.save();ctx.translate(o.x,o.y);ctx.scale(s,s);
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#9ba08e';ctx.fillRect(0,0,w,h);const o=origin(),s=scale();ctx.save();ctx.translate(o.x,o.y);ctx.scale(s,s);
 if(showGrid){ctx.beginPath();ctx.strokeStyle='#4b554733';ctx.lineWidth=1/s;for(let x=-100;x<=100;x+=GRID){ctx.moveTo(x,-100);ctx.lineTo(x,100)}for(let z=-100;z<=100;z+=GRID){ctx.moveTo(-100,z);ctx.lineTo(100,z)}ctx.stroke()}
 for(const item of world.items.filter(i=>defs[i.type].kind==='surface')){ctx.fillStyle=color(item.type);ctx.fillRect(item.x,item.z,GRID,GRID);ctx.strokeStyle='#30383044';ctx.lineWidth=.08;ctx.strokeRect(item.x,item.z,GRID,GRID)}
 for(const item of world.items.filter(i=>defs[i.type].kind!=='surface'))drawObject(item);
@@ -54,6 +55,6 @@ function save(){localStorage.setItem('polnoc98-city-layout',JSON.stringify(world
 document.querySelector('#save').onclick=save;document.querySelector('#export').onclick=()=>{const blob=new Blob([JSON.stringify({name:"OSIEDLE PÓŁNOC 98' — projekt mapy",version:1,grid:GRID,items:world.items},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='osiedle-polnoc-mapa.json';a.click();URL.revokeObjectURL(a.href)};
 document.querySelector('#import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.items))throw Error('Brak listy obiektów');world.items=data.items.filter(i=>defs[i.type]&&Number.isFinite(i.x)&&Number.isFinite(i.z));selected=null;draw();document.querySelector('#save-state').textContent='WCZYTANO PROJEKT'}catch(err){alert('Nie udało się wczytać mapy: '+err.message)}e.target.value=''};
 document.querySelector('#zoom-in').onclick=()=>{zoom=Math.min(2.5,zoom*1.2);document.querySelector('#zoom-label').textContent=Math.round(zoom*100)+'%';draw()};document.querySelector('#zoom-out').onclick=()=>{zoom=Math.max(.4,zoom/1.2);document.querySelector('#zoom-label').textContent=Math.round(zoom*100)+'%';draw()};
-wrap.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(2.5,zoom*(e.deltaY<0?1.1:.9)));document.querySelector('#zoom-label').textContent=Math.round(zoom*100)+'%';draw()},{passive:false});
+
 document.querySelector('#grid-toggle').onclick=e=>{showGrid=!showGrid;e.currentTarget.classList.toggle('active',showGrid);draw()};document.querySelector('#snap-toggle').onclick=e=>{snap=!snap;e.currentTarget.classList.toggle('active',snap)};
 try{const data=JSON.parse(localStorage.getItem('polnoc98-city-layout')||'null');if(data&&Array.isArray(data.items)){world.items=data.items.filter(i=>defs[i.type]);document.querySelector('#save-state').textContent='WCZYTANO ZAPIS';}}catch{}resize();draw();updateUndoButton();
