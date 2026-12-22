@@ -50,7 +50,8 @@ function createEditorWorld(scene, colliders) {
     const x = item.x + dimensions[0] / 2;
     const z = item.z + dimensions[1] / 2;
 
-    switch (item.type) {
+    try {
+      switch (item.type) {
       case 'block':
         addBlock01(scene,colliders,x,z,60,10,rotation,facadeColors[blockIndex++ % facadeColors.length]);
         break;
@@ -87,6 +88,9 @@ function createEditorWorld(scene, colliders) {
       case 'tree':
         addTree01(scene,colliders,x,z,'birch',1);
         break;
+      }
+    } catch (error) {
+      console.error('Nie udało się utworzyć obiektu mapy:', item.type, item.id, error);
     }
   }
   return { colliders };
@@ -121,7 +125,13 @@ function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWid
 export function createWorld(scene) {
   const colliders = [];
   if (editorLayout && Array.isArray(editorLayout.items) && editorLayout.items.length) {
-    return createEditorWorld(scene, colliders);
+    try {
+      return createEditorWorld(scene, colliders);
+    } catch (error) {
+      console.error('Nie udało się wczytać mapy z edytora — uruchamiam poprzedni świat:', error);
+      scene.clear();
+      colliders.length = 0;
+    }
   }
   const size = 560; // Two connected estates plus the woodland edge.
 
