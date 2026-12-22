@@ -40,7 +40,7 @@ function createEditorWorld(scene, colliders) {
   let blockIndex = 0, garageIndex = 0, shopIndex = 0;
 
   for (const item of editorLayout.items) {
-    const rotation = (item.rotation || 0) * Math.PI / 2;
+    const rotation = -(item.rotation || 0) * Math.PI / 2;
     const dimensions = {
       block:[60,10], tower:[42,12], shop:[10,8], kiosk:[4,3], garage:[10,7],
       tree:[3,3], lamp:[0.8,0.8], bench:[4.8,1.8], car:[4.8,8.8],
@@ -74,7 +74,7 @@ function createEditorWorld(scene, colliders) {
         break;
       case 'car':
         // The editor footprint is lengthwise along Z; the Fiat model is lengthwise along X.
-        addFiat126p01(scene,colliders,x,z,rotation + Math.PI/2,0xc7a64b);
+        addFiat126p01(scene,colliders,x,z,rotation - Math.PI/2,0xc7a64b);
         break;
       case 'bin':
         addStreetBin01(scene,x,z,rotation);
