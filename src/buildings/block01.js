@@ -9,8 +9,8 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
   const height = floorHeight * floors;
 
   const materials = {
-    facade: new THREE.MeshLambertMaterial({ color: facadeColor }),
-    facadeAlt: new THREE.MeshLambertMaterial({ color: 0xb3b5b2 }),
+    facade: new THREE.MeshStandardMaterial({ color: facadeColor, map: getPebbleTexture(), bumpMap: getPebbleTexture(), bumpScale: 0.075, roughness: 0.96 }),
+    facadeAlt: new THREE.MeshStandardMaterial({ color: 0xb3b5b2, map: getPebbleTexture(), bumpMap: getPebbleTexture(), bumpScale: 0.055, roughness: 0.96 }),
     base: new THREE.MeshLambertMaterial({ color: 0x777a73 }),
     concrete: new THREE.MeshLambertMaterial({ color: 0xaaa99e }),
     darkConcrete: new THREE.MeshLambertMaterial({ color: 0x777b78 }),
@@ -99,9 +99,10 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
       const front = depth / 2 + 0.72;
       box(group, 2.45, 0.18, 1.55, bx, y, front, materials.concrete);
       box(group, 2.45, 0.09, 0.08, bx, y + 0.08, front + 0.73, materials.darkConcrete);
-      // Enclosed balcony railing: both sides and the outer front edge.
+      // Concrete side cheeks and metal railings, typical of prefabricated blocks.
       for (const side of [-1, 1]) {
         const railX = bx + side * 1.15;
+        box(group, 0.12, 0.78, 1.48, railX, y + 0.39, front, materials.concrete);
         box(group, 0.07, 0.07, 1.48, railX, y + 1.14, front, materials.metal);
         for (let post = 0; post <= 3; post++) {
           const railZ = front - 0.68 + post * 0.45;
