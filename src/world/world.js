@@ -396,6 +396,10 @@ export function createWorld(scene) {
 
   // Supermarket and parking forecourt on the new cross street.
   addSupermarket01(scene, colliders, 155, 119, Math.PI);
+  // Public-service buildings fill the open plots without changing any road alignment.
+  addCatalogBuilding01(scene, colliders, -125, 190, Math.PI, 'school');
+  addCatalogBuilding01(scene, colliders, 190, -135, Math.PI, 'church');
+  addCatalogBuilding01(scene, colliders, 70, -72, Math.PI, 'postoffice');
   addParkingLane(scene, 155, 105, 42, 7);
   for (let i = 0; i < 5; i++) {
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 5.4), new THREE.MeshLambertMaterial({ color: 0xd8d4c7 }));
