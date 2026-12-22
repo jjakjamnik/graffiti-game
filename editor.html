@@ -58,9 +58,10 @@
         <div><b>MAPA:</b> OSIEDLE PÓŁNOC · ROBOCZA</div>
         <div class="view-actions"><button id="zoom-out">−</button><span id="zoom-label">100%</span><button id="zoom-in">+</button><button id="grid-toggle" class="active">SIATKA</button><button id="snap-toggle" class="active">PRZYCIĄGANIE</button></div>
       </div>
-      <div class="canvas-wrap" id="canvas-wrap"><canvas id="city-canvas"></canvas>
+      <div class="canvas-wrap" id="canvas-wrap"><canvas id="city-canvas"></canvas><input id="pan-y" class="pan-y" type="range" min="-180" max="180" value="0" step="1" aria-label="Przesuń mapę pionowo">
         <div class="canvas-help">LEWY KLIK — POSTAW / ZAZNACZ · R — OBRÓĆ · DELETE — USUŃ · KÓŁKO — ZOOM</div>
       </div>
+      <div class="pan-x-wrap"><span>◀</span><input id="pan-x" type="range" min="-180" max="180" value="0" step="1" aria-label="Przesuń mapę poziomo"><span>▶</span></div>
       <footer class="statusbar"><span id="cursor-pos">X: 0 m · Z: 0 m</span><span id="object-count">OBIEKTY: 0</span><span>SIATKA: 4 m</span><span>WERSJA TESTOWA 0.1</span></footer>
     </section>
   </main>
