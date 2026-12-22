@@ -165,15 +165,9 @@ function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWid
 
 export function createWorld(scene) {
   const colliders = [];
-  if (editorLayout && Array.isArray(editorLayout.items) && editorLayout.items.length) {
-    try {
-      return createEditorWorld(scene, colliders);
-    } catch (error) {
-      console.error('Nie udało się wczytać mapy z edytora — uruchamiam poprzedni świat:', error);
-      scene.clear();
-      colliders.length = 0;
-    }
-  }
+  // The playable world follows the fixed city plan drawn by the M key map.
+  // The separate 3D workshop layout remains editable, but does not replace
+  // this hand-authored street plan during normal gameplay.
   const size = 560; // Two connected estates plus the woodland edge.
 
   // A plain background avoids the oversized sky sphere that was visible from the street.
