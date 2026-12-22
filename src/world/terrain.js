@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import asphaltUrl from '../../road_texture.jpeg';
-import sidewalkUrl from '../../assets/textures/sidewalk.svg';
+import sidewalkUrl from '../../chodnik_texture.jpeg';
 import grassUrl from '../../grass_texture.jpeg';
 import skyUrl from '../../sky_texture.jpeg';
 
