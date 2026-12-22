@@ -1,0 +1,8756 @@
+{
+  "name": "OSIEDLE PÓŁNOC 98' — projekt mapy",
+  "version": 1,
+  "grid": 4,
+  "items": [
+    {
+      "id": "fb72cbc8-26a1-4b36-8fa8-95bcc868bec7",
+      "type": "grass",
+      "x": -100,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "a162c858-522a-4cf6-bbbc-626df9af8523",
+      "type": "grass",
+      "x": -100,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "8853991a-3cf8-4454-9506-84a921f8bfab",
+      "type": "grass",
+      "x": -100,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "4c2dc95a-4972-4a9e-b6c7-1bcd0116bd33",
+      "type": "grass",
+      "x": -100,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "4e2484b0-0b3e-4660-aa65-e869da9d1ee2",
+      "type": "grass",
+      "x": -100,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "61697290-a997-4e5b-9354-024c78ade663",
+      "type": "grass",
+      "x": -100,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "1d0812ec-a6a5-4610-8fee-629e710467d0",
+      "type": "grass",
+      "x": -100,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "0780d7c4-2a07-49d0-ae4d-54f462e2c1f7",
+      "type": "grass",
+      "x": -100,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "0fdbab40-9bfa-4904-b2e2-1ae0f8c0f78e",
+      "type": "grass",
+      "x": -100,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "15a3de5a-94b0-4007-9450-a72e45b6ea37",
+      "type": "grass",
+      "x": -100,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "178c3eb7-414e-44e3-ab5c-e555ce587558",
+      "type": "grass",
+      "x": -100,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "0af35102-c312-48d3-81bf-0e57399efc4b",
+      "type": "grass",
+      "x": -100,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "65ffcb55-fff6-4a52-8a69-2039c43ff4a1",
+      "type": "grass",
+      "x": -100,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "c85cfd3e-23b4-4b41-b493-958f3bce9932",
+      "type": "grass",
+      "x": -96,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "488a3827-57ce-4c81-89f2-dd89c9a13976",
+      "type": "grass",
+      "x": -96,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "c5f74285-6877-4d3a-a722-9d2c6912f7bc",
+      "type": "grass",
+      "x": -96,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "c1b48d1e-12b3-4ffc-b87b-cc75a69aa369",
+      "type": "grass",
+      "x": -96,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "1e3c31c4-8b14-47ba-822c-0a78b0610c48",
+      "type": "grass",
+      "x": -96,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "35dd3d7f-f757-4477-8762-6e6b50a1d181",
+      "type": "grass",
+      "x": -96,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "e447a578-5c0a-43ee-932f-e07bc4380492",
+      "type": "grass",
+      "x": -96,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "92a48e6d-f416-45a4-b065-67dc7c2d3744",
+      "type": "grass",
+      "x": -96,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "3201644e-caf5-420c-a77c-55f1a3af0e9f",
+      "type": "grass",
+      "x": -96,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "51003870-28f9-4807-ba9a-6cd3ff44eaa3",
+      "type": "grass",
+      "x": -96,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "472a9854-da45-4258-8d99-28eeef1ef561",
+      "type": "grass",
+      "x": -96,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "5a79615c-c0d0-48c2-a9a6-1849d7c21210",
+      "type": "grass",
+      "x": -96,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "6e394ec4-9039-4482-832b-1cb6e07603f0",
+      "type": "grass",
+      "x": -96,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "4a57e276-5282-4a7f-9daf-ad00f72880ff",
+      "type": "grass",
+      "x": -92,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "d8706532-9b4a-496a-b207-a10ad647fa78",
+      "type": "grass",
+      "x": -92,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "9e411366-1278-42bf-9b54-cd43976428b2",
+      "type": "grass",
+      "x": -92,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "1d14fe4d-5dd2-4889-a27e-360dd168630b",
+      "type": "grass",
+      "x": -92,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "2144b21c-304a-473c-ac1e-90e87f5a5bac",
+      "type": "grass",
+      "x": -92,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "3cb1139f-8955-4105-a5ff-836c91b337b7",
+      "type": "grass",
+      "x": -92,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "5dba1f68-5a40-4681-ac10-8ac91678e250",
+      "type": "grass",
+      "x": -92,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "0b074889-0759-4ca7-8a98-4706109034b0",
+      "type": "grass",
+      "x": -92,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "a29a26ba-458b-43a3-9b5c-5ae70aae6197",
+      "type": "grass",
+      "x": -92,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "88b841d9-126a-4a11-a15f-3542eaea3f21",
+      "type": "grass",
+      "x": -92,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "18942871-963f-49cb-89ba-138d49d19df0",
+      "type": "grass",
+      "x": -92,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "c0495f2f-3647-452b-8abe-230b420d4d2a",
+      "type": "grass",
+      "x": -92,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "328d4155-3075-47c1-a400-0f6b501975a9",
+      "type": "grass",
+      "x": -92,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "1966f8cb-cc00-4157-9fd6-c85b52552669",
+      "type": "grass",
+      "x": -88,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "10aecef1-b5e2-4d62-a2c5-795e4f51c836",
+      "type": "grass",
+      "x": -88,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "aec90642-185c-4db8-a600-92f3e037e386",
+      "type": "grass",
+      "x": -88,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "b5194db7-0c67-4851-b4cd-450570cd9633",
+      "type": "grass",
+      "x": -88,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "287e9885-cb72-42f1-9e3c-f5dd06bd90ce",
+      "type": "grass",
+      "x": -88,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "4a40c26e-cb74-43f5-bce8-f2d49d2208e7",
+      "type": "grass",
+      "x": -88,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "c8d45272-a4c5-4b4f-81c2-1dbe0d1c56e9",
+      "type": "grass",
+      "x": -88,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "c4b07d19-cfa9-4b03-bb38-86c1bcee9129",
+      "type": "grass",
+      "x": -88,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "8375804c-5c2d-4580-99e4-319f73fb455e",
+      "type": "grass",
+      "x": -88,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "edf24654-7e07-467d-85ba-5e6c9eb0d2d7",
+      "type": "grass",
+      "x": -88,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "00119d7b-77bf-46f4-98c0-e49c6dd64797",
+      "type": "grass",
+      "x": -88,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "12944f79-7f8c-4c1d-8940-404f720387ca",
+      "type": "grass",
+      "x": -88,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "362971b3-e899-4141-88ca-fe9b252cfa32",
+      "type": "grass",
+      "x": -88,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "cc54966d-dd51-4d28-9df2-6cb75e025632",
+      "type": "grass",
+      "x": -84,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "acd82afa-f594-4137-b45e-f4be8f9ee7d7",
+      "type": "grass",
+      "x": -84,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "13a29317-f953-44f9-8155-7b7868e5b06d",
+      "type": "grass",
+      "x": -84,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "93495305-a371-41b0-aa13-5979c0e0e340",
+      "type": "grass",
+      "x": -84,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "4956edbf-be30-4e7d-82af-9e92a6e5020d",
+      "type": "grass",
+      "x": -84,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "9140226f-2888-4cde-a035-be2ed1651931",
+      "type": "grass",
+      "x": -84,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "f7a5b1a5-be06-49d4-8b41-4c4e9c35a010",
+      "type": "grass",
+      "x": -84,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "611d6604-5c5d-4ef7-8919-3f517c554ca0",
+      "type": "grass",
+      "x": -84,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "bdddd757-740d-4afb-8262-9b50818a6c43",
+      "type": "grass",
+      "x": -84,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "508a9d04-519b-4d29-a075-84135b473f15",
+      "type": "grass",
+      "x": -84,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "5ecbe475-b5bd-45ed-a8f4-4893eb1fb3a3",
+      "type": "grass",
+      "x": -84,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "d02fb6be-c3a0-4af0-be84-19a5e128d9b5",
+      "type": "grass",
+      "x": -84,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "123ee425-e40f-4810-ab84-db345fe1dcc0",
+      "type": "grass",
+      "x": -84,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "8d3ae68f-c9f9-4c32-ac03-ea212de802e9",
+      "type": "grass",
+      "x": -80,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "8b34bddd-ecb5-4335-9618-4fa0801d92eb",
+      "type": "grass",
+      "x": -80,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "568433ce-2113-4928-928d-f592021d7b99",
+      "type": "grass",
+      "x": -80,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "aad4e5c1-9122-4915-9056-7fd3834a1cad",
+      "type": "grass",
+      "x": -80,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "b4829e1a-8e77-4e4b-aaa7-a02c462def85",
+      "type": "grass",
+      "x": -80,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "462aae9e-ad2f-4a30-8d2f-68c1c54f1384",
+      "type": "grass",
+      "x": -80,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "8218f59f-66de-4c33-9db1-b94d3649330f",
+      "type": "grass",
+      "x": -80,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "9b16b100-fef5-449c-a243-da57317f25d7",
+      "type": "grass",
+      "x": -80,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "402696e7-551f-4f52-8cde-fe490661f7f4",
+      "type": "grass",
+      "x": -80,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "3166e2b8-49ec-471e-a002-f862ec461744",
+      "type": "grass",
+      "x": -80,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "ed49acd0-c12c-421e-9f54-08050d5229f6",
+      "type": "grass",
+      "x": -80,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "c73341b6-a50a-4592-8485-d0107b4c8027",
+      "type": "grass",
+      "x": -80,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "ad1f4a4b-e855-4b61-a3fd-5b9bb58e0555",
+      "type": "grass",
+      "x": -80,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "3cf13efd-f55f-4ba8-b1a7-5db18078bbde",
+      "type": "grass",
+      "x": -76,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "632b30a4-ea01-44c3-8465-965849f7bbec",
+      "type": "grass",
+      "x": -76,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "6039a3ad-85b8-44f2-808d-5f9aec503bc8",
+      "type": "grass",
+      "x": -76,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "bcdaa801-85a0-45d6-b48e-8f1380269408",
+      "type": "grass",
+      "x": -76,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "630b283e-8e67-4304-9be8-37fd90f941b4",
+      "type": "grass",
+      "x": -76,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "f2aa8210-b094-4d3e-84ae-001e7276312f",
+      "type": "grass",
+      "x": -76,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "b84eaec4-e031-440f-a7bb-6a15826dca8b",
+      "type": "grass",
+      "x": -76,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "fe6828a3-62ee-4b69-b93d-361fbd20303d",
+      "type": "grass",
+      "x": -76,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "eb7bf7a7-0188-4081-8d38-1a9dcde7a868",
+      "type": "grass",
+      "x": -76,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "1c4c4289-888a-41d9-8cbc-126ebca21fa0",
+      "type": "grass",
+      "x": -76,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "5f66c888-7824-4418-ae9d-b9cac4ab549b",
+      "type": "grass",
+      "x": -76,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "6003d6f4-8775-4c9c-9f9b-e24eb892a413",
+      "type": "grass",
+      "x": -76,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "6ae232f5-dac1-49c9-8d3b-f41cda7cf768",
+      "type": "grass",
+      "x": -76,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "fab1f130-a03b-4283-b4f0-435cf292524c",
+      "type": "grass",
+      "x": -72,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "1baffb01-0a57-4c68-a8fb-4b35ecad659e",
+      "type": "grass",
+      "x": -72,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "3b53bf49-f444-4119-87d8-da69e8510710",
+      "type": "grass",
+      "x": -72,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "090e9fcf-6b78-4670-8241-24d6e784bff8",
+      "type": "grass",
+      "x": -72,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "01169081-c32f-4f41-b4ed-2823b23187d9",
+      "type": "grass",
+      "x": -72,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "724f4b7a-6895-4a38-b382-024c47f2e409",
+      "type": "grass",
+      "x": -72,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "69369d21-3481-48a1-a746-9310c9b9de52",
+      "type": "grass",
+      "x": -72,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "02472f1b-fb0a-4610-bd71-aa0a6e14ea05",
+      "type": "grass",
+      "x": -72,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "6565c6e8-4cd1-48bd-8dc6-69fa3b74acae",
+      "type": "grass",
+      "x": -72,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "422a539c-0e94-475b-b6cb-291090ec0fcf",
+      "type": "grass",
+      "x": -72,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "cb01275f-fc7a-4807-9ae8-2144bea6bb7c",
+      "type": "grass",
+      "x": -72,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "39cf9464-d4be-41d5-a1f5-317d4ea41bd9",
+      "type": "grass",
+      "x": -72,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "1601c38c-2374-4016-83b3-52b8859b18fe",
+      "type": "grass",
+      "x": -72,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "df69a5b5-6286-4d27-999f-83c1d8901388",
+      "type": "grass",
+      "x": -68,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "2a21ebce-c9ae-4ac2-b788-63c127f32593",
+      "type": "grass",
+      "x": -68,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "09abed9a-9696-4c71-92b2-528121b6aedb",
+      "type": "grass",
+      "x": -68,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "5a27e003-6ee6-4a08-a1b1-7abe478d25c9",
+      "type": "grass",
+      "x": -68,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "3947a6bd-7305-4c00-a3d9-9025662cc9eb",
+      "type": "grass",
+      "x": -68,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "01b6a323-1a23-427e-bdf3-6bc1aff6d8f2",
+      "type": "grass",
+      "x": -68,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "8ed3d756-6d1c-44d5-9c6b-2b671ca53193",
+      "type": "grass",
+      "x": -68,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "7c9dba18-8370-4023-9df2-f3aa01b78af3",
+      "type": "grass",
+      "x": -68,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "3652b559-1e1f-45ea-9e11-8076d6b1a3bf",
+      "type": "grass",
+      "x": -68,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "06caf28f-cce3-4333-ad41-dc152b5275b7",
+      "type": "grass",
+      "x": -68,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "1cf6cb62-102e-47e2-b7e8-7b9078e3c927",
+      "type": "grass",
+      "x": -68,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "5dd7222e-932d-4a4c-bbe5-f1ea2ec89009",
+      "type": "grass",
+      "x": -68,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "7db7b3f3-73f8-4dad-8861-85178d0a0236",
+      "type": "grass",
+      "x": -68,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "6c85e53c-60f3-4d2f-8fe5-4ab6d5f0fb07",
+      "type": "grass",
+      "x": -64,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "6a4166b9-e6a0-49b0-8b6c-121306f2e74a",
+      "type": "grass",
+      "x": -64,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "4e95383e-b7ed-4180-b3cc-c72d36019859",
+      "type": "grass",
+      "x": -64,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "c294e4c5-50eb-4af7-b97c-558aef6ddad9",
+      "type": "grass",
+      "x": -64,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "7284da2e-5959-4335-b0e5-5d08c8a02e24",
+      "type": "grass",
+      "x": -64,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "a98b9a61-3cb1-494e-97af-8c8c2b31420e",
+      "type": "grass",
+      "x": -64,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "70c73e7f-f04b-403d-a5e7-7d962502f368",
+      "type": "grass",
+      "x": -64,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "db6ced2f-89ef-484b-b1ac-3e9aa83ca64b",
+      "type": "grass",
+      "x": -64,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "af386c58-aabb-49cb-b453-56b4c4e77f0a",
+      "type": "grass",
+      "x": -64,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "722f5acf-1a0a-4eea-ac10-6943cdf20d33",
+      "type": "grass",
+      "x": -64,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "d3a38a95-2c0a-4bf9-8a31-d8062d1ab51c",
+      "type": "grass",
+      "x": -64,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "f2048b00-eb18-4dd8-b722-1c41773dba33",
+      "type": "grass",
+      "x": -64,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "33eb161b-91d9-4861-9007-715c7d45d331",
+      "type": "grass",
+      "x": -64,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "63b86bd0-e991-4749-895a-1a328c03e385",
+      "type": "grass",
+      "x": -60,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "5fb7018b-e287-43a4-88d9-ab9660b03c36",
+      "type": "grass",
+      "x": -60,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "b3dd4ae9-4a3c-4029-b5dd-38f797f83adf",
+      "type": "grass",
+      "x": -60,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "e5d5a775-4401-42f8-8991-eeac873e266f",
+      "type": "grass",
+      "x": -60,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "86885914-e4ee-4b34-b23a-09b0a50388c8",
+      "type": "grass",
+      "x": -60,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "ac828cfc-954e-438d-9007-43f3f3584c3b",
+      "type": "grass",
+      "x": -60,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "83f70c0e-10b7-4c99-9fd5-9dabb3e824d8",
+      "type": "grass",
+      "x": -60,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "f54cc546-357e-49ee-adc9-561071c54e16",
+      "type": "grass",
+      "x": -60,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "168ce898-6033-48c4-9d11-07970924212d",
+      "type": "grass",
+      "x": -60,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "4886d0c1-3581-4443-8326-b114ce5e0920",
+      "type": "grass",
+      "x": -60,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "fea9fd34-2ec5-4002-add5-a42ea00be699",
+      "type": "grass",
+      "x": -60,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "3e309bb0-cc87-4378-a70d-2e52c8d6cdfc",
+      "type": "grass",
+      "x": -60,
+      "z": 44,
+      "rotation": 0
+    },
+    {      "id": "89d4f5cf-73b2-4835-8f9a-29846ffc66ed",
+      "type": "grass",
+      "x": -60,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "dc7d09f9-7b23-490a-bd7e-9d9788ee423f",
+      "type": "grass",
+      "x": -56,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "da7933eb-c376-4acf-b6b3-b0528b3c053c",
+      "type": "grass",
+      "x": -56,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "eb90434e-a3a0-426e-b773-c1cb45dbd15a",
+      "type": "grass",
+      "x": -56,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "1503ed21-f686-475c-b461-26d3a96c9f6e",
+      "type": "grass",
+      "x": -56,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "c53b04ad-03a3-4e9a-b957-d5142aee9509",
+      "type": "grass",
+      "x": -56,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "d2476b47-7e82-44f9-bbda-7e831033f556",
+      "type": "grass",
+      "x": -56,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "1af5781d-40fa-4bf7-8049-f3514990b15e",
+      "type": "grass",
+      "x": -56,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "fa9f0bec-9ffd-4f5e-b09c-8f5f8696ccdd",
+      "type": "grass",
+      "x": -56,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "689abb5e-1cea-4528-881d-6d75fa8e6360",
+      "type": "grass",
+      "x": -56,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "f70aff66-ea5d-4b75-91c9-d7a7d5bc1d49",
+      "type": "grass",
+      "x": -56,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "b10ca95c-3d02-4632-8ba8-79fa28119cd3",
+      "type": "grass",
+      "x": -56,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "721c213e-7c4c-4781-a54f-6162cccd06a0",
+      "type": "grass",
+      "x": -56,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "055d676a-74e1-47a5-a95a-4fcee261b0e0",
+      "type": "grass",
+      "x": -56,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "22ef514f-f658-4894-89ee-4bf2df6685fe",
+      "type": "grass",
+      "x": -52,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "df9cbeed-c427-420b-96f1-6f54db1e021d",
+      "type": "grass",
+      "x": -52,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "3762419f-b17c-4c59-9754-90e13ffccb68",
+      "type": "grass",
+      "x": -52,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "9cd9bf20-a7cc-4944-a924-3540425556a6",
+      "type": "grass",
+      "x": -52,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "e8cc9a5a-fdc5-44ac-9fd5-72880e6dad3b",
+      "type": "grass",
+      "x": -52,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "09982c57-4c47-4bdd-aa52-7491e292f276",
+      "type": "grass",
+      "x": -52,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "6f73c8aa-f0bd-467e-954e-8be72c5d096d",
+      "type": "grass",
+      "x": -52,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "125e498e-6408-4717-9eda-e2f217cb735f",
+      "type": "grass",
+      "x": -52,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "79885625-6e32-4ca6-95cd-2a4bc74810f1",
+      "type": "grass",
+      "x": -52,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "46c1b2c0-cbd0-4cb7-ac70-04fc9afa9b50",
+      "type": "grass",
+      "x": -52,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "77d22af5-6b59-45a9-a613-7b9f12a59d89",
+      "type": "grass",
+      "x": -52,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "9632c5f8-48eb-4564-b689-534d90a3e4be",
+      "type": "grass",
+      "x": -52,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "8a66dceb-45a4-43b2-932e-cede297f4222",
+      "type": "grass",
+      "x": -52,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "6caeb3bd-22b4-4277-9af8-f640d6c320cb",
+      "type": "grass",
+      "x": -48,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "c25ea5a3-d07d-4ef3-81a7-2c94f07c582a",
+      "type": "grass",
+      "x": -48,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "0cc03da1-2cd7-41f8-a155-abb3b98f0f4f",
+      "type": "grass",
+      "x": -48,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "4481cec1-2447-4c3d-908e-3fee0be8655a",
+      "type": "grass",
+      "x": -48,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "efbd06a0-b362-4655-9cb2-88980fd95707",
+      "type": "grass",
+      "x": -48,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "c715e960-a36f-4679-86c3-51e002c74a3f",
+      "type": "grass",
+      "x": -48,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "b75d1e26-006e-41b3-9259-6b55f7ee1152",
+      "type": "grass",
+      "x": -48,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "2ddd0486-bed5-4599-911b-e584467e1f9d",
+      "type": "grass",
+      "x": -48,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "9c1f8cf2-9001-4a6b-9823-12b7d56fe5ec",
+      "type": "grass",
+      "x": -48,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "be47c3aa-e768-4560-b626-573ec9d12a8f",
+      "type": "grass",
+      "x": -48,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "7580f11e-4ca8-465a-8bcb-e7ff21c72143",
+      "type": "grass",
+      "x": -48,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "4d8e9a62-d97a-44f5-8557-c0d2c88db422",
+      "type": "grass",
+      "x": -48,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "b835e991-56ff-4ac7-9ad6-daf848734f59",
+      "type": "grass",
+      "x": -48,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "25ea4a18-41fc-475a-a86d-85a30825d15f",
+      "type": "grass",
+      "x": -44,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "638b3aa1-996a-45e7-98ec-9b030944f3fb",
+      "type": "grass",
+      "x": -44,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "00b996fa-a9cc-4f8c-ac64-0eca34b1d85f",
+      "type": "grass",
+      "x": -44,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "4c3e64e6-446f-416a-b27a-3657c94b1142",
+      "type": "grass",
+      "x": -44,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "25c6f24c-2529-4095-b7c2-53da14426bf4",
+      "type": "grass",
+      "x": -44,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "493cb4e1-2b87-4f19-a7e2-67a3c6f4b5d2",
+      "type": "grass",
+      "x": -44,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "d74c7074-a862-44ce-bfc8-90160e72ab2e",
+      "type": "grass",
+      "x": -44,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "709a4b9e-7f8f-4691-948c-5693b587bf64",
+      "type": "grass",
+      "x": -44,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "25923b2f-eb7c-47ca-9e61-cc0bb8b09ecb",
+      "type": "grass",
+      "x": -44,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "19b74247-3951-4869-b9dd-f849eaff37fb",
+      "type": "grass",
+      "x": -44,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "652fadde-0e63-4a4f-868f-60476e81fb7c",
+      "type": "grass",
+      "x": -44,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "2664ae26-353f-4efd-8908-93107af699ad",
+      "type": "grass",
+      "x": -44,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "3fdb41ec-5acc-4993-9bfd-3629dace6640",
+      "type": "grass",
+      "x": -44,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "f9560bb6-b371-45f6-b289-611e229d4c1c",
+      "type": "grass",
+      "x": -16,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "3aecb449-90c2-4617-85fc-b937d4e438b4",
+      "type": "grass",
+      "x": -16,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "8252503f-0150-4442-bc7e-1bf76db96181",
+      "type": "grass",
+      "x": -16,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "5de797cc-5fb3-444f-be12-b0f15e8c7e4b",
+      "type": "grass",
+      "x": -16,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "597b79bf-890f-4260-8557-a9b11b5fd70c",
+      "type": "grass",
+      "x": -16,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "13159bc7-3539-4d8e-8331-1a138de87615",
+      "type": "grass",
+      "x": -16,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "5f10d53a-fb39-48c9-ac08-2edd24b6a4e7",
+      "type": "grass",
+      "x": -16,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "866773f3-627c-4fd7-8174-1fc2a7b5df33",
+      "type": "grass",
+      "x": -16,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "cedb95cb-0cd7-45a1-beda-143627cac98b",
+      "type": "grass",
+      "x": -16,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "4e8a2087-0eb4-41e4-9d48-ee823490abb4",
+      "type": "grass",
+      "x": -16,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "96ec20a2-2620-4f83-8382-ead6a8aa1029",
+      "type": "grass",
+      "x": -16,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "52a126a5-8f3d-444f-a55e-c7f1883a539c",
+      "type": "grass",
+      "x": -16,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "ebff0b11-f105-402d-880c-54e55e9e6797",
+      "type": "grass",
+      "x": -16,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "641fd735-bdec-4e0c-ae2a-a5dba289c08d",
+      "type": "grass",
+      "x": -16,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "144e64c0-36f4-4652-89f5-7d99fd02aee7",
+      "type": "grass",
+      "x": -16,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "1c30f27e-7076-4502-8cc8-294fbdea3e58",
+      "type": "grass",
+      "x": -16,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "be8feaec-1677-4994-8ef5-35e718dd9a95",
+      "type": "grass",
+      "x": -16,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "ebc15a87-aa7d-466f-933b-0bb3af81d82f",
+      "type": "grass",
+      "x": -16,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "18bac670-22e8-4ea4-959a-6e0ab35576a5",
+      "type": "grass",
+      "x": -16,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "e6fdb6bd-23b2-49b6-a690-ef29493bf68f",
+      "type": "grass",
+      "x": -16,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "7a04962a-e838-47a4-958d-b48019eb03d1",
+      "type": "grass",
+      "x": -16,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "a0f424ed-030d-452b-9401-554a1022d039",
+      "type": "grass",
+      "x": -16,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "d403460b-625d-4004-933b-b06caf40bf48",
+      "type": "grass",
+      "x": -16,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "25fc9a7e-0430-4e27-aa7d-544c8e70cebf",
+      "type": "grass",
+      "x": -16,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "5db2dcbb-ecec-4ae6-9b68-1f48b4db7833",
+      "type": "grass",
+      "x": -16,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "9638907d-6e37-45e4-b02c-bea215e03c1f",
+      "type": "grass",
+      "x": -16,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "cd45490f-6184-4293-9681-931fc8fa56f7",
+      "type": "grass",
+      "x": -16,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "c96fa752-b857-4187-a94d-71a9f6d34f85",
+      "type": "grass",
+      "x": -16,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "045d719e-2fcf-4834-9685-10567888d8e3",
+      "type": "grass",
+      "x": -16,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "0d258e04-2cd3-451c-ac9f-94bd2dd9432c",
+      "type": "grass",
+      "x": -12,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "e31d132b-8943-4035-8d59-cf334e024848",
+      "type": "grass",
+      "x": -12,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "d7c65ebc-b9a1-413c-9271-ba8ca8973656",
+      "type": "grass",
+      "x": -12,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "e283f04c-0753-45ef-9d84-778f09ea01e1",
+      "type": "grass",
+      "x": -12,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "8a94b6ef-d1cc-401b-8f74-efe1d4d91894",
+      "type": "grass",
+      "x": -12,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "bed200db-60ce-4145-aa0d-0a1c9442b814",
+      "type": "grass",
+      "x": -12,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "8c146b8b-0896-440d-933f-a34fa3469f86",
+      "type": "grass",
+      "x": -12,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "e0bc7737-bfa7-4845-8827-30da5d1f47a4",
+      "type": "grass",
+      "x": -12,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "6238f908-ca26-4ded-af15-2347aafb8520",
+      "type": "grass",
+      "x": -12,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "62c7323f-e421-4ca1-91d5-5cf69387f162",
+      "type": "grass",
+      "x": -12,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "f5d1b2f0-d184-4d76-9f91-055a53146982",
+      "type": "grass",
+      "x": -12,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "da80241f-0964-49eb-9245-d11f1f5b85a0",
+      "type": "grass",
+      "x": -12,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "9b08a6d1-b0b5-43ba-8d4d-f45f5d32acee",
+      "type": "grass",
+      "x": -12,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "3ab03d89-20eb-40d1-a36a-94bccc8d3a7f",
+      "type": "grass",
+      "x": -12,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "7747b3ec-78c2-44a7-9118-75cca7b8bf0b",
+      "type": "grass",
+      "x": -12,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "09bcb600-bc8e-4bd8-9bc4-f2b8d76cf94d",
+      "type": "grass",
+      "x": -12,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "99cceb10-c225-4b43-93f0-30c31b34977e",
+      "type": "grass",
+      "x": -12,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "3282d9be-3ff4-46d4-9849-799cf2658fe2",
+      "type": "grass",
+      "x": -12,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "6eeb3ab5-5e7b-4af7-b7be-2736f828796d",
+      "type": "grass",
+      "x": -12,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "0cdef4af-e182-4862-b7bc-e70770c5b069",
+      "type": "grass",
+      "x": -12,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "6a651f44-696d-4b44-9a92-d9ec2570c9d6",
+      "type": "grass",
+      "x": -12,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "0edd6391-0735-4d2f-8ea5-735af76759a1",
+      "type": "grass",
+      "x": -12,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "f41135f5-8807-4d14-8806-2ee24a7ba4b2",
+      "type": "grass",
+      "x": -12,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "08d89035-3b3b-4935-a949-6cbcc44b623b",
+      "type": "grass",
+      "x": -12,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "bb521eae-c35a-4268-8c31-b746b810c008",
+      "type": "grass",
+      "x": -12,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "d4093f30-bbc8-46d5-8197-08dcb74cc329",
+      "type": "grass",
+      "x": -12,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "bb5205cf-e6c9-4bca-9487-d7224bfab4d3",
+      "type": "grass",
+      "x": -12,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "0ff29ee4-8c9e-4c06-a348-05985f420b39",
+      "type": "grass",
+      "x": -12,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "c6835207-27fe-49aa-95b0-a50868bf4e21",
+      "type": "grass",
+      "x": -12,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "9234d3ba-bfe5-4dc9-84d2-49450b0122e8",
+      "type": "grass",
+      "x": -8,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "023bd114-c482-4efe-9fba-9f690ac5c5dd",
+      "type": "grass",
+      "x": -8,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "7f87aa25-bc40-48af-b0ed-5536050da538",
+      "type": "grass",
+      "x": -8,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "b93c9d8d-b0f7-4c11-b9e8-ce65501eefae",
+      "type": "grass",
+      "x": -8,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "451293ce-394f-4a52-8767-0d5fc847864f",
+      "type": "grass",
+      "x": -8,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "450ff698-9ab9-4d5c-9b70-00f3e6e63243",
+      "type": "grass",
+      "x": -8,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "5c80376f-edaa-4a71-a232-f26a9980062c",
+      "type": "grass",
+      "x": -8,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "97a78824-970f-4eb8-89d2-ece9c4a59151",
+      "type": "grass",
+      "x": -8,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "b7d8f98c-b946-4c0e-ae99-91e73167bce3",
+      "type": "grass",
+      "x": -8,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "5bc234cb-4016-4b77-9ae1-35ad2532b408",
+      "type": "grass",
+      "x": -8,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "6946c86a-15b5-4abf-bbbb-62199afeb12b",
+      "type": "grass",
+      "x": -8,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "0334cd10-345a-4fb1-8663-0d9ce74e477d",
+      "type": "grass",
+      "x": -8,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "dbd4add0-9e41-4178-9e01-d36fb74dd0a3",
+      "type": "grass",
+      "x": -8,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "86825591-11d5-4c20-ab91-3ed51b8b8518",
+      "type": "grass",
+      "x": -8,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "238d90af-5e03-4c00-a35c-042bbba4db35",
+      "type": "grass",
+      "x": -8,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "b2db18e3-abbd-41a8-91ca-3909e495f298",
+      "type": "grass",
+      "x": -8,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "944da798-abe7-4a43-943d-29ba2a40f8a8",
+      "type": "grass",
+      "x": -8,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "284b51be-0858-4122-ad82-70d6ef9a2c56",
+      "type": "grass",
+      "x": -8,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "d651de58-0e84-4c90-a421-fae40e4f0d26",
+      "type": "grass",
+      "x": -8,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "f657ba19-9461-4f8f-b828-0367d96674fc",
+      "type": "grass",
+      "x": -8,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "30c86f1b-3563-4866-a40e-f8e51b823227",
+      "type": "grass",
+      "x": -8,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "df8178a2-a682-4ca3-8fd0-8613cd8c9805",
+      "type": "grass",
+      "x": -8,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "a69098da-068f-4744-8206-c0bb90d6d761",
+      "type": "grass",
+      "x": -8,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "09b906c4-cab7-42f9-bebf-e08386e831b0",
+      "type": "grass",
+      "x": -8,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "aca9df41-cc00-4b9d-8cb8-e38848d3e255",
+      "type": "grass",
+      "x": -8,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "b6e1617c-2c82-4ef3-a4c3-6ee66a63c469",
+      "type": "grass",
+      "x": -8,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "e50433a2-edaa-417d-bc7e-4bfca0d9d06f",
+      "type": "grass",
+      "x": -8,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "549f9655-fa34-4d8c-b56f-fdfed7b46afb",
+      "type": "grass",
+      "x": -8,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "ff5be392-8b01-4607-939a-951adf087e57",
+      "type": "grass",
+      "x": -8,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "ea4c9518-8319-4a5d-aa16-7523fc78b7c0",
+      "type": "grass",
+      "x": -4,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "ccc7a6d0-0311-4e9d-a1ff-89ac7b0ee4cb",
+      "type": "grass",
+      "x": -4,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "f8172cbd-6cb0-4959-a1b5-c2d46475de76",
+      "type": "grass",
+      "x": -4,
+      "z": 8,
+      "rotation": 0
+    },    {
+      "id": "50c0dce4-6472-4546-981d-973a1090589d",
+      "type": "grass",
+      "x": -4,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "9e4d888f-d70b-49db-890e-8103f9309058",
+      "type": "grass",
+      "x": -4,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "3eaf2a9e-29ab-4593-b20d-14bb90dc144c",
+      "type": "grass",
+      "x": -4,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "2724e4f3-d00d-46b0-9817-cc707b7fc2e5",
+      "type": "grass",
+      "x": -4,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "57db991c-fb0c-4e3c-941b-667806d9e7b2",
+      "type": "grass",
+      "x": -4,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "2279d5a5-3273-4ba6-abdb-4ce7efa410b3",
+      "type": "grass",
+      "x": -4,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "472e3326-6185-4b5e-9919-97c17a0948b9",
+      "type": "grass",
+      "x": -4,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "985a21b6-29f8-4b74-8b6b-3506da79d54a",
+      "type": "grass",
+      "x": -4,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "b2357f65-ed5c-4131-86b6-d356000ff288",
+      "type": "grass",
+      "x": -4,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "7afb4525-6a4c-4bf4-ae24-8263e85f47be",
+      "type": "grass",
+      "x": -4,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "22eb66ea-71d6-4757-8613-f886f335194d",
+      "type": "grass",
+      "x": 0,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "c6b47452-8560-4a10-9b00-5aa7119d3f2f",
+      "type": "grass",
+      "x": 0,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "bfd10978-7be7-4e99-856f-646a44be54d8",
+      "type": "grass",
+      "x": 0,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "a8051289-b96c-49fa-88ec-107e299d1066",
+      "type": "grass",
+      "x": 0,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "6ea6d034-80aa-49e6-a739-cf844b417abd",
+      "type": "grass",
+      "x": 0,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "634f514a-3cf4-41ba-95af-15b6f76ec3e9",
+      "type": "grass",
+      "x": 0,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "8e997dfd-a1b1-4899-a681-0c4d2ec2aa89",
+      "type": "grass",
+      "x": 0,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "41a0fb85-06af-459f-8901-65ca8d695e38",
+      "type": "grass",
+      "x": 0,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "5fe528a0-60a5-4ba9-a41d-23f72825a8fc",
+      "type": "grass",
+      "x": 0,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "17aaea30-8433-40f8-aaed-a15fab71ca7b",
+      "type": "grass",
+      "x": 0,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "4e04122b-dc9c-4291-845e-081080f1d0a9",
+      "type": "grass",
+      "x": 0,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "42961a3e-89e0-4b0b-a62a-55a18638f8ff",
+      "type": "grass",
+      "x": 0,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "f7f16534-6a56-42ec-8f98-b0fcdfb20f99",
+      "type": "grass",
+      "x": 0,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "90941829-ecbe-43e1-8443-e604404735ba",
+      "type": "grass",
+      "x": 4,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "1aaa5b9d-0be2-4a10-8285-3b4639893783",
+      "type": "grass",
+      "x": 4,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "e9707d19-ffc7-43f4-81a1-9528311ccc3a",
+      "type": "grass",
+      "x": 4,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "afbc40c9-6300-404f-b27d-9d0075ff0444",
+      "type": "grass",
+      "x": 4,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "2608ebbe-4b75-4e80-88db-51ba1b4744d5",
+      "type": "grass",
+      "x": 4,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "43e03e04-2c0f-4e71-b50f-ecab31f0daa3",
+      "type": "grass",
+      "x": 4,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "6e1b69d3-57b8-4aa2-8fa8-7bf63df26677",
+      "type": "grass",
+      "x": 4,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "df9846f7-85f5-45d7-9c87-564c9a639ad0",
+      "type": "grass",
+      "x": 4,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "50924c2e-6e5b-42b2-a75d-809c0e504b26",
+      "type": "grass",
+      "x": 4,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "e06c796d-c811-45fb-8359-ffc9f90ab66d",
+      "type": "grass",
+      "x": 4,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "a0fbe940-fff8-4c43-9853-791450c2c304",
+      "type": "grass",
+      "x": 4,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "f9ff4a4a-06fe-465e-abc7-bed298d7b1af",
+      "type": "grass",
+      "x": 4,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "a12b2db5-899e-4ccf-8af5-41e6fc10d9dd",
+      "type": "grass",
+      "x": 4,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "e8d3fbca-108f-46ab-a1b9-abc27ad53d81",
+      "type": "grass",
+      "x": 8,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "49016e81-bbcb-44e1-8987-6af45e52a875",
+      "type": "grass",
+      "x": 8,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "742e2405-d84b-40f9-997d-3a28ef865a14",
+      "type": "grass",
+      "x": 8,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "8e9afcea-40b9-4072-9b90-9afff760cff5",
+      "type": "grass",
+      "x": 8,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "e3206943-367c-43b9-985e-a8c9f8643631",
+      "type": "grass",
+      "x": 8,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "6a964a10-2058-4263-b707-44540ab4db52",
+      "type": "grass",
+      "x": 8,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "b0c109e2-245d-4241-8303-b4a62e62a738",
+      "type": "grass",
+      "x": 8,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "abe95e87-f5ca-4671-97d9-d52326db3a28",
+      "type": "grass",
+      "x": 8,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "8359b409-c0b2-4ae5-9557-3c172d834dc9",
+      "type": "grass",
+      "x": 8,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "45f4ec44-053e-43e8-8c03-0438bd281192",
+      "type": "grass",
+      "x": 8,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "3a82b920-8efa-4b4c-b083-8a0e74accc01",
+      "type": "grass",
+      "x": 8,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "d785f22e-9e4a-4768-83e4-605a7f0e2883",
+      "type": "grass",
+      "x": 8,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "95ace271-9639-47b1-ba05-109fc96c7312",
+      "type": "grass",
+      "x": 8,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "7f2215e3-bc85-4bc5-9c0c-98bf598bb3fb",
+      "type": "grass",
+      "x": 12,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "c6b35bfb-3cda-40b5-b5a2-b70208e64097",
+      "type": "grass",
+      "x": 12,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "c0bc7af7-35fa-43ab-93a9-53dfa88d86a1",
+      "type": "grass",
+      "x": 12,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "b5808e9c-875f-4175-b38a-891a2fb321f6",
+      "type": "grass",
+      "x": 12,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "f587c0f3-9411-488c-9a29-2328e66e90e3",
+      "type": "grass",
+      "x": 12,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "7e5b10d9-6b9b-4f02-9e49-f6becf9bf21a",
+      "type": "grass",
+      "x": 12,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "dcbe42ce-d573-4a59-958f-19777c3de8a1",
+      "type": "grass",
+      "x": 12,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "679eadbd-b5a2-4535-bf2f-bb4e93b3e2c4",
+      "type": "grass",
+      "x": 12,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "2b521b5f-1d38-42ae-9a7c-56aac0e19950",
+      "type": "grass",
+      "x": 12,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "32d4b53c-5ef8-4929-82d3-475116b152d5",
+      "type": "grass",
+      "x": 12,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "66a94eff-5de8-46e1-9f77-4e7887cf2f10",
+      "type": "grass",
+      "x": 12,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "2edf4f2a-11b2-4e6c-9602-2c67d8cb4770",
+      "type": "grass",
+      "x": 12,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "696e7fd6-b40f-4b70-af9e-29b81157a603",
+      "type": "grass",
+      "x": 12,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "7031caba-2362-4a4f-b8e4-b24fb65a835b",
+      "type": "grass",
+      "x": 16,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "10914bb9-c2b2-4a6b-8e0c-45d38694aca1",
+      "type": "grass",
+      "x": 16,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "fe220e8c-6a1b-4b86-ae32-a97eee849cf0",
+      "type": "grass",
+      "x": 16,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "eb70775e-1a61-4b6b-b772-488b45e9fc3a",
+      "type": "grass",
+      "x": 16,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "2651b7c7-98e2-4549-9914-af5c7cd40353",
+      "type": "grass",
+      "x": 16,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "aaf99741-9832-4e29-96ef-c0ba9b5ef4f3",
+      "type": "grass",
+      "x": 16,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "e2b165c8-e7ba-4715-a551-e66b705df357",
+      "type": "grass",
+      "x": 16,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "3e0175ca-b0dd-41b8-b5ca-13092e3e22b0",
+      "type": "grass",
+      "x": 16,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "6a5a8a0b-4f63-41ac-915a-4100990a237d",
+      "type": "grass",
+      "x": 16,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "81d60842-414b-44a5-b89f-a42bcb8b3f0a",
+      "type": "grass",
+      "x": 16,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "8fc6c77f-f616-4c75-b579-c51b0bb29163",
+      "type": "grass",
+      "x": 16,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "678bf70e-cb5b-4bde-8355-84f212331eea",
+      "type": "grass",
+      "x": 16,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "99b5d7a7-1c80-44d7-ad64-063dcc03921c",
+      "type": "grass",
+      "x": 16,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "ae24f396-a3db-4f45-b112-fc9e20330302",
+      "type": "grass",
+      "x": 20,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "5258ee69-bf06-4313-bc3f-fc27820a522e",
+      "type": "grass",
+      "x": 20,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "407e562f-af34-4cd8-a4dd-2280c7de92f9",
+      "type": "grass",
+      "x": 20,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "e6ae744b-6f37-44cb-860e-0b72e0f7fdd6",
+      "type": "grass",
+      "x": 20,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "399a9727-db1f-4ac7-8490-5ae7aa8d1987",
+      "type": "grass",
+      "x": 20,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "89ca4048-01f9-4dbf-ba7f-ce92cefe2b08",
+      "type": "grass",
+      "x": 20,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "bafcf1c5-64b7-4617-b2b5-de2bc2231d56",
+      "type": "grass",
+      "x": 20,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "0b24b3fa-d81b-4f91-ba7c-18baf6269ff2",
+      "type": "grass",
+      "x": 20,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "74f598ef-0ed2-4c7c-95d5-2d028f3b4c00",
+      "type": "grass",
+      "x": 20,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "2c034e1f-931b-4993-8ef2-0939f6895729",
+      "type": "grass",
+      "x": 20,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "6814aef6-9ce2-4ed5-859b-b4839d1d0576",
+      "type": "grass",
+      "x": 20,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "5f2bdaea-8151-43c0-a79c-063e708b581e",
+      "type": "grass",
+      "x": 20,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "b6659ec3-2928-4e23-b38b-51ee7d495bca",
+      "type": "grass",
+      "x": 20,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "f6803b95-02ee-4af8-8230-af8d21d36b25",
+      "type": "grass",
+      "x": 24,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "ecb6d2b2-f92a-4c20-863b-c77f16ecdfc2",
+      "type": "grass",
+      "x": 24,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "98de161e-fad0-4da4-8f22-a3bc56f8705b",
+      "type": "grass",
+      "x": 24,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "7edfe08a-1c0a-4cba-9e8d-a5d4be7eba5b",
+      "type": "grass",
+      "x": 24,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "bf66d2c3-000b-4c5a-bd88-f9492e13abb2",
+      "type": "grass",
+      "x": 24,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "a16bf3e4-6619-4142-8cd3-6a7809e76e1a",
+      "type": "grass",
+      "x": 24,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "064deaa8-377d-4be2-9689-92f4c68042b9",
+      "type": "grass",
+      "x": 24,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "227d26d8-e342-467f-8096-e7dc089aacaf",
+      "type": "grass",
+      "x": 24,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "403303f7-ba21-4417-989f-869bd416f553",
+      "type": "grass",
+      "x": 24,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "125f806e-ffd6-439c-8f19-867ce2afc5cc",
+      "type": "grass",
+      "x": 24,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "0cc0f999-b27f-46fb-8ebe-4f9178149d00",
+      "type": "grass",
+      "x": 24,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "8d4e4d4c-01b9-482e-b4bf-433f3c4c0f0f",
+      "type": "grass",
+      "x": 24,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "2960fbf2-67f0-456a-865b-7dc678d5f82d",
+      "type": "grass",
+      "x": 24,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "d8a67f6f-5d62-44bd-be45-67138da2f022",
+      "type": "grass",
+      "x": 28,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "b5bb390d-5942-4273-bbd6-d4bbe2458e88",
+      "type": "grass",
+      "x": 28,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "c67491ed-59ab-4db8-ab23-a4ab52c395b6",
+      "type": "grass",
+      "x": 28,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "f8e72a6b-9234-49a1-ab79-79c39a74668f",
+      "type": "grass",
+      "x": 28,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "27d4d0a1-1a9b-4437-91ae-fbd8b7ad5fb0",
+      "type": "grass",
+      "x": 28,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "e702de10-ca4b-4021-94cf-0966eb5ad2a8",
+      "type": "grass",
+      "x": 28,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "73a71ced-70f5-4602-aacb-3c27a86fd88b",
+      "type": "grass",
+      "x": 28,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "4402e889-b010-4cfa-a4e2-eddc3d327e41",
+      "type": "grass",
+      "x": 28,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "fa2c101b-be24-44b6-8b1a-ad10fc46af72",
+      "type": "grass",
+      "x": 28,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "632c28f0-661e-40e7-ae0b-266ffddc3922",
+      "type": "grass",
+      "x": 28,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "6e75f2ff-01d5-497c-8f7b-93514e0dce51",
+      "type": "grass",
+      "x": 28,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "1258cc35-f51e-496f-a066-dc7b8bab7a63",
+      "type": "grass",
+      "x": 28,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "abae344a-8719-4c41-9efd-3290e9dc19ba",
+      "type": "grass",
+      "x": 28,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "87573267-4a6f-4eda-830d-54e3b4b65829",
+      "type": "grass",
+      "x": 32,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "9f9cca3f-c1f5-473a-86b5-aa0b3fba8fb6",
+      "type": "grass",
+      "x": 32,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "79842ccd-2bfe-4202-8765-b738e6a7f8c9",
+      "type": "grass",
+      "x": 32,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "e1fc8351-7721-4283-93fc-98b69114e237",
+      "type": "grass",
+      "x": 32,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "e89e94f7-4ef7-44cb-8d34-38a932622bc8",
+      "type": "grass",
+      "x": 32,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "98669a72-d661-45fa-b862-b0cb554e31e7",
+      "type": "grass",
+      "x": 32,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "c37e0f3e-ab25-4ccc-a015-65f2cad8253e",
+      "type": "grass",
+      "x": 32,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "47fd2916-fb6f-4cb2-81a9-daf55e723ed1",
+      "type": "grass",
+      "x": 32,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "bd09bbdd-a82e-4c8a-be1d-32968608ad2a",
+      "type": "grass",
+      "x": 32,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "6af737bd-3788-4f17-baa8-4a4299152006",
+      "type": "grass",
+      "x": 32,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "fd7719e3-f341-4764-95fb-ef5e4ebacfd6",
+      "type": "grass",
+      "x": 32,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "e42bfb17-3ec7-4ea3-b8dd-4d6dc3b862b2",
+      "type": "grass",
+      "x": 32,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "13590fe0-1500-4a13-b42e-1a4027b08461",
+      "type": "grass",
+      "x": 32,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "ed88649b-9217-4fe0-8018-13e4713fdd84",
+      "type": "grass",
+      "x": 36,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "1eb71c8e-1971-4f70-8078-6f3031dfd21f",
+      "type": "grass",
+      "x": 36,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "1ed04130-80f6-4ed5-a1fe-8ebf7e0d806c",
+      "type": "grass",
+      "x": 36,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "2ba00a4b-dd9a-4081-9846-199fe0b429f3",
+      "type": "grass",
+      "x": 36,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "205770bb-ff8b-43cd-abe6-e21a34320a22",
+      "type": "grass",
+      "x": 36,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "c8b0b056-ada1-4f3c-91b9-2d54a71b567c",
+      "type": "grass",
+      "x": 36,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "9704e14b-60df-4669-8cf6-c9f9582cc4e1",
+      "type": "grass",
+      "x": 36,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "5e5b377b-ab64-4da1-8708-a5c296d21f88",
+      "type": "grass",
+      "x": 36,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "4431972c-3e03-449e-8727-9d2e91d7a926",
+      "type": "grass",
+      "x": 36,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "b6e03226-7cc1-4c4c-ba3c-5c5d106847b2",
+      "type": "grass",
+      "x": 36,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "dc85ced4-a81c-4d2c-9678-2c532add13a8",
+      "type": "grass",
+      "x": 36,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "5a993e19-4857-4c82-b0c6-7bc3bd7bdeef",
+      "type": "grass",
+      "x": 36,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "ca7131af-1f0e-4a7e-a468-f810947bcc8c",
+      "type": "grass",
+      "x": 36,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "bbaf9e4d-f359-48d6-ae39-cacc5a420a63",
+      "type": "grass",
+      "x": 40,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "a3ac0d87-3b28-4a29-bf22-c84919732c84",
+      "type": "grass",
+      "x": 40,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "232d4966-f0a8-4b22-9134-d7f1f5973b9a",
+      "type": "grass",
+      "x": 40,
+      "z": 8,
+      "rotation": 0    },
+    {
+      "id": "c66dff7c-bd3a-4c9f-b649-f3d1758b71cd",
+      "type": "grass",
+      "x": 40,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "fcc9a82a-30fa-4a63-aa4f-20a2096980b4",
+      "type": "grass",
+      "x": 40,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "10909544-f5f0-4168-82e1-5abb5cef5712",
+      "type": "grass",
+      "x": 40,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "ea1f8ecc-da44-47a7-a3b9-3c51c012ad2a",
+      "type": "grass",
+      "x": 40,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "133cadce-7e0f-44a5-8b31-8bb61b28c5e9",
+      "type": "grass",
+      "x": 40,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "7334013c-62e8-4386-98bd-45f3465c4f6a",
+      "type": "grass",
+      "x": 40,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "d9cf45b1-a562-47cf-8369-968620b7d45a",
+      "type": "grass",
+      "x": 40,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "01252709-288b-486b-a043-aa88cdfe4e03",
+      "type": "grass",
+      "x": 40,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "c15a1a5b-b2a3-4828-bd5d-5ddb541ca99a",
+      "type": "grass",
+      "x": 40,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "90ee36b0-f149-4038-a87c-98300109df1c",
+      "type": "grass",
+      "x": 40,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "d1de4856-e4cc-411d-ae3d-2eadc5c2f926",
+      "type": "grass",
+      "x": 44,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "cd9d4abe-b059-44f0-94ba-030187efe629",
+      "type": "grass",
+      "x": 44,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "346f0a36-520a-4f9c-9d48-bdfafdd089bf",
+      "type": "grass",
+      "x": 44,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "caa3be55-0d26-4e89-b2f2-7e985a3fe897",
+      "type": "grass",
+      "x": 44,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "3bb3ab37-de32-454a-891c-49416055b9f7",
+      "type": "grass",
+      "x": 44,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "1d6c3fbc-6562-4e07-8286-52ec84c63534",
+      "type": "grass",
+      "x": 44,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "facb8ab3-32ac-4037-aab2-bf083445dff1",
+      "type": "grass",
+      "x": 44,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "2aecf0de-b40d-4536-a9ee-1c2170cb5614",
+      "type": "grass",
+      "x": 44,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "997b999a-0832-4f6b-895c-b64859c849a6",
+      "type": "grass",
+      "x": 44,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "329ee881-d5b9-4b81-8170-db19a17cac6c",
+      "type": "grass",
+      "x": 44,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "025766c2-42bb-4cf2-8207-16421561a4e8",
+      "type": "grass",
+      "x": 44,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "ebf9a312-c7ca-4af1-b26f-71b265d879a9",
+      "type": "grass",
+      "x": 44,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "108fa7f8-8cd3-4524-9ec0-87fdddcf1ad0",
+      "type": "grass",
+      "x": 44,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "edfb9994-13d8-432c-a018-59e3bc205cad",
+      "type": "grass",
+      "x": 48,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "adfee838-294a-4a4d-99c9-a09849e45ece",
+      "type": "grass",
+      "x": 48,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "fc1f22fe-315c-4a11-aae0-6dcf6c738018",
+      "type": "grass",
+      "x": 48,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "be31d2cd-9729-4567-89a1-7a2403a5a5ca",
+      "type": "grass",
+      "x": 48,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "1583b0f5-ccb6-463f-9ad8-e8de23ecb107",
+      "type": "grass",
+      "x": 48,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "d8ce4bf8-0589-47e6-b129-e1f6692f09d5",
+      "type": "grass",
+      "x": 48,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "e7b05271-72c8-44d1-8621-e45552029dd1",
+      "type": "grass",
+      "x": 48,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "1d6d4370-ad89-4c0b-b122-66d9985cd37e",
+      "type": "grass",
+      "x": 48,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "8de31dfe-a3c4-462e-9814-44aa21289d7c",
+      "type": "grass",
+      "x": 48,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "479a936e-03e9-452c-917c-3a7ee49f9de0",
+      "type": "grass",
+      "x": 48,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "41c4d1f2-21bc-486f-9eb5-12215a5b094f",
+      "type": "grass",
+      "x": 48,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "57fb7e19-e68f-4180-aa2a-b9ebf371b21a",
+      "type": "grass",
+      "x": 48,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "15498372-42fb-46c6-934c-fb0219f4d443",
+      "type": "grass",
+      "x": 48,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "8468f0a9-aa18-44d2-b1fe-1f3e330f7064",
+      "type": "grass",
+      "x": 52,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "f07e7848-ee0c-4e29-9c8f-4a763bbb0373",
+      "type": "grass",
+      "x": 52,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "d53e2b4a-0856-412b-9f8e-4bb05b0c638e",
+      "type": "grass",
+      "x": 52,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "cb1547d1-009b-42de-9142-99aaf79d1d70",
+      "type": "grass",
+      "x": 52,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "b0347961-3c04-4181-a711-e0a3b5aa2276",
+      "type": "grass",
+      "x": 52,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "d75e2304-1ff6-4dc2-a594-12c8b89bbc2c",
+      "type": "grass",
+      "x": 52,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "75ba7534-0362-4c00-aef2-c13b54c2082d",
+      "type": "grass",
+      "x": 52,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "ba916784-b134-40cb-bc63-f6344ce25b5c",
+      "type": "grass",
+      "x": 52,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "3855c1ac-453a-4ac2-8821-49761b6f051f",
+      "type": "grass",
+      "x": 52,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "de7d1763-5f79-4c02-ba1a-31c448576c15",
+      "type": "grass",
+      "x": 52,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "fbf68f07-6e80-4043-9696-c17a83c1622b",
+      "type": "grass",
+      "x": 52,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "53f79542-c06a-466e-ab53-0f605be26f5e",
+      "type": "grass",
+      "x": 52,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "a51631bf-ffcc-4285-83ef-0e5f75e3a4bf",
+      "type": "grass",
+      "x": 52,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "949f68fd-3440-4ea6-9f76-aa5114ae9d84",
+      "type": "grass",
+      "x": 56,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "d44ef8b8-8766-4e46-b394-adea2b7796c0",
+      "type": "grass",
+      "x": 56,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "da519da3-2a4d-4cff-a987-5c5879e6ac1e",
+      "type": "grass",
+      "x": 56,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "64ac592c-d15e-4299-98bb-bbb6a1e710db",
+      "type": "grass",
+      "x": 56,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "9b313a20-a465-4550-9b48-9b30eb8fd000",
+      "type": "grass",
+      "x": 56,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "915be23b-296a-48d4-bf48-1d353cbb37af",
+      "type": "grass",
+      "x": 56,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "aa8a2a90-50b8-4607-a5be-674cf8ac704d",
+      "type": "grass",
+      "x": 56,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "cdb1e66b-ceea-4bdc-8103-7b9c764acc3c",
+      "type": "grass",
+      "x": 56,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "e8776546-8545-48aa-9ab5-d11b2c223839",
+      "type": "grass",
+      "x": 56,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "c78e007c-e375-419b-b216-89d0d8e14aeb",
+      "type": "grass",
+      "x": 56,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "ba4e0236-d73b-4f08-b638-77a326a7a00b",
+      "type": "grass",
+      "x": 56,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "61915e46-e45c-46be-bc39-2feb07933ac0",
+      "type": "grass",
+      "x": 56,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "9c250207-9d4c-4f9a-a9a2-7ae61381502c",
+      "type": "grass",
+      "x": 56,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "7feb2691-8c61-481a-ad3d-0710a6b29b8f",
+      "type": "block",
+      "x": -100,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "65af63db-64dd-45da-888b-00aff49a0767",
+      "type": "block",
+      "x": -100,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "acdd3b7b-6f14-4a44-849d-00defe67a25c",
+      "type": "block",
+      "x": -100,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "d7ee930d-5f72-4a7f-871c-ba00864bcd1b",
+      "type": "block",
+      "x": -100,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "7418022d-3c46-40c2-8b7c-ea2708ed1ee6",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "839fdcdd-a9a9-4d62-8718-bdefddf5344c",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "3f0aa531-2697-44f8-95b1-bd137dfb4079",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "2688ae97-7b3c-4d3d-9bf3-4b32ccb28917",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "e80f4f2b-5bed-40f4-b76c-ff7c6b602136",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "98a8729a-2039-4b40-98f8-c928b0061d46",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "1535d6b4-2eaa-4c2a-a9fe-f0643606bc89",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "62391b82-a1c7-404f-a32c-aea8aa829864",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "15a88e5e-e5f0-438f-b8ec-6d575f343c9f",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "796bd1e1-ab13-4f28-932b-36283513e2f3",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "1cec2902-3ade-4c6b-b712-341510bd10f3",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "c45753a8-cfe9-4ee7-bcb7-1382bd9f7dc7",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "3ca74c55-16d2-4f59-ae61-a784292a2429",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "6a5de1be-a78f-4516-8587-d68a184e305a",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "cfa6ebce-7e83-40e6-ac18-8a61276cf8e9",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "bad12553-6ec6-4b6a-ad80-4fa76ba2a6d2",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "522866a7-9550-4198-978c-5fb6f97cc219",
+      "type": "sidewalk",
+      "x": -104,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "01170098-1592-4d37-a0ab-d9eadb16e29c",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "6189bc6f-cfa4-495c-a8de-136e159cdc60",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "2251c8f0-9b09-4b5f-8b2d-45fdb5bbcde2",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "672a5c6c-7b96-47aa-a48e-051e5e71d604",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "aed76e12-cf64-4459-9249-b9d2c6f5635a",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "221b03ec-7a6d-4b5f-8159-94e60cdae1cf",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "701ed6d4-d285-428f-bc46-987b172291b0",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "1ce19365-db3a-4ab1-b1cb-14ef2c3d2adc",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "646efd32-0dfc-4eca-94ec-9180e7236ef5",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "f51b4aa8-7bda-4dd1-ab09-9bc99b5a0d36",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "46e57f26-0047-4cef-b6b9-67d0b54e9acf",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "3a63c664-c6ad-404d-868c-957beafbd3f6",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "66841252-e53a-49ee-a7d7-016ee0715fe3",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "38c7f179-4d1e-4f74-adb5-9fd0ab6fed50",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "c1b22f1c-e441-49b4-9142-d1d87b1bf8c6",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "47b671c9-7e66-440b-91dd-3f1234128267",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "baec166e-d65e-4714-a335-1ecb2f9ac055",
+      "type": "sidewalk",
+      "x": -100,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "63d8b4dd-2b37-4a95-a326-4c1253cf388b",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "0fe8ed33-2a5b-4f38-aab1-5038c82e9fb5",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "3783e0e5-8d2d-42aa-92f7-84b5d7ab261c",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "c98cdba8-2ce8-4260-b95e-4db96a7033f0",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "30c307c5-0e46-4093-a67a-6f416e619a30",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "82ace6be-7ff9-4b7f-bb3b-fbd81cd3c6c0",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "c9091519-16ee-4312-b1bc-97746cf828a1",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "ab8c3c19-cbb4-4239-91a3-4f7b590e796e",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "8e774b4b-8154-4e96-a57e-55fcf2b7f2f1",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "95a020f9-d61e-42c9-bb85-cf703179ec9b",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "a2c0cba1-12e7-43be-a52a-127e821490cd",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "1903beba-ce22-4975-812c-f7dc5113e94c",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "596b6c8e-367f-4e81-b040-a21a8c839e3a",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "9bd78841-38ed-4c50-857e-67cfe2cb0098",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "6aa9911d-e887-4205-ac3a-2597f4a12211",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "216911f6-7685-4c4f-9fd2-4b664ac5cbea",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "e2cca7dc-f134-449a-9aea-6094d90b3180",
+      "type": "sidewalk",
+      "x": -96,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "e5195341-af63-457e-928a-95e82bdff56a",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "b72ee766-09be-4756-9496-ee624ce98c36",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "4b2502c3-0f82-48d2-bf6f-9bc8137a5dd8",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "2b7314e9-14c4-418b-a6ce-aafc7e868698",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "d64080ee-af8d-4074-ae0f-fee628720f0f",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "a9a9e0eb-f0ca-42fa-9f36-c8ca933d4a98",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "ef69baa5-4cd4-4c25-82af-d4c43c0d3957",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "2131fa4a-ab0d-4b1f-a615-0222d494e745",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "8adc31b1-1867-48d6-b9a6-7e51bc69a905",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "dd4ff72a-8890-416a-a15e-9bd26557d5c8",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "0ad167ee-8909-4b81-ab37-721be4fd9420",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "bb8f6e84-3de3-4562-9afc-2a9bacd02a1c",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "87c6caea-a5af-4b22-8898-6be937a8072d",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "32c3dcbc-9769-4455-87cf-8114de3bb819",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "6663ca21-078b-4bdf-a8ba-29d6511f21c7",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "f531eb3e-2fdf-4e7d-9c40-52884b811949",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "43d3a974-eb03-4147-a39f-144b11beb5c3",
+      "type": "sidewalk",
+      "x": -92,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "6858b2da-2c60-45ba-8dcf-cc12be89ec36",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "4caf761f-c6d3-4df1-b703-44eb5973c039",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "49e373db-325a-4d72-a516-5b01a0411d55",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "f9b98536-2e6f-4827-b733-fb0db20e3909",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "8429b449-0175-4d48-87a0-86f8539e66c5",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "c35d0038-bf2a-4974-9aea-7e76427d1e74",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "be789f7a-19ea-448d-8dc4-e9b722111386",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "5bb1e084-9226-431b-afa3-106a32af249f",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "cfb66893-df1b-4918-9071-fb01ea253819",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -36,      "rotation": 0
+    },
+    {
+      "id": "846892aa-a916-4479-980b-67a60365f17d",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "6a3a7518-5fe6-4e2b-8d8b-9e0545cb39f2",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "a879f7ee-0975-4625-a271-869dcdc70caa",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "fecd9c05-c615-479d-bc3d-1cdbfdf60622",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "56a234d6-5545-4e67-90bc-e3bb2dc3f59c",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "4ab53fe1-b121-4200-a30a-11669df0259a",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "974b0c73-3405-4db6-9de7-14b00a4766de",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "4ab830c6-303f-401b-a95b-7d21c7359e85",
+      "type": "sidewalk",
+      "x": -88,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "ccda4fe1-4dd3-4ee6-aa08-7b7697fb8e73",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "1fcdd935-a46a-4a7c-b7b2-82575ef93465",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "d53110a8-3975-42d7-af08-b166b03bba8d",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "befac51f-a1b4-41dd-834b-900236af8cb5",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "610e344e-d326-4eef-8759-8b027e74a36f",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "30378f32-eae2-4f9c-a67d-d8b3eedcc10b",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "d57a2d9b-758c-4755-adac-7d16372ca4d3",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "4347ee33-fb8e-4ae1-9ca3-ede72b204c64",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "5caa0279-5fbe-4c3a-941b-f8dfef8f3042",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "926a223b-98e6-466c-b8c8-2a95eb620490",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "ce21d27a-4647-4ad0-87b4-020158909a93",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "cd081257-34d1-40b9-9e2f-acd35933fa58",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "c12ad090-8dd4-4d2a-8b0e-ef741b88ab3c",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "d5eb9e97-dc65-412f-80dc-4ab4b6ae6df8",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "be96beea-17a5-4aa9-b399-c628399523d9",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "3aa1930d-50b1-42a7-aca6-77211a240981",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "d843cb6b-c3a9-4996-b99c-1fd1a723f031",
+      "type": "sidewalk",
+      "x": -84,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "fd81912f-dc02-4198-bb5d-b817f6b20e4d",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "696528e0-36b7-4302-8505-e5cdb0e3ff88",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "6b330f69-e8e8-43f9-93c0-c47f30215b7f",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "ab173657-b7fd-4898-b829-136971437bfb",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "2c858ce5-c4dc-4a76-9e9b-e8e58e9a87fa",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "f2a2c340-c7b9-49f5-b7e2-7e9e1461edec",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "42f5fc7e-dfc1-4794-80a6-b5cbbc396354",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "ff2d1505-d833-4613-84fb-37a7df901c28",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "85071d15-61cf-44bd-b8e9-1d9f24310b5a",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "9d8ce694-3ac3-4313-9c8f-8553dfb42f4a",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "35e58ff3-c15a-4893-8ceb-b79310da21cf",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "baf7fceb-b741-41a9-9dbb-fe5de0e024d3",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "123ffd61-08ed-4029-9190-4a6335a3d9c6",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "92320f3c-1467-43e8-ab23-2838cc411afd",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "aa078ab5-3dc1-4e8d-b27d-56ec81c03520",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "e5742f19-31c3-4f50-acff-2199f44d048b",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "3160de5c-d3b8-4245-acbd-b3cd0964ffb7",
+      "type": "sidewalk",
+      "x": -80,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "ccc914de-d4b0-4df7-91f2-cf76ca99b590",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "731d4b83-4c1f-4e4b-bdec-60e5b0586fe4",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "a14a4e87-3744-4d12-aa3c-0b7e1f0e6f58",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "3ea7cd86-929e-4ab8-a126-d6bf5463a1ca",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "83c91c98-f0eb-4073-8293-95d9254342ce",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "5ffb9dba-76ec-459f-ad97-52a02ba71bd8",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "654d68a0-bc88-4629-b53d-4a73e54fcd39",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "bec4b96f-b994-489c-a580-b707920a6350",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "c4136698-80de-42cf-b840-ebbdd9627331",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "d1d61a64-beca-42ec-97f0-5e17026326ce",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "28fdeef9-24f0-458d-8925-3d3234e8a612",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "4af34a2d-d0d4-43f1-a096-7513fe964e11",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "9df5980d-37ad-4423-a011-a13f59de91ec",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "2e1f161d-274b-4ae8-9a85-c94f4ab503fb",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "78b24701-1564-49ff-aa12-e0d3cc3d14ca",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "9371b4dd-b20b-47af-9403-cf9ac90ad058",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "dd5eb238-bbb8-46a7-ad78-a5819e541b09",
+      "type": "sidewalk",
+      "x": -76,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "4b25a814-b3a9-4b5e-beb9-566d1271369b",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "49f8fac3-5f82-4564-be79-7522945e4972",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "c683a964-52c7-4023-8709-16ef639fd835",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "9f53399d-89ad-41e9-965e-9a4b9aa8e8a1",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "c6b83534-19c0-4359-86e4-6857363a801f",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "459aec7c-7948-4457-a839-13c7d4e9a42c",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "72599f7d-8efb-4abe-b018-f19c43eae80c",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "6c5a2c50-f917-4c40-8b4a-5050413b807f",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "05b74c63-a701-4681-bb3e-c142641ebb71",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "4f67e04f-5603-4d6e-a5ea-89f9bd5bc838",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "aa3bc10a-675d-4844-bf69-f1db5a3bb31a",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "04181eb1-0bff-49f3-a952-d78892add387",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "7f3ff39b-a6d2-41b7-948b-929c61e90668",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "8e250941-15d5-4b9d-a837-e822759ad7a8",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "48b493f2-8a07-4a4c-a11b-bdef7a436a8d",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "c7706b8a-f3b7-4c86-a429-5d77bbbb4710",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "9980b3db-fb0f-45cc-9941-1f4f7e169897",
+      "type": "sidewalk",
+      "x": -72,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "85b12988-7e96-4af7-a6e0-d9859103e998",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "2a0c6d38-dad9-4756-a7b3-1b444c73dea5",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "e7c00fbc-7dfa-4e03-b3f3-cb4eb484ec64",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "a5e3bcab-0ffd-49c5-98e9-4b61992d7034",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "69f66612-de99-4a14-b760-691330001e1f",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "b2cc8b1b-c4d6-4369-b9bf-202fc020215c",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "579c9596-4360-40cd-b171-f51244fcff95",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "123721bb-e1cd-4b7b-9790-8717badb374e",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "ee599fd0-ca3d-471a-b319-17f3e1f3027d",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "1ab33b08-e096-46d9-b612-4aaa23f8ee2f",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "1a8620a5-6726-4e7a-80b4-5f18fce66bcb",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "e452ec09-5018-4cfc-8f3a-e2622a469ea1",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "3aeaf719-f0bb-4f18-80f3-4ad2eea0663f",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "514ac100-d166-4986-89c8-f04d9a9fedfd",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "e0caee4a-55a5-45f4-b9c9-c339bfe37ae5",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "bd59e2ac-1b39-4db0-8c83-3d1d79c4a56e",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "0aea7ab3-4e5e-4f3b-88a8-c537a261fe4d",
+      "type": "sidewalk",
+      "x": -68,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "6481f2d7-2db6-4326-bc05-ba2859433af5",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "801f807e-dc5c-4c87-ad69-6b7a295cabc0",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "753ebfac-9dfc-4625-8135-ca895276f5df",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "e88d5a93-7436-41c6-89a8-fee2ac66eb6b",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "2ca5b10f-d234-4f4b-9d67-66b8131c61fe",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "823b1902-656e-4881-8aea-6a3972e78940",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "dd6304b8-cac8-45a5-818b-4a5b3b8880fc",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "47e5b1e5-ac36-4f78-9e04-034c76ec8717",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "96d6a3f1-88e0-477b-87e1-af65a9f090aa",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "73402af3-5ad4-4333-9d40-ae9ff3f25929",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "68720596-7f43-44a4-ba75-e6ac433356b4",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "113eb5e6-7705-4a1b-b498-fcdc934a5549",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "116d0ac8-3d39-4a2f-ab91-c3e0dc26a486",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "14017a4e-42bc-48ba-adc4-f869160c72bc",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "846b4f0a-1f08-4551-8e6a-ba85a05e2ae7",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "2640c60a-bd64-418c-b1c2-f77cc39843e8",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "a7677e5b-9154-47ad-83e1-1a3831440fa3",
+      "type": "sidewalk",
+      "x": -64,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "063ded42-e73b-472d-a328-d3d71892b119",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "1f5e70ab-989f-4d4b-806b-712095e55cb4",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "c4bfbdff-1ac6-4ecb-8db3-a9768430ec6d",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "44eba2f1-a35d-4b91-aaa8-0e1a02e0c602",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "22b0c785-23dc-4450-bbc3-7c1a0524c11a",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "32d327a6-d4dc-4dc5-a0a5-2b29d29b84c1",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "4e3c658b-2442-4e7e-8328-ee351db3a753",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "ce35cbd1-37a4-412a-a0ff-033e460d7b94",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "b1bc7286-85e1-44c1-b3ea-7dbf6537f285",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "a761b8a5-1f0f-41f9-99ba-80b8599be16b",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "ec02982a-716e-4c3f-81a3-2e6221577c93",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "8c1aa6ab-56a4-4cb9-92ae-2dc292443609",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "60156cd8-eb9c-41e4-8e34-7f899e76cc9f",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "61c862f3-55a7-4af6-9078-716d6191a88e",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "2ffb4c8a-57b2-46ab-9894-61fb2da7ef10",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "42f82ceb-66df-4001-b02d-e4562254d607",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "772c913a-600d-4d2a-9019-73551a7774ab",
+      "type": "sidewalk",
+      "x": -60,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "b1fae010-ae3c-4254-9cb6-ccbe348ba83a",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "9474c9ea-815c-4e20-8d88-f9d8a9264f59",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "988ee08a-b11e-4e42-9a50-4b09316aa60c",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "5e795e93-ccc2-42ad-943c-24353c6773a9",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "62b9ebe2-77b5-4081-9a6d-a115101d1147",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "54e65df7-f670-4888-ba10-f2bf95768ebd",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "9aed2eec-6f70-4152-981c-c59ab2b172e6",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "9a3891c1-6e61-4cdd-acc2-136e1e96f7df",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "82365d8d-cf56-462b-a6f4-6f11f9695f29",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "65ed2feb-cf18-43b8-8337-88a2c884788a",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "7d7e453b-83b8-4954-8ce5-f97c9a906e7c",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "828836d3-0809-4fe8-8ad2-df6972a8a94c",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "285e29e7-0c4c-44be-ab70-387fb5f926f4",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "a6a112e5-1ea3-488f-83bf-09e1f382a62d",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "e02c4515-8eaf-4f8d-9f1b-0f05520aea26",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "cc665915-1d67-4adf-981e-587ca8c00da5",
+      "type": "sidewalk",
+      "x": -56,      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "6a7658f6-cfcf-428d-a837-4130f8b905c2",
+      "type": "sidewalk",
+      "x": -56,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "ed81e366-8a39-43d5-81a1-b94fa48bc3f9",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "eb5c3d92-ff49-4917-9df4-8d37d7383779",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "e5cedd41-ffb3-44b0-a5a5-859bb099c8de",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "d7e108c8-4b88-4910-8e4e-50929ee8b9f1",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "c39e3b17-fdfb-4dec-94cd-80e1874004cf",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "a28d37f0-e554-457f-853d-a43eb5efadd9",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "290cf2a7-0244-4f6c-8ebf-cc32acd4abc0",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "84f64f15-31e9-49c8-8756-bebc987d57e6",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "62217969-9076-440a-a572-135b2911a068",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "d4817749-9453-4d64-94ba-1c0550331682",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "e7b796a7-9dbf-418b-97cf-659b3ab1eddb",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "9b9a29a7-387d-45be-975d-712bec749059",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "69618b11-038a-4592-b96c-8515050fe1a4",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "21362ace-e816-4a99-bd14-b33be7a2f075",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "a6f5bea3-83a3-4af9-9f7d-5e2bca9bcfaa",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "5cd7b4fb-df10-4c00-bda9-0b7d8a7852f0",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "2517b745-0717-4c04-963a-ee4c6dc1410e",
+      "type": "sidewalk",
+      "x": -52,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "7cf96243-de61-4c94-8a66-2beb2cb34717",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "dc4d93db-1d7d-445b-90b2-a11c05f8f5b1",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "809850ff-baaf-46c5-a601-de97ebf42565",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "710efb78-65b9-4c00-aaac-87bc2da9314f",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "eb1589e4-773f-4728-b45a-a16366354f0d",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "8cdeb590-f0f3-4783-b9d4-2a6be9e8a305",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "f2ceea00-a0ae-494b-96bf-0fec979322c7",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "d1a7c5c6-932d-4c25-ad7d-6092de547180",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "f8200ec8-abf4-4407-bf0d-50d9cc65818d",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "b37c8d86-d66d-4670-8046-3a8a2aa03c28",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "c5db23a1-39b7-4d52-9d49-850e911ee237",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "01102bed-5cdd-4286-8e04-619b9fb871b4",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "dd2a8172-9089-4087-8d0c-50093a931144",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "e6f3120c-d4f7-4c26-a16a-8bac42a3bc21",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "5993b901-7812-478a-9f87-da6b794d8f3c",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "59902824-c010-41e5-9602-74ed46fef6f6",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "332949fe-fa23-415f-bf59-82dd38c645cb",
+      "type": "sidewalk",
+      "x": -48,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "80aff848-f871-48c5-9a7c-f52761004238",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "dc96ec90-5af2-427d-9bde-c4cf77fb67b5",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "f8750073-2795-4c77-8d3c-79b82b78bbb9",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "0f8cecbf-53b8-41e2-a0c3-a1d7b79efaa6",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "316bad04-1366-4d3d-a043-47bdf5f3cb3a",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "437895e1-1e3a-4507-8dc2-dae4670bdd9a",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "f7466209-19e0-412f-a4db-69182527f8ee",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "63dd0b45-4a52-4cfa-b4a4-0571e9bfeb03",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "2cdc5332-3a9a-4bdc-a4fb-deb49ff990d5",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "2d707179-007c-495e-9464-8bce01265b64",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "536e9ab0-8bc6-415a-ab2b-9ab3b2cb8fe5",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "f8f1413e-cc79-4e6c-ad77-c1c4e63b2d50",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "51c85153-7a31-4cf6-8ed7-51227c582df8",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "2d7cabea-3502-4185-9c18-1371dcf9e1fa",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "fb6a7fec-1195-4ce1-9d1e-c2fad787e9d6",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "cf8925a9-011e-4190-a7fc-035736f57efb",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "c2127985-c135-4a0a-8f35-426dc4371f90",
+      "type": "sidewalk",
+      "x": -44,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "8acc9c0f-408a-46ee-b845-a53a20d52580",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "ef91e8d5-6afa-4d84-b7e2-f65718f28343",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "be1d1ec4-1412-47e2-99f7-e750a6789350",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "33bedb8e-8894-44de-9e18-e41a84972178",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "fe9b41bf-8690-4ae7-8ed8-1dcbc4208260",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "055d87ec-9a9b-4f05-a0c2-bd99edd60fcc",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "0eae1453-2b09-4933-9938-d38e28a54390",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "313c4884-9980-4b3b-b42b-a247d4a5c894",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "e23d76fe-2f86-4a1f-b63c-dd33edc8b9bb",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "1f7a8d4e-e06b-43d8-8e67-9272b9675cf6",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "8f03cb06-851b-41de-bd61-9f803f0a9362",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "ed7e7940-6c83-4fcb-85f8-6c1e95f56c7c",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "388a7236-a615-440b-bf7b-090eba64d28b",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "b3a25e28-d395-43a9-9025-0235ba93c278",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "d2cfca69-2783-4888-883c-af4f4e7b612f",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "254ccdb1-9f40-4b49-9703-0f56db93ac40",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "b6a73ebf-638c-4b79-9a39-3a6bfcb28838",
+      "type": "sidewalk",
+      "x": -40,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "98c7b54e-a3ea-4898-b6d0-d5cf2c1ab369",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "b7eef969-1669-48d3-b717-726951e284de",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "550755c1-c0de-443b-89c8-6eeb1d477ba2",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "f9751465-2cb9-439b-b0b4-03aaaccc3336",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "1a992481-b546-4869-8eef-25e75712c4f7",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "fc8f4f3a-58b6-4cdb-995d-b8cdcdfecbcf",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "fa119ecc-fe39-40d7-a94e-59e1c6045a69",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "4cea6521-c8a8-48e9-8c69-b8b4375b5f45",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "c57a2f3a-149c-4392-a8d5-876aee912acd",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "9aeffecd-d2f6-45d0-a0ab-a1fea7c9ee4a",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "3f97fbda-a1c6-435b-abdd-bdf7fd01d666",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "6ee1eb04-94d9-4f84-81f5-79608f35ce0f",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "2565ce6a-f701-49d3-b666-02f7921b9800",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "dca9b4f9-e9dc-4c42-be05-d62f0d6b99da",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "967b7aa6-89aa-4e0c-bd95-ad42cf66f3e2",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "47fa19e8-94c8-4886-a035-f5ed1d84f2a2",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "5133f635-0187-4a60-810e-7c234af7952f",
+      "type": "sidewalk",
+      "x": -36,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "b057b822-0030-4e29-9582-19a9e0b99eef",
+      "type": "asphalt",
+      "x": -32,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "bdf39bc2-a072-462c-94f7-dc82f5197f95",
+      "type": "asphalt",
+      "x": -32,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "4ea10987-7e37-4602-9d29-18abe3e3c86d",
+      "type": "asphalt",
+      "x": -32,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "c0051528-7713-4eb9-991c-62e943394e3d",
+      "type": "asphalt",
+      "x": -32,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "edc76a4b-29d7-4e3c-9eb6-bfa225c9bda1",
+      "type": "asphalt",
+      "x": -32,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "5c985207-e443-4d65-926a-8ad27bbf73eb",
+      "type": "asphalt",
+      "x": -32,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "b9e752c4-88ee-43d2-8930-3367265d703c",
+      "type": "asphalt",
+      "x": -32,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "e1827a1e-bd8e-4904-b26c-ac31453ee9ac",
+      "type": "asphalt",
+      "x": -32,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "ca34178d-b8dd-40da-aeed-c61daf28847e",
+      "type": "asphalt",
+      "x": -32,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "df40303d-d165-4a49-9636-e494c16d2b7d",
+      "type": "asphalt",
+      "x": -32,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "60f047b4-7057-447c-83af-a0f03ff3f545",
+      "type": "asphalt",
+      "x": -32,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "44b625c3-6b86-4148-b947-070ccd242d96",
+      "type": "asphalt",
+      "x": -32,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "0b6f8055-5002-45de-9cf7-fca02142b970",
+      "type": "asphalt",
+      "x": -32,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "5134bd96-6d6e-4fbe-a675-43d61b011bba",
+      "type": "asphalt",
+      "x": -32,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "00127882-12c1-4f1a-83c6-592cfdd82d5b",
+      "type": "asphalt",
+      "x": -32,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "70c2641c-78b6-4ff3-b41d-8467b079cd85",
+      "type": "asphalt",
+      "x": -32,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "068a897c-4d77-48e8-b86d-7e9310c5e734",
+      "type": "asphalt",
+      "x": -32,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "ac717281-3562-41e1-ade9-e884a17009c4",
+      "type": "asphalt",
+      "x": -32,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "467319a4-4e82-4059-a31d-e5c183276824",
+      "type": "asphalt",
+      "x": -32,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "03bf490e-f7c5-4a5c-ac6d-8dc5786cbce0",
+      "type": "asphalt",
+      "x": -32,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "6937da65-ccc3-4844-b8ae-f54c9fc793f4",
+      "type": "asphalt",
+      "x": -32,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "e81933f6-c53c-48f2-bddf-4d895384b4de",
+      "type": "asphalt",
+      "x": -32,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "d80aef18-1981-4b5c-9ac3-930203ae0cc6",
+      "type": "asphalt",
+      "x": -32,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "5aec0a49-0d60-4222-a2da-9635e4227725",
+      "type": "asphalt",
+      "x": -32,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "93decadd-3df9-42c8-9edf-91f9f047b159",
+      "type": "asphalt",
+      "x": -32,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "eef3677b-4466-4caa-a6f6-3a5a82c3d204",
+      "type": "asphalt",
+      "x": -32,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "e7e4b55b-4aae-4ed0-8c70-1a8ed619a1fa",
+      "type": "asphalt",
+      "x": -32,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "21780216-9f26-4be2-b204-697b165076a3",
+      "type": "asphalt",
+      "x": -32,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "b5adf9df-baa9-4a62-a071-0abb64aca751",
+      "type": "asphalt",
+      "x": -32,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "b9e8260f-4ca6-45eb-8a58-1eba5a7a7b24",
+      "type": "asphalt",
+      "x": -32,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "986fac77-b882-4b64-9628-e2caf1c4b0d1",
+      "type": "asphalt",
+      "x": -28,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "1f20f72f-8033-42ef-bc45-4348fc2a605d",
+      "type": "asphalt",
+      "x": -28,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "a1c697d2-c398-4a32-95ff-78c8dbd5eee5",
+      "type": "asphalt",
+      "x": -28,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "43d90fcd-28ef-45fc-bc2e-99b6cddb5369",
+      "type": "asphalt",
+      "x": -28,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "4b051085-1676-44e8-ab44-423f68e815a0",
+      "type": "asphalt",
+      "x": -28,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "2dcd5df4-943f-4929-8f73-f33eac2aae04",
+      "type": "asphalt",
+      "x": -28,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "b3fc337e-1d5b-4e37-8ab2-574fa7f6f272",
+      "type": "asphalt",
+      "x": -28,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "2f88eb6e-362b-4bdb-8bca-e39796394aa9",
+      "type": "asphalt",
+      "x": -28,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "bd3ba360-61a3-4778-b281-ad1d2ee40d74",
+      "type": "asphalt",
+      "x": -28,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "9c850ad9-cc31-4d4d-85d9-63c0941f7c92",
+      "type": "asphalt",
+      "x": -28,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "ce2d5948-f24b-48db-a88e-9533650c1f19",
+      "type": "asphalt",
+      "x": -28,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "f3190138-b5cb-499c-a9ab-1e361d075e68",
+      "type": "asphalt",
+      "x": -28,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "c78906b7-1720-41ce-9053-4dde954d12fd",
+      "type": "asphalt",
+      "x": -28,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "87936d4f-e455-4278-b470-ee3e375f8b72",
+      "type": "asphalt",
+      "x": -28,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "cba2cdac-ac71-408f-9b3f-8e06bb36bd5f",
+      "type": "asphalt",
+      "x": -28,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "40be7219-cde8-42c0-9a42-126e107f60ef",
+      "type": "asphalt",
+      "x": -28,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "786694ed-9684-4f04-94a9-47ec20339549",
+      "type": "asphalt",
+      "x": -28,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "8d594f97-636a-4443-9900-96b5f2692c79",
+      "type": "asphalt",
+      "x": -28,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "c8de6d82-1116-4cfb-9429-f05671d10725",
+      "type": "asphalt",
+      "x": -28,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "d2badb65-2bb7-4150-a358-153ce2ad4867",
+      "type": "asphalt",
+      "x": -28,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "5b4270d9-74ee-4557-8c68-fee92ec6a627",
+      "type": "asphalt",
+      "x": -28,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "519cdf27-0744-4e80-88c3-2aef14cb354c",
+      "type": "asphalt",
+      "x": -28,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "d47897a6-b920-4fbb-b835-cfbab4ffc57f",
+      "type": "asphalt",
+      "x": -28,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "025593aa-1195-44b3-b5b2-c36fa78b9f65",
+      "type": "asphalt",
+      "x": -28,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "5f103387-66e5-4d7b-a8b6-bd90a33ec148",
+      "type": "asphalt",
+      "x": -28,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "d4f93e6a-eaf0-4369-b23f-4e0f6535088a",
+      "type": "asphalt",
+      "x": -28,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "d3837741-d835-41e1-870c-13a07f5cd6e5",
+      "type": "asphalt",      "x": -28,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "0113382f-7206-4790-8786-2e76a8c4e7a5",
+      "type": "asphalt",
+      "x": -28,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "19e19b97-f266-4595-b9ea-0f91f316ed1e",
+      "type": "asphalt",
+      "x": -28,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "6e24f573-5b93-4cd0-bc6b-e3f7a08272dd",
+      "type": "asphalt",
+      "x": -28,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "25889f05-a32d-4825-a0c7-f4de10944fa0",
+      "type": "asphalt",
+      "x": -24,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "5824b986-d7ea-4568-81a6-4075e43cf7dc",
+      "type": "asphalt",
+      "x": -24,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "9ebc7b39-91d5-4c5c-a2e6-7fe69e52dd12",
+      "type": "asphalt",
+      "x": -24,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "428e9863-6640-4473-9c4c-b58df8260faa",
+      "type": "asphalt",
+      "x": -24,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "f505a9fd-0880-44e8-bf09-1f6a666c5237",
+      "type": "asphalt",
+      "x": -24,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "a0f488fb-00a1-4a9f-b44d-44ea8fb312f5",
+      "type": "asphalt",
+      "x": -24,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "bb309db1-23b0-4d33-bec3-4f5eb60ec525",
+      "type": "asphalt",
+      "x": -24,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "73181dfa-a7a9-4bcf-89a7-c5b878a482ee",
+      "type": "asphalt",
+      "x": -24,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "de1bb651-a675-4cf7-92ee-401c0519191b",
+      "type": "asphalt",
+      "x": -24,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "a5734126-f2e0-4b44-ae80-a9ada2324ee2",
+      "type": "asphalt",
+      "x": -24,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "a3759f41-0e66-492d-9418-c7eede5006f7",
+      "type": "asphalt",
+      "x": -24,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "8cc62466-01f5-49ec-a776-15b26ac8fa16",
+      "type": "asphalt",
+      "x": -24,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "d83ad33d-6e85-4a2c-89b8-a34c477075fd",
+      "type": "asphalt",
+      "x": -24,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "0d7ce33b-ff6d-40b8-8289-252fc53913c1",
+      "type": "asphalt",
+      "x": -24,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "21ef3b59-9f39-45a4-b1a3-e6e11ace6a85",
+      "type": "asphalt",
+      "x": -24,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "21a931ed-1aa1-482a-9165-b413a133194f",
+      "type": "asphalt",
+      "x": -24,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "6a75d6f8-ae4f-4d28-accd-6ebbe79a7c0a",
+      "type": "asphalt",
+      "x": -24,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "69356fbc-e15b-47be-96c2-142773c711b0",
+      "type": "asphalt",
+      "x": -24,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "e2cd7f41-bf1c-4912-8ba8-9dc5a192f0c2",
+      "type": "asphalt",
+      "x": -24,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "5421d82e-e30b-47da-bb11-a9afe8afcaff",
+      "type": "asphalt",
+      "x": -24,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "c05c8e72-0f10-43ca-ba04-c7c6c7f856b8",
+      "type": "asphalt",
+      "x": -24,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "1ee4f09b-1739-4cbf-afb8-a11beb57e5f6",
+      "type": "asphalt",
+      "x": -24,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "c3591113-8444-45ad-bd27-e726a7a269b3",
+      "type": "asphalt",
+      "x": -24,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "58996a50-7bcc-4e87-81fb-a90d0a195110",
+      "type": "asphalt",
+      "x": -24,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "56e7471f-6bea-4a7c-8d59-51b4d7aa741b",
+      "type": "asphalt",
+      "x": -24,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "50691507-5c0b-41c0-a3ae-4f58d37d60c3",
+      "type": "asphalt",
+      "x": -24,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "76668a45-05ae-4d2b-a9bd-d22f53a9145c",
+      "type": "asphalt",
+      "x": -24,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "35ac4e0e-9f2b-4f47-9809-2200ba5807c8",
+      "type": "asphalt",
+      "x": -24,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "9c213a0e-95bd-4413-9e8b-bb09fabbf3f7",
+      "type": "asphalt",
+      "x": -24,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "bd9fddb9-09c8-44bf-8bf5-bbc1fd91e5d3",
+      "type": "asphalt",
+      "x": -24,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "170bda71-b915-48c0-9b83-54c722a17a40",
+      "type": "asphalt",
+      "x": -20,
+      "z": -68,
+      "rotation": 0
+    },
+    {
+      "id": "1b8c42df-1b9c-4df3-ab8e-e0dba3a30b1f",
+      "type": "asphalt",
+      "x": -20,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "589231ac-36f3-4469-8bea-929753065404",
+      "type": "asphalt",
+      "x": -20,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "569d6200-22e2-438e-b689-75aacefd8b7e",
+      "type": "asphalt",
+      "x": -20,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "65ecefdc-9269-402a-9ef1-d202fd76c311",
+      "type": "asphalt",
+      "x": -20,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "3a04f01c-794d-4b1a-8e23-affe44af7d71",
+      "type": "asphalt",
+      "x": -20,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "5f6923ae-c11c-4366-a686-d4e1c9c08dfb",
+      "type": "asphalt",
+      "x": -20,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "02033e32-3ffa-4985-8238-f4a5ebb0ffac",
+      "type": "asphalt",
+      "x": -20,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "8c66edfb-55e5-46db-a1a8-211b07909c7b",
+      "type": "asphalt",
+      "x": -20,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "c5ba87e9-c786-4f45-b5db-a0b01c552e19",
+      "type": "asphalt",
+      "x": -20,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "d0a8b572-fcff-4585-b455-d9f81a333ac0",
+      "type": "asphalt",
+      "x": -20,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "ff19f04c-ed24-48fb-9536-4c13393dda0c",
+      "type": "asphalt",
+      "x": -20,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "40cd650e-d521-4583-bd48-05e04e139c18",
+      "type": "asphalt",
+      "x": -20,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "272cccac-cfd6-4548-a183-a9ec8747313e",
+      "type": "asphalt",
+      "x": -20,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "056c1445-1fd0-4c54-a3ed-c001ce1f06f4",
+      "type": "asphalt",
+      "x": -20,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "da7301da-0104-4199-9dfe-0792ef212364",
+      "type": "asphalt",
+      "x": -20,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "778230b2-2dce-4882-9153-eed1bcebbad5",
+      "type": "asphalt",
+      "x": -20,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "d1cde1a2-1e8a-4f03-85b0-5bedf3a0af6d",
+      "type": "asphalt",
+      "x": -20,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "7e7435b7-7960-446d-a96f-a6823486aecb",
+      "type": "asphalt",
+      "x": -20,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "a56606f6-9f97-4c4b-ab08-37858f486085",
+      "type": "asphalt",
+      "x": -20,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "2b7a8c6c-4ae0-4039-9b99-71a47f0c28b0",
+      "type": "asphalt",
+      "x": -20,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "7667226c-b907-4fe2-8259-17e0cc35e640",
+      "type": "asphalt",
+      "x": -20,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "dc8e452e-07c4-4a3e-b5b6-dac75c2a906f",
+      "type": "asphalt",
+      "x": -20,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "d60f3e87-3c52-4bf3-9094-0fbdcf363e97",
+      "type": "asphalt",
+      "x": -20,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "045c1031-ea2a-41a1-a149-1bc964b19dfc",
+      "type": "asphalt",
+      "x": -20,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "685b6e65-1ad1-4116-b606-326e6cb4f0f6",
+      "type": "asphalt",
+      "x": -20,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "b3ba5f0d-99ab-4671-a690-0f673d52d16e",
+      "type": "asphalt",
+      "x": -20,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "d259bcb2-7a67-4720-9baa-490b86d575fc",
+      "type": "asphalt",
+      "x": -20,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "3525fa55-e46d-4fa6-b436-dea519207a2f",
+      "type": "asphalt",
+      "x": -20,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "472fe936-6516-402d-89b0-fc52fca414b7",
+      "type": "asphalt",
+      "x": -20,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "9605582d-8bbd-4722-985e-0076a17998de",
+      "type": "dirt",
+      "x": -4,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "665583cf-73dd-4b28-b3de-b537c193d370",
+      "type": "dirt",
+      "x": -4,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "07f0e531-0b4e-4db1-af3e-2f06f5867f9b",
+      "type": "dirt",
+      "x": -4,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "065e2798-0967-4785-8437-3bd5763233fe",
+      "type": "dirt",
+      "x": -4,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "4bd9e4dd-f69e-4a56-942a-8afbc56a8a69",
+      "type": "dirt",
+      "x": -4,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "f9801a2a-f129-40f8-b6e4-8c3d7005a76f",
+      "type": "dirt",
+      "x": -4,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "d274eaa9-6ec2-4eb0-b41c-e086b1ea8946",
+      "type": "dirt",
+      "x": -4,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "1f0300e1-4613-4894-b7f8-1c8765ff3432",
+      "type": "dirt",
+      "x": -4,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "4431d0d8-a13c-496a-8999-30a4be3928e0",
+      "type": "dirt",
+      "x": -4,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "20e44c17-2662-4592-940c-10393ebe7f36",
+      "type": "dirt",
+      "x": -4,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "3502d759-0695-4859-895f-b64d7b082fe2",
+      "type": "dirt",
+      "x": -4,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "4c163001-8eb3-46f5-b615-8c735685319d",
+      "type": "dirt",
+      "x": -4,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "03839b97-a4d1-447e-8d0e-d7ad01b9e306",
+      "type": "dirt",
+      "x": -4,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "58f3ab78-1ad3-45b2-b88e-b59cdceeaa74",
+      "type": "dirt",
+      "x": -4,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "ca294098-75dd-48e8-8aed-0d2a21627bbc",
+      "type": "dirt",
+      "x": -4,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "e821ed50-d82c-4037-aba3-5e655b9701d7",
+      "type": "dirt",
+      "x": -4,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "b4b5dd85-8f00-45de-a07c-141a3793726f",
+      "type": "dirt",
+      "x": 0,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "7b3ecdf2-2a83-4f8e-98f5-8c6179a4358d",
+      "type": "dirt",
+      "x": 0,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "a14aca78-fba4-4f0b-9f1e-d485f2858608",
+      "type": "dirt",
+      "x": 0,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "8f16d485-5ff2-4c65-9e26-093c31363bdc",
+      "type": "dirt",
+      "x": 0,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "1c80b80d-8c26-4b77-87f6-995046cef22c",
+      "type": "dirt",
+      "x": 0,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "ee0cf20b-4fa8-4f7a-bf47-f0f1d9754a72",
+      "type": "dirt",
+      "x": 0,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "fbb98f2a-a762-4e3b-91c4-2f442cfea8cf",
+      "type": "dirt",
+      "x": 0,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "c155f2be-6628-4b4d-ac08-7ac3a5d38e82",
+      "type": "dirt",
+      "x": 0,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "ba220820-c344-4e1f-9897-2193a404e4eb",
+      "type": "dirt",
+      "x": 0,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "d66bc3a8-c501-4161-a059-f24a5ead4a17",
+      "type": "dirt",
+      "x": 0,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "006e55ab-f26c-4b5b-a992-cda1e0a429ab",
+      "type": "dirt",
+      "x": 0,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "345cb6bd-6b03-43eb-a8dd-962102d73e9f",
+      "type": "dirt",
+      "x": 0,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "b8940d2e-d112-4ebb-b0d4-577e7097abb4",
+      "type": "dirt",
+      "x": 0,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "2704bac7-7dff-4124-898a-5ca6db4c38a5",
+      "type": "dirt",
+      "x": 0,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "f7bdaec6-1bba-41aa-bfbe-56f57bce5a9f",
+      "type": "dirt",
+      "x": 0,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "a089b8e3-2488-4069-889d-771ca73b4950",
+      "type": "dirt",
+      "x": 0,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "b93bfb7a-6e11-4dd0-b166-d803ea6edfc8",
+      "type": "dirt",
+      "x": 4,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "32f2a336-0f43-46f0-b892-4806e6ca035a",
+      "type": "dirt",
+      "x": 4,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "f2a7f953-5eea-4ee7-a92b-9eaa94d3ee6d",
+      "type": "dirt",
+      "x": 4,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "40688d54-398f-4a80-81d9-860335ba101d",
+      "type": "dirt",
+      "x": 4,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "3e0dfc9f-909e-4dbd-82b7-b2f401535013",
+      "type": "dirt",
+      "x": 4,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "313ed7b9-0b06-4214-b25e-f7edfb4f329a",
+      "type": "dirt",
+      "x": 4,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "1a9e3a9c-a7af-41f1-b8ad-03ff426198fc",
+      "type": "dirt",
+      "x": 4,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "7569011b-8f15-4bc2-8a31-0e7766ec2981",
+      "type": "dirt",
+      "x": 4,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "e75491a2-376d-4c3a-a593-37bec6fe0343",
+      "type": "dirt",
+      "x": 4,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "965ef43d-72ce-47b6-8197-c31a3bfac895",
+      "type": "dirt",
+      "x": 4,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "7c8deede-9207-4854-92a0-e537112fd732",
+      "type": "dirt",
+      "x": 4,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "7b3ac8e0-b4d5-4633-a0c7-0912b3cb485f",
+      "type": "dirt",
+      "x": 4,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "e2714b16-7763-43eb-8373-81325fca143c",
+      "type": "dirt",
+      "x": 4,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "c2e98607-975f-45b5-97d1-46f03a48716d",
+      "type": "dirt",
+      "x": 4,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "dc4d408a-eca8-4b4e-9574-7db95bac2d54",
+      "type": "dirt",
+      "x": 4,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "a9595730-26c5-4e4d-82ff-d75ee6f211d7",
+      "type": "dirt",
+      "x": 4,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "0bc85715-f94c-46ce-97cc-89912220ee57",
+      "type": "dirt",
+      "x": 8,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "9dbb418c-22c5-454a-b45e-3f734c55947b",
+      "type": "dirt",
+      "x": 8,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "8836d6de-d48f-4a3e-8edb-5a316e1ff7bc",
+      "type": "dirt",
+      "x": 8,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "1cfb6c4b-5cda-4ccb-9d1f-287c25256445",
+      "type": "dirt",
+      "x": 8,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "03aa7d32-e34f-4f8d-bdeb-74f80f7c4118",
+      "type": "dirt",
+      "x": 8,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "a330ea25-d88e-4f22-b65c-d954757546df",
+      "type": "dirt",
+      "x": 8,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "b52b740c-96b7-4326-ab76-aa6055470d1c",
+      "type": "dirt",
+      "x": 8,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "70e2187a-53bd-4ada-812e-65aacdac7a86",
+      "type": "dirt",
+      "x": 8,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "6442141a-b609-4a51-8819-2124e201ee31",
+      "type": "dirt",
+      "x": 8,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "b867d6be-7580-4ad7-8f91-8bd73c7a4e9f",
+      "type": "dirt",
+      "x": 8,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "41b2fa5f-8634-4fb9-a26f-c47938bf0046",
+      "type": "dirt",
+      "x": 8,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "9d0f1b48-cf8c-4bff-8297-c526359dac35",
+      "type": "dirt",
+      "x": 8,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "298e2c5e-7bfd-4468-a456-1f45829c08ee",
+      "type": "dirt",
+      "x": 8,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "d9660504-670d-4210-8b82-6e23056bf13e",
+      "type": "dirt",
+      "x": 8,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "a3e30f7e-b5d6-45f4-b43d-d0ab5c89b040",
+      "type": "dirt",
+      "x": 8,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "25eba25f-7df4-4469-a521-41945d7d23ff",
+      "type": "dirt",
+      "x": 8,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "1a611c23-d5ff-48cd-927d-72c2cf96e817",
+      "type": "dirt",
+      "x": 12,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "310e2b9c-457e-46f1-9891-c9924deb9942",
+      "type": "dirt",
+      "x": 12,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "0c121483-a5bc-44b8-a27f-5ddf3238a3db",
+      "type": "dirt",
+      "x": 12,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "50c09863-e921-4ba3-96cb-3e034f48643a",
+      "type": "dirt",
+      "x": 12,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "72068e3b-1e0b-404f-ae26-d8b783f058c5",
+      "type": "dirt",
+      "x": 12,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "3dad9b28-22a5-4fb3-baca-bc898dac7136",
+      "type": "dirt",
+      "x": 12,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "de3749cc-4799-40bc-903f-6eb6ff8316cf",
+      "type": "dirt",
+      "x": 12,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "d7db9c1d-831a-40c4-9e8f-9bd15d513d24",
+      "type": "dirt",
+      "x": 12,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "9dc27d26-ccf0-4273-901d-7f30b377b9ea",
+      "type": "dirt",
+      "x": 12,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "22b5fc5c-6b0e-4f15-b3a5-e74a24258681",
+      "type": "dirt",
+      "x": 12,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "54326219-5e63-4214-abcd-1c1afb8141f1",
+      "type": "dirt",
+      "x": 12,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "6a376dc4-b61c-456c-b386-8a209da527b2",
+      "type": "dirt",
+      "x": 12,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "406a76f5-391a-43b6-a157-447b14fc73e5",
+      "type": "dirt",
+      "x": 12,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "1f8750bc-b7e1-4baa-8c26-a88f3c6df5b7",
+      "type": "dirt",
+      "x": 12,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "88c29844-0b80-44b9-8363-9a9d13535bcc",
+      "type": "dirt",
+      "x": 12,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "d3cbe9b5-c195-42ea-b539-472997aa02f5",      "type": "dirt",
+      "x": 12,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "895e1dbc-d691-44eb-8fb5-5dd1e76a1d1e",
+      "type": "dirt",
+      "x": 16,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "ed428b99-de9e-4d7f-80ac-9784da5df8cc",
+      "type": "dirt",
+      "x": 16,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "426cca74-d186-460f-8ae4-ce811e759a0b",
+      "type": "dirt",
+      "x": 16,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "6c672f6f-332e-4436-8e2b-a175bafd877e",
+      "type": "dirt",
+      "x": 16,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "a197717a-17cf-4fce-8f27-81a37d6a2d0d",
+      "type": "dirt",
+      "x": 16,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "92649be9-fd5b-47a0-af1b-3935869af351",
+      "type": "dirt",
+      "x": 16,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "00227a87-c61d-4dc7-8491-35c4484b5eec",
+      "type": "dirt",
+      "x": 16,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "b250cdba-d189-4119-9561-b1dfabb7796b",
+      "type": "dirt",
+      "x": 16,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "d36e6ed6-355d-408e-9e35-46ee3af7db56",
+      "type": "dirt",
+      "x": 16,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "d7ded7d0-9e26-4d6a-a9fe-e3db48bdd51c",
+      "type": "dirt",
+      "x": 16,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "301b059c-41a8-40da-80d3-ea88b93d6f94",
+      "type": "dirt",
+      "x": 16,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "fd132551-26a9-4c66-a9f3-ec9d895b0924",
+      "type": "dirt",
+      "x": 16,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "0c18f036-c71b-454a-b42c-d36242012619",
+      "type": "dirt",
+      "x": 16,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "0b894be4-fa24-490d-9785-71e764ef39ca",
+      "type": "dirt",
+      "x": 16,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "dfebd2b6-ebea-4c56-8920-9fe6c2ddb6e8",
+      "type": "dirt",
+      "x": 16,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "bf0f032d-dadc-439b-af95-43d832020880",
+      "type": "dirt",
+      "x": 16,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "13d2da96-2ae5-4a37-9aa1-843bc1aede34",
+      "type": "dirt",
+      "x": 20,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "8b28e79c-0a86-41e1-8cf3-f1ebb359f04d",
+      "type": "dirt",
+      "x": 20,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "3d7e85f7-fc3c-4091-83b4-697c00873cd9",
+      "type": "dirt",
+      "x": 20,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "86260527-1a3d-4f7d-853b-2b6b2ab7b925",
+      "type": "dirt",
+      "x": 20,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "901245ce-a7d1-464d-97a4-a8ce8aa0adb1",
+      "type": "dirt",
+      "x": 20,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "3e6230eb-2f4b-4948-834d-0a8d55f90dd0",
+      "type": "dirt",
+      "x": 20,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "eb5f2459-a169-4727-8ed8-69199bb67e13",
+      "type": "dirt",
+      "x": 20,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "b1cc9fdf-3c89-4662-a34d-602606bd36f0",
+      "type": "dirt",
+      "x": 20,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "de3f3e75-3c5d-4a83-80da-cf3f475c38ac",
+      "type": "dirt",
+      "x": 20,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "9958d047-6285-4b57-b891-07c27c3771a2",
+      "type": "dirt",
+      "x": 20,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "d091df30-92d9-4b9b-9aaa-9584fc0a8249",
+      "type": "dirt",
+      "x": 20,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "efe36751-ccc2-4d3a-bd3d-d812898be2f0",
+      "type": "dirt",
+      "x": 20,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "fb2bdcb3-236b-40a8-a56f-04b0a211ea0b",
+      "type": "dirt",
+      "x": 20,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "a6f6cc82-3b8b-4bf0-99e6-bf7287621ad6",
+      "type": "dirt",
+      "x": 20,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "5b067ae5-2fde-4ef0-8fd7-b022096329a0",
+      "type": "dirt",
+      "x": 20,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "54752e39-ca2f-483b-b0b3-e3e8bdd9b1e6",
+      "type": "dirt",
+      "x": 20,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "5109a25b-a255-4a11-8b2a-6b9e363bbd13",
+      "type": "dirt",
+      "x": 24,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "be01cfdd-982a-470a-a097-0a34901347ac",
+      "type": "dirt",
+      "x": 24,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "4f7f7aba-cbc3-44bf-b721-3fd1d0ebf60c",
+      "type": "dirt",
+      "x": 24,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "27181d0a-d65b-464c-b7d2-dbc4840dec40",
+      "type": "dirt",
+      "x": 24,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "2e86ad19-056e-4676-9436-c734f0e1756b",
+      "type": "dirt",
+      "x": 24,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "e184c615-dff6-4340-8cf9-9237d5d2894a",
+      "type": "dirt",
+      "x": 24,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "14c67c89-7f2e-49ca-91de-8f8fe0197a71",
+      "type": "dirt",
+      "x": 24,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "d5a77dfa-1b4a-4011-ae29-a7ab2a10b50d",
+      "type": "dirt",
+      "x": 24,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "1f745fd0-9de9-4d3b-a015-add3b66f0e35",
+      "type": "dirt",
+      "x": 24,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "02612791-f1a8-40d2-8c50-e9e45fff9d50",
+      "type": "dirt",
+      "x": 24,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "97c4c425-dff2-409d-afe7-3ec5b4dd617e",
+      "type": "dirt",
+      "x": 24,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "77ef58ab-02da-410c-88fb-ebc21b772234",
+      "type": "dirt",
+      "x": 24,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "f305b43a-800c-4baf-9b44-c19175ca08fa",
+      "type": "dirt",
+      "x": 24,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "c15d5141-c2c5-42c4-9840-c498eb89d9e6",
+      "type": "dirt",
+      "x": 24,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "903ab3fe-563f-4cee-85a7-65fc79bae0dd",
+      "type": "dirt",
+      "x": 24,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "7db01641-c8df-46d8-894a-33fbb7b3b63e",
+      "type": "dirt",
+      "x": 24,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "e7a3f12d-510f-4c76-83b2-40c3846f98d8",
+      "type": "dirt",
+      "x": 28,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "bd023610-165e-4ab6-8b76-a31199562891",
+      "type": "dirt",
+      "x": 28,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "cc4ce29b-473f-420d-884a-c8d39be85e63",
+      "type": "dirt",
+      "x": 28,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "e1137fbc-612d-44d6-9e1c-0218d3de640f",
+      "type": "dirt",
+      "x": 28,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "c69f1650-8b30-40bb-a067-06a675095a2c",
+      "type": "dirt",
+      "x": 28,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "7257887f-bd41-4eae-8515-402cd7ce2ede",
+      "type": "dirt",
+      "x": 28,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "d4210775-16df-4f96-81e6-bacfeaaca2fa",
+      "type": "dirt",
+      "x": 28,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "7dab49c5-8288-416b-9bc1-d88a1a90ec2a",
+      "type": "dirt",
+      "x": 28,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "86998c83-067b-470f-b92c-2c227901f21a",
+      "type": "dirt",
+      "x": 28,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "27e7b6b2-e613-4630-b08e-b496eabffbc2",
+      "type": "dirt",
+      "x": 28,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "6914d256-ecf2-48d7-a7d1-a37872890d7b",
+      "type": "dirt",
+      "x": 28,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "afaa884e-e629-4702-b734-28b6d20e8206",
+      "type": "dirt",
+      "x": 28,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "fbde9602-0969-43b7-b13c-adb276f48b6f",
+      "type": "dirt",
+      "x": 28,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "f5ee2fd0-6c78-4ab4-854b-cf3e6e8c665f",
+      "type": "dirt",
+      "x": 28,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "44b67a7d-bf65-40ce-b170-0429ae80f6b9",
+      "type": "dirt",
+      "x": 28,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "2b67d54c-4abc-4962-903e-1ca51436b335",
+      "type": "dirt",
+      "x": 28,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "fc27b4eb-bd26-4fa7-ab40-d94040b2f9be",
+      "type": "dirt",
+      "x": 32,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "fc158a8a-4eaf-46c5-b36f-575c55181141",
+      "type": "dirt",
+      "x": 32,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "6734621e-280b-4c8c-9d00-d30dca2dec73",
+      "type": "dirt",
+      "x": 32,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "e50e046f-7595-4882-86fd-808ed3416385",
+      "type": "dirt",
+      "x": 32,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "34ae82e5-27cd-440e-9422-96b9247f61f9",
+      "type": "dirt",
+      "x": 32,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "e1d1cc9b-616a-43a3-8067-688b896ee4f8",
+      "type": "dirt",
+      "x": 32,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "a4f8a2f1-ffc6-40f6-b279-006b8c99c80a",
+      "type": "dirt",
+      "x": 32,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "2b3db0cc-6b28-4334-886b-ed37d20b7c0b",
+      "type": "dirt",
+      "x": 32,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "82f6ed75-098d-4714-a8f2-53278447d94e",
+      "type": "dirt",
+      "x": 32,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "64ce7ae3-01ec-404a-a5a2-b8f35e99f0df",
+      "type": "dirt",
+      "x": 32,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "96d3ee52-7712-4ad6-b3fa-8e47a37c3f27",
+      "type": "dirt",
+      "x": 32,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "de216d6e-3fef-4425-b8ee-d3e3023a92b7",
+      "type": "dirt",
+      "x": 32,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "439d03ac-2c4e-4122-98c1-44d2f25388f8",
+      "type": "dirt",
+      "x": 32,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "7aafbf48-a2d8-4712-af61-f40c94faaacf",
+      "type": "dirt",
+      "x": 32,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "8304ee3e-ef9d-4c97-9dd5-fdfc23487109",
+      "type": "dirt",
+      "x": 32,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "dbaa3f59-6e97-4283-8d9b-0aa63855a3b4",
+      "type": "dirt",
+      "x": 32,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "7702fb74-38d4-48c7-895e-6c44213b2179",
+      "type": "dirt",
+      "x": 36,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "ed625e96-203e-4d73-88e5-64df303ca703",
+      "type": "dirt",
+      "x": 36,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "7576db6a-5d91-4341-acff-7ba2d401c590",
+      "type": "dirt",
+      "x": 36,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "75533b2e-b58e-4a3d-849e-506eebafe7b3",
+      "type": "dirt",
+      "x": 36,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "99ae609d-6a6b-46ee-858e-9a55378c6903",
+      "type": "dirt",
+      "x": 36,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "92ee885e-c77c-46a0-b184-e4db08e0a44b",
+      "type": "dirt",
+      "x": 36,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "fef40389-341a-4e43-a081-d99ca5a5b9a4",
+      "type": "dirt",
+      "x": 36,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "4324b0a6-f83a-477a-ade3-882cec5e0a83",
+      "type": "dirt",
+      "x": 36,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "e255e85d-a508-4cf1-9461-c89c64ceaafa",
+      "type": "dirt",
+      "x": 36,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "2ca87d7c-aa78-4241-8579-7157380623e8",
+      "type": "dirt",
+      "x": 36,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "fa86a2cc-3353-4104-a21c-f5a256d3f62f",
+      "type": "dirt",
+      "x": 36,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "bd05ab61-acd8-40cd-965e-524c1f8832cc",
+      "type": "dirt",
+      "x": 36,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "6ad98e1c-0876-401c-8c0d-142a6e2f74cf",
+      "type": "dirt",
+      "x": 36,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "8a7c84a9-29d4-431c-8007-0d4c8f778494",
+      "type": "dirt",
+      "x": 36,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "cc3b350f-b364-401a-a19c-80f071d395d6",
+      "type": "dirt",
+      "x": 36,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "68d5204d-1cbc-4dd5-b167-394745fd10c6",
+      "type": "dirt",
+      "x": 36,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "884c2423-f6af-4de6-b7c7-265180f828ea",
+      "type": "dirt",
+      "x": 40,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "385d19ec-cdc5-4329-9819-a84c54a98539",
+      "type": "dirt",
+      "x": 40,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "a31976ac-2b96-4bba-9a09-d7881dafbc6f",
+      "type": "dirt",
+      "x": 40,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "f22dc305-9c35-451d-9567-5bac5076145a",
+      "type": "dirt",
+      "x": 40,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "4c5d3dc8-939f-4f32-ba43-064e498bcb99",
+      "type": "dirt",
+      "x": 40,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "da7a2f37-a93a-420a-abc0-bd81396d7958",
+      "type": "dirt",
+      "x": 40,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "b0682bcf-a1d9-4e94-a1b9-730ded887360",
+      "type": "dirt",
+      "x": 40,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "20667574-e4c5-49a6-a5cf-25298d3c97c0",
+      "type": "dirt",
+      "x": 40,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "02e24de0-96de-4b21-8f96-28132d246339",
+      "type": "dirt",
+      "x": 40,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "cd9db580-4279-4868-98ce-1a6ed5688798",
+      "type": "dirt",
+      "x": 40,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "e3f90d71-6e2b-42e7-a544-1bd75ee6f449",
+      "type": "dirt",
+      "x": 40,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "8c69f029-a78c-4f73-bdc2-28d76f9cc562",
+      "type": "dirt",
+      "x": 40,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "1b1aef7b-f990-4d7e-9cbf-5795145dc8af",
+      "type": "dirt",
+      "x": 40,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "af401820-02a3-4090-a928-55d80819bef6",
+      "type": "dirt",
+      "x": 40,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "57bc0e7d-0962-4488-9b85-f83e401b80a8",
+      "type": "dirt",
+      "x": 40,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "076d83e1-825e-412c-ba02-9eba9dee6e70",
+      "type": "dirt",
+      "x": 40,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "9a812d87-2115-4eac-b536-d601891380ca",
+      "type": "dirt",
+      "x": 44,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "f4d9f5d2-0c17-4d72-be71-d941fae1a990",
+      "type": "dirt",
+      "x": 44,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "f4cfba38-84e2-4d36-b078-7b2dd1c74722",
+      "type": "dirt",
+      "x": 44,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "3cd46425-511f-424a-95a0-b269ddd52cae",
+      "type": "dirt",
+      "x": 44,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "69b848eb-35c1-4d29-8765-541d4461d6d9",
+      "type": "dirt",
+      "x": 44,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "de4e3526-a5ff-49bf-83a8-c1f303c1186a",
+      "type": "dirt",
+      "x": 44,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "c08259c3-bbae-4fc1-bc5b-91906dcbc271",
+      "type": "dirt",
+      "x": 44,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "c3765c48-5097-4bc4-a952-fc46500a7590",
+      "type": "dirt",
+      "x": 44,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "e90d1e62-bd3b-4f41-9ead-6fc7fc4d807e",
+      "type": "dirt",
+      "x": 44,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "af5b88e7-20ac-4b33-9fd1-ae79fe619e9d",
+      "type": "dirt",
+      "x": 44,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "c5f2a27a-0c41-4e93-bd83-f16d4687084b",
+      "type": "dirt",
+      "x": 44,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "d5cd915e-881e-4c0d-945a-1ac7e237c724",
+      "type": "dirt",
+      "x": 44,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "23ce6fb9-8007-493e-a87e-2e3d290cd645",
+      "type": "dirt",
+      "x": 44,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "85df566e-e250-4b33-8db5-8a388bd398a4",
+      "type": "dirt",
+      "x": 44,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "421b75be-33b8-48e6-8998-f431ac817760",
+      "type": "dirt",
+      "x": 44,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "4c4923a8-a1fe-46c2-8685-4e6c24c17bd3",
+      "type": "dirt",
+      "x": 44,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "060fd797-108f-4c94-a030-c37dad8a548f",
+      "type": "dirt",
+      "x": 48,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "8ba4cc20-79f7-4620-bd70-eed3bd1de9fd",
+      "type": "dirt",
+      "x": 48,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "d51f28fa-4600-4217-9679-2e6ae2424c1a",
+      "type": "dirt",
+      "x": 48,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "8149b3c1-eaad-4f82-8454-72cc041a5bd7",
+      "type": "dirt",
+      "x": 48,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "092ed4ba-9f91-4266-93df-17ef8f3b325d",
+      "type": "dirt",
+      "x": 48,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "e163a663-9131-43ca-abe8-71a0d6746301",
+      "type": "dirt",
+      "x": 48,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "a6c02019-6632-4e59-9902-b036859e7593",
+      "type": "dirt",
+      "x": 48,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "337c9a6d-8ee4-4e97-8305-2d94c2663978",
+      "type": "dirt",
+      "x": 48,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "421bb428-d5e3-4149-b936-c6d46edfb142",
+      "type": "dirt",
+      "x": 48,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "64cd8da7-b189-420d-bb4a-f5109f8625e9",
+      "type": "dirt",
+      "x": 48,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "f556eb82-cc91-45e7-9e14-fea195671269",
+      "type": "dirt",
+      "x": 48,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "d3d05e44-f8b7-4a13-9bb9-16020b0a0cd7",
+      "type": "dirt",
+      "x": 48,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "4d0ca6be-20ce-4c9f-a93b-834e18d4f1c3",
+      "type": "dirt",
+      "x": 48,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "d34ffaf2-fe7c-4815-8df0-f87b434dad56",
+      "type": "dirt",
+      "x": 48,
+      "z": -12,
+      "rotation": 0
+    },
+    {      "id": "ad401c74-cce4-4ec9-9e86-a43926454525",
+      "type": "dirt",
+      "x": 48,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "953396f3-283b-4e0c-a5e0-1baca5a1124a",
+      "type": "dirt",
+      "x": 48,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "c8e17306-03cd-41bf-9e51-540628f40686",
+      "type": "dirt",
+      "x": 52,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "38877b78-f010-41f6-9b17-59ae21542c40",
+      "type": "dirt",
+      "x": 52,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "75bc70ce-438d-43b8-a4cf-9be603ee09e2",
+      "type": "dirt",
+      "x": 52,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "9e91daff-495e-4363-84ea-a72263601c5b",
+      "type": "dirt",
+      "x": 52,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "5ec5b8dd-8ceb-42fd-b5db-1f2e0332d35a",
+      "type": "dirt",
+      "x": 52,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "651fde39-5bc6-4692-806a-b234a83bca2d",
+      "type": "dirt",
+      "x": 52,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "2a4a515b-fbb3-45ca-9d73-d6f6e8acae2a",
+      "type": "dirt",
+      "x": 52,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "cd3e3984-ae40-4d1c-ace4-bca95e417f67",
+      "type": "dirt",
+      "x": 52,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "5760ab9c-18c2-49a8-a523-77348c75fba0",
+      "type": "dirt",
+      "x": 52,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "48364626-a021-43d8-b4dd-a1d89ee530dd",
+      "type": "dirt",
+      "x": 52,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "1e10cabb-1dc3-47b4-ac24-f6d744c2fc7a",
+      "type": "dirt",
+      "x": 52,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "d1f16b32-f061-416d-9edf-efe51a4e7eea",
+      "type": "dirt",
+      "x": 52,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "56d6acc4-bee1-4cda-a6ce-fe73ca94e22a",
+      "type": "dirt",
+      "x": 52,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "06d657af-74d6-4455-96db-6dc33eaecb83",
+      "type": "dirt",
+      "x": 52,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "4a25c566-1f31-4b27-9ecc-e16aa9e0bf1c",
+      "type": "dirt",
+      "x": 52,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "c5e58eb4-8313-4fbf-8c01-11b4e2856fda",
+      "type": "dirt",
+      "x": 52,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "3b4f5b51-7af3-4cf8-aac4-a5002a6fc08b",
+      "type": "dirt",
+      "x": 56,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "31e72bee-b882-47fb-b604-9f7d1d08a6c4",
+      "type": "dirt",
+      "x": 56,
+      "z": -60,
+      "rotation": 0
+    },
+    {
+      "id": "302bc4a7-e401-4725-ab85-d13fda588777",
+      "type": "dirt",
+      "x": 56,
+      "z": -56,
+      "rotation": 0
+    },
+    {
+      "id": "9a678a32-1948-4d5d-a1d4-9f899df7aae8",
+      "type": "dirt",
+      "x": 56,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "cd2eb466-9202-4f2f-b8ff-cf2ed4fd450f",
+      "type": "dirt",
+      "x": 56,
+      "z": -48,
+      "rotation": 0
+    },
+    {
+      "id": "e7612725-1cae-4485-b250-6a472caa3e60",
+      "type": "dirt",
+      "x": 56,
+      "z": -44,
+      "rotation": 0
+    },
+    {
+      "id": "a2b009b2-5a74-43ec-95c4-1a6cdfd69297",
+      "type": "dirt",
+      "x": 56,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "6fdd19b2-e091-4856-b29b-4817d7cce461",
+      "type": "dirt",
+      "x": 56,
+      "z": -36,
+      "rotation": 0
+    },
+    {
+      "id": "aefbdd4b-252a-4ec2-9662-21443091e322",
+      "type": "dirt",
+      "x": 56,
+      "z": -32,
+      "rotation": 0
+    },
+    {
+      "id": "e4d71dde-be86-4f30-9c0e-9f9c31689fa6",
+      "type": "dirt",
+      "x": 56,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "0ae8f49b-4164-42f7-9088-a52adaf0da89",
+      "type": "dirt",
+      "x": 56,
+      "z": -24,
+      "rotation": 0
+    },
+    {
+      "id": "371b5530-f472-4cb5-b4a8-e91f7318ab9c",
+      "type": "dirt",
+      "x": 56,
+      "z": -20,
+      "rotation": 0
+    },
+    {
+      "id": "0f6b9acb-ac5d-4624-a731-f6507b059701",
+      "type": "dirt",
+      "x": 56,
+      "z": -16,
+      "rotation": 0
+    },
+    {
+      "id": "17b287a8-b53c-4e7a-a963-ec71d73a27f1",
+      "type": "dirt",
+      "x": 56,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "fa39415a-77cc-4764-8baa-1cdc45448eb2",
+      "type": "dirt",
+      "x": 56,
+      "z": -8,
+      "rotation": 0
+    },
+    {
+      "id": "b9a870b7-ec09-4005-a1be-87df4f7ffe20",
+      "type": "dirt",
+      "x": 56,
+      "z": -4,
+      "rotation": 0
+    },
+    {
+      "id": "c38917a4-6e0b-477f-a2a4-c364efd07e30",
+      "type": "garage",
+      "x": -4,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "6794019a-a9e0-4d12-a41e-acc7b6d8d65f",
+      "type": "garage",
+      "x": 8,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "22cb4077-c1e4-4514-9e5e-89b594d27956",
+      "type": "garage",
+      "x": 20,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "bc4080fc-1167-4beb-906c-1c01a1db0035",
+      "type": "garage",
+      "x": 32,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "452cdd82-7c95-4825-8a4e-c40afb92e40d",
+      "type": "garage",
+      "x": 44,
+      "z": -64,
+      "rotation": 0
+    },
+    {
+      "id": "1b969019-b239-46ce-a696-65e7c48cc547",
+      "type": "garage",
+      "x": -4,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "6b8785c1-eae2-47ad-a770-65005ca31130",
+      "type": "garage",
+      "x": 8,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "075bae30-bc28-45fb-b002-6301b51a2c9c",
+      "type": "garage",
+      "x": 20,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "f3959234-76d6-478f-b4d2-27bbb1618f04",
+      "type": "garage",
+      "x": 32,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "74f62b55-1050-4e26-848c-76f5a52c6fd3",
+      "type": "garage",
+      "x": 44,
+      "z": -52,
+      "rotation": 0
+    },
+    {
+      "id": "6b9984d6-926a-4f3b-86e6-8be0907a9d6c",
+      "type": "garage",
+      "x": 44,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "65737588-a809-4e3c-99c3-c6e5e5b70080",
+      "type": "garage",
+      "x": 32,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "78d705d9-c0a8-4877-8da5-311ede9ec298",
+      "type": "garage",
+      "x": 20,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "49af9958-b9f6-46a9-a1e6-19c38c1624c8",
+      "type": "garage",
+      "x": 8,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "631692a1-933b-47e5-b86d-d3dcfca76b74",
+      "type": "garage",
+      "x": -4,
+      "z": -40,
+      "rotation": 0
+    },
+    {
+      "id": "f4ab5167-aff2-4e6e-bd0d-01514a27cb17",
+      "type": "garage",
+      "x": -4,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "3b0650be-cf86-41b1-9ee8-33e9c41a5005",
+      "type": "garage",
+      "x": 8,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "a95da8b0-e959-4bc8-8164-d490fdf68404",
+      "type": "garage",
+      "x": 20,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "c2b26e4e-e07d-4e29-adcf-853f6d5ae7e2",
+      "type": "garage",
+      "x": 32,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "85eb5c81-008a-4c70-bfa6-f8ce35ea89b2",
+      "type": "garage",
+      "x": 44,
+      "z": -28,
+      "rotation": 0
+    },
+    {
+      "id": "364f270a-525d-411f-a18b-ce32c1be2d52",
+      "type": "bin",
+      "x": -96,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "a6169d01-a90d-4d50-8abd-4fc45bd366a9",
+      "type": "bin",
+      "x": -88,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "11106552-dc7d-4465-a1ef-ff9798afd4cc",
+      "type": "bin",
+      "x": -80,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "2abe5df3-4045-4be3-bc23-5c81a85a8f4f",
+      "type": "playground",
+      "x": -56,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "f19602da-3708-4b15-8192-2a698dac1fde",
+      "type": "kiosk",
+      "x": -40,
+      "z": -12,
+      "rotation": 1
+    },
+    {
+      "id": "f3f7f708-9d65-4e2d-abc4-38b7ce7cf93f",
+      "type": "bench",
+      "x": -44,
+      "z": 4,
+      "rotation": 1
+    },
+    {
+      "id": "66d8836a-b0aa-468e-9a77-8fa3b728176f",
+      "type": "bench",
+      "x": -60,
+      "z": 4,
+      "rotation": 3
+    },
+    {
+      "id": "c2fc8043-05d1-409f-8314-87315c542988",
+      "type": "lamp",
+      "x": -40.4,
+      "z": -0.4,
+      "rotation": 0
+    },
+    {
+      "id": "ec5c155d-9d6b-48b0-bb43-3fbb7b33d390",
+      "type": "lamp",
+      "x": -60.4,
+      "z": -0.4,
+      "rotation": 0
+    },
+    {
+      "id": "ead8139b-7343-4d71-b928-86c27ff5b812",
+      "type": "lamp",
+      "x": -76.4,
+      "z": -0.4,
+      "rotation": 0
+    },
+    {
+      "id": "21150045-a4b1-473e-9dcf-039f16589be9",
+      "type": "lamp",
+      "x": -32.4,
+      "z": -64.4,
+      "rotation": 0
+    },
+    {
+      "id": "ce99954d-417c-4dc9-8c60-df51c0bfb064",
+      "type": "lamp",
+      "x": -32.4,
+      "z": -52.4,
+      "rotation": 0
+    },
+    {
+      "id": "c61f2de7-b3b0-4b79-b5a0-65f5e6fdd25d",
+      "type": "lamp",
+      "x": -32.4,
+      "z": -40.4,
+      "rotation": 0
+    },
+    {
+      "id": "7adf43f6-db1b-40c7-aba2-7f1c55f6b9ba",
+      "type": "lamp",
+      "x": -32.4,
+      "z": -28.4,
+      "rotation": 0
+    },
+    {
+      "id": "9263b9cb-9a64-4c28-b3dd-dfa73bed18e5",
+      "type": "lamp",
+      "x": -32.4,
+      "z": -16.4,
+      "rotation": 0
+    },
+    {
+      "id": "108c24f1-e8ae-4080-a6d4-0620d2d2dd7c",
+      "type": "lamp",
+      "x": -32.4,
+      "z": -4.4,
+      "rotation": 0
+    },
+    {
+      "id": "7c8511a3-cddc-447c-8dff-678c0266fca9",
+      "type": "lamp",
+      "x": -84.4,
+      "z": -20.4,
+      "rotation": 0
+    },
+    {
+      "id": "62b2a342-0d75-45a4-92cc-479afa16027b",
+      "type": "lamp",
+      "x": -56.4,
+      "z": -20.4,
+      "rotation": 0
+    },
+    {
+      "id": "6404fa70-88a4-4837-a822-5cde322b5552",
+      "type": "lamp",
+      "x": -56.4,
+      "z": -36.4,
+      "rotation": 0
+    },
+    {
+      "id": "ce121ec9-5058-4bf9-a13e-4c14838894ef",
+      "type": "lamp",
+      "x": -84.4,
+      "z": -36.4,
+      "rotation": 0
+    },
+    {
+      "id": "de8d054a-e6e0-4227-b8d6-bfec74e9a006",
+      "type": "lamp",
+      "x": -84.4,
+      "z": -52.4,
+      "rotation": 0
+    },
+    {
+      "id": "c603f0b2-0e0c-4834-9dbf-1332a90aaa8d",
+      "type": "lamp",
+      "x": -56.4,
+      "z": -52.4,
+      "rotation": 0
+    },
+    {
+      "id": "7aa65531-f3f6-4ef5-8c13-affeeb1b10ba",
+      "type": "shop",
+      "x": -48,
+      "z": 16,
+      "rotation": 3
+    },
+    {
+      "id": "c9aabf56-8173-49ce-832d-4a97d1468c57",
+      "type": "shop",
+      "x": -48,
+      "z": 28,
+      "rotation": 3
+    },
+    {
+      "id": "97665d35-b9b1-4fec-a292-a57685639bee",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "89234ff1-4985-40ed-bf83-9ee8bb5d6307",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "820851a1-1724-4db2-bc18-e093259db11c",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "ee10f11c-7ac5-4272-893d-bf579218bb87",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "5595ae0b-ee59-4ab5-a06d-912348cb5741",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "a5b8dfeb-1a41-4419-8e99-1c757d820314",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "570d7c2c-e4c9-407f-9da9-a78559d57bed",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "3f8b3fec-4e64-4e7d-bb4a-992c5c257f68",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "21fded98-74f6-4766-9415-1fbbb4a517c4",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "6330f12e-8bf7-4ae2-ab96-42aa99fb4dbd",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "1e4088db-d36b-45f8-a7c7-74b4e3245780",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "a2dd93ec-3086-41dd-917f-45704c501e9f",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "a501c13c-53d1-4b3a-aaa5-5748f90b92a3",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "78822d60-6744-4c25-8d41-3f6e37d87db3",
+      "type": "sidewalk",
+      "x": -40,
+      "z": 52,
+      "rotation": 0
+    },
+    {
+      "id": "c22e1780-7175-4e40-b300-ac3d4c3a4da6",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 0,
+      "rotation": 0
+    },
+    {
+      "id": "d58ece24-579a-4eac-90f3-c794dd3368a3",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 4,
+      "rotation": 0
+    },
+    {
+      "id": "d8671cfc-d1d7-44c7-9969-7386d4d757f6",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "78db2b23-b23d-47e7-badc-a8e8f395ff64",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 12,
+      "rotation": 0
+    },
+    {
+      "id": "1aefe86b-fe59-40be-a50c-fb9c11e9ff0e",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 16,
+      "rotation": 0
+    },
+    {
+      "id": "2d78274c-5742-41c8-85a4-93895cf88827",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 20,
+      "rotation": 0
+    },
+    {
+      "id": "0348fdf1-4bf1-4a28-8a37-79557b81dfa2",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 24,
+      "rotation": 0
+    },
+    {
+      "id": "ca359f1a-bf82-4787-b334-e06c53356fec",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 28,
+      "rotation": 0
+    },
+    {
+      "id": "32a2e0f4-a46d-4b9f-8837-31d4a5682e3e",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 32,
+      "rotation": 0
+    },
+    {
+      "id": "561b5983-4a6c-4d75-9cae-037d6e947e39",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 36,
+      "rotation": 0
+    },
+    {
+      "id": "ee4fc6e3-02f6-458d-81ae-814777e3b9b2",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 40,
+      "rotation": 0
+    },
+    {
+      "id": "226e4f9d-3093-4ea6-83f4-6d7d87c0a306",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 44,
+      "rotation": 0
+    },
+    {
+      "id": "1569e4b9-07dd-4900-96b1-e636b03df36d",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 48,
+      "rotation": 0
+    },
+    {
+      "id": "1e08d90a-1978-4c2f-9768-d55c597cd718",
+      "type": "sidewalk",
+      "x": -36,
+      "z": 52,
+      "rotation": 0
+    },
+    {
+      "id": "6f91466d-75c1-46e4-a7b5-7658b8240e11",
+      "type": "tower",
+      "x": 8,
+      "z": 8,
+      "rotation": 0
+    },
+    {
+      "id": "81ffabbf-63da-42f6-93d7-220043091551",
+      "type": "car",
+      "x": 0,
+      "z": -12,
+      "rotation": 0
+    },
+    {
+      "id": "d0021759-fedb-4e0e-85c4-7b0a2f3f2ed9",
+      "type": "car",
+      "x": 12,
+      "z": -12,
+      "rotation": 0
+    }
+  ]
+}
