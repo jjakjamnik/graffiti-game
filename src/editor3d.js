@@ -44,7 +44,7 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStand
 const grid=new THREE.GridHelper(600,150,0x526253,0x788574);grid.position.y=.01;scene.add(grid);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.48;controls.update();
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hitPoint=new THREE.Vector3();
-const objects=[],allMeshes=[],items=[],undoStack=[];let active='block',selected=null,ghost=null,ghostBox=null,ghostValid=false,ghostX=0,ghostZ=0,ghostRotation=0,drag=null;
+const objects=[],allMeshes=[],surfaceBatchMeshes=[],items=[],undoStack=[];let active='block',selected=null,ghost=null,ghostBox=null,ghostValid=false,ghostX=0,ghostZ=0,ghostRotation=0,drag=null;
 function mat(color,roughness=.88){return new THREE.MeshStandardMaterial({color,roughness})}
 function box(g,x,y,z,w,h,d,c){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
 function addWindow(g,x,y,z,w=.75,h=1.05){box(g,x,y,z,w,h,.07,0x526c70);box(g,x,y+.02,z+.045,w*.82,h*.82,.025,0x91a7a5)}
@@ -75,10 +75,26 @@ function createModel(type,label='ULICA'){
  else if(type==='playground'){box(g,0,.08,0,w,.16,dep,0xc9b17a);for(const x of [-3,3])box(g,x,1,0,.15,2,.15,0x66845d);box(g,0,2,0,6,.15,.15,0x66845d)}
  return g;
 }
-function makeItem(type,x,z,rotation=0,id=null,label=null){const d=defs[type],g=createModel(type,label);g.position.set(x+d.w/2,0,z+d.d/2);g.rotation.y=-rotation*Math.PI/2;g.userData.type=type;g.userData.itemId=id||crypto.randomUUID();scene.add(g);allMeshes.push(g);if(!d.surface)objects.push(g);items.push({id:g.userData.itemId,type,x,z,rotation,...(type==='streetSign'?{label:label||'ULICA'}:{})});return g}
+function makeItem(type,x,z,rotation=0,id=null,label=null){
+ const d=defs[type],itemId=id||crypto.randomUUID();
+ items.push({id:itemId,type,x,z,rotation,...(type==='streetSign'?{label:label||'ULICA'}:{})});
+ if(d.surface)return null;
+ const g=createModel(type,label);g.position.set(x+d.w/2,0,z+d.d/2);g.rotation.y=-rotation*Math.PI/2;g.userData.type=type;g.userData.itemId=itemId;scene.add(g);allMeshes.push(g);objects.push(g);return g;
+}
+function clearSurfaceBatches(){for(const mesh of surfaceBatchMeshes)scene.remove(mesh);surfaceBatchMeshes.length=0}
+function rebuildSurfaceBatches(){
+ clearSurfaceBatches();
+ for(const type of ['grass','asphalt','sidewalk','dirt']){
+  const d=defs[type],tiles=items.filter(it=>it.type===type);if(!tiles.length)continue;
+  const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(d.w,.06,d.d),mat(d.color),tiles.length);
+  const matrix=new THREE.Matrix4();
+  tiles.forEach((it,i)=>{matrix.makeTranslation(it.x+d.w/2,.01,it.z+d.d/2);mesh.setMatrixAt(i,matrix)});
+  mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=false;scene.add(mesh);surfaceBatchMeshes.push(mesh);
+ }
+}
 function saveUndo(){undoStack.push(items.map(i=>({...i})));if(undoStack.length>100)undoStack.shift();updateUndoButton()}
 function updateUndoButton(){const b=document.querySelector('#undo');if(b)b.disabled=!undoStack.length}
-function undo(){if(!undoStack.length)return;const previous=undoStack.pop();for(const g of [...allMeshes])scene.remove(g);objects.length=0;allMeshes.length=0;items.length=0;for(const it of previous)makeItem(it.type,it.x,it.z,it.rotation,it.id,it.label||null);select(null);refresh();updateUndoButton();document.querySelector('#state').textContent='COFNIĘTO OSTATNIĄ ZMIANĘ'}
+function undo(){if(!undoStack.length)return;const previous=undoStack.pop();for(const g of [...allMeshes])scene.remove(g);objects.length=0;allMeshes.length=0;clearSurfaceBatches();items.length=0;for(const it of previous)makeItem(it.type,it.x,it.z,it.rotation,it.id,it.label||null);rebuildSurfaceBatches();select(null);refresh();updateUndoButton();document.querySelector('#state').textContent='COFNIĘTO OSTATNIĄ ZMIANĘ'}
 function syncItem(g){const it=items.find(i=>i.id===g.userData.itemId),d=defs[it.type];it.x=g.position.x-d.w/2;it.z=g.position.z-d.d/2;it.rotation=((Math.round(-g.rotation.y/(Math.PI/2))%4)+4)%4}
 function select(g){selected=g;document.querySelector('#active-name').textContent=g?defs[g.userData.type].name:'Wybierz obiekt';document.querySelector('#active-size').textContent=g?defs[g.userData.type].w+' × '+defs[g.userData.type].d+' m · wys. '+defs[g.userData.type].h+' m':'—';if(g){const box3=new THREE.BoxHelper(g,0xffd66e);scene.add(box3);if(window.selectionBox)scene.remove(window.selectionBox);window.selectionBox=box3}else if(window.selectionBox){scene.remove(window.selectionBox);window.selectionBox=null}}
 function refresh(){document.querySelector('#count').textContent='OBIEKTY: '+items.length}
@@ -86,8 +102,8 @@ function footprint(type,rotation){const d=defs[type];return Math.abs(rotation%2)
 function overlaps(type,x,z,rotation,ignore=null){const d=defs[type];if(d.surface)return false;const a=footprint(type,rotation),cx=x+d.w/2,cz=z+d.d/2;return items.some(it=>{if(it.id===ignore||defs[it.type].surface)return false;const b=footprint(it.type,it.rotation||0),bx=it.x+defs[it.type].w/2,bz=it.z+defs[it.type].d/2;return Math.abs(cx-bx)<(a.w+b.w)/2-.02&&Math.abs(cz-bz)<(a.d+b.d)/2-.02})}
 function setGhost(type){if(ghost){scene.remove(ghost);ghost=null}if(ghostBox){scene.remove(ghostBox);ghostBox=null}ghost=createModel(type,type==='streetSign'?(document.querySelector('#street-name')?.value||'ULICA'):'ULICA');ghost.traverse(o=>{if(o.isMesh){const ghostMat=m=>{const c=m.clone();c.transparent=true;c.opacity=.42;c.depthWrite=false;return c};o.material=Array.isArray(o.material)?o.material.map(ghostMat):ghostMat(o.material)}});ghost.userData.type=type;scene.add(ghost);ghostBox=new THREE.BoxHelper(ghost,0x55e58a);ghostBox.material.depthTest=false;ghostBox.material.transparent=true;ghostBox.material.opacity=.95;ghostBox.renderOrder=999;scene.add(ghostBox);ghost.visible=false}
 function updateGhost(p){if(!ghost||!p)return;const d=defs[active];ghostX=Math.round((p.x-d.w/2)/GRID)*GRID;ghostZ=Math.round((p.z-d.d/2)/GRID)*GRID;ghostRotation=ghostRotation%4;ghost.position.set(ghostX+d.w/2,.025,ghostZ+d.d/2);ghost.rotation.y=-ghostRotation*Math.PI/2;ghost.visible=true;ghostValid=!overlaps(active,ghostX,ghostZ,ghostRotation)&&!(d.unique&&items.some(i=>i.type===active));ghostBox.update();ghostBox.material.color.set(ghostValid?0x55e58a:0xff4b4b);document.querySelector('#coords').textContent='X: '+Math.round(ghostX+d.w/2)+' · Z: '+Math.round(ghostZ+d.d/2)+(ghostValid?'':' · KOLIZJA')}
-function placeGhost(){if(!ghost||!ghost.visible)return;if(!ghostValid){document.querySelector('#state').textContent='NIE MOŻNA POSTAWIĆ — KOLIZJA LUB LIMIT OBIEKTU';return}saveUndo();const g=makeItem(active,ghostX,ghostZ,ghostRotation,null,active==='streetSign'?(document.querySelector('#street-name').value||'ULICA'):null);select(g);refresh();document.querySelector('#state').textContent='DODANO: '+defs[active].name}
-function load(data){undoStack.length=0;updateUndoButton();for(const g of [...allMeshes])scene.remove(g);objects.length=0;allMeshes.length=0;items.length=0;selected=null;for(const it of data.items||[]){if(!defs[it.type])continue;if(defs[it.type].surface){const d=defs[it.type];makeItem(it.type,it.x,it.z,it.rotation||0)}else makeItem(it.type,it.x,it.z,it.rotation||0,it.id,it.label||null)}refresh();select(null);document.querySelector('#state').textContent='WCZYTANO '+items.length+' ELEMENTÓW'}
+function placeGhost(){if(!ghost||!ghost.visible)return;if(!ghostValid){document.querySelector('#state').textContent='NIE MOŻNA POSTAWIĆ — KOLIZJA LUB LIMIT OBIEKTU';return}saveUndo();const g=makeItem(active,ghostX,ghostZ,ghostRotation,null,active==='streetSign'?(document.querySelector('#street-name').value||'ULICA'):null);if(defs[active].surface)rebuildSurfaceBatches();select(g);refresh();document.querySelector('#state').textContent='DODANO: '+defs[active].name}
+function load(data){undoStack.length=0;updateUndoButton();for(const g of [...allMeshes])scene.remove(g);objects.length=0;allMeshes.length=0;clearSurfaceBatches();items.length=0;selected=null;for(const it of data.items||[]){if(!defs[it.type])continue;makeItem(it.type,it.x,it.z,it.rotation||0,it.id,it.label||null)}rebuildSurfaceBatches();refresh();select(null);document.querySelector('#state').textContent='WCZYTANO '+items.length+' ELEMENTÓW'}
 function exportJSON(){const data={name:"OSIEDLE PÓŁNOC 98' — projekt 3D",version:2,grid:GRID,items:items.map(i=>({...i}))};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='osiedle-polnoc-3d.json';a.click();URL.revokeObjectURL(a.href);document.querySelector('#state').textContent='WYEKSPORTOWANO JSON'}
 async function loadDefault(){try{const r=await fetch('./maps/osiedle-polnoc-mapa.json');if(!r.ok)throw Error('HTTP '+r.status);load(await r.json())}catch(e){document.querySelector('#state').textContent='NIE UDAŁO SIĘ WCZYTAĆ MAPY';console.error(e)}}
 function buildCatalog(){for(const [type,d] of Object.entries(defs)){const parent=document.querySelector('#'+d.cat),b=document.createElement('button');b.textContent=d.name;b.className=d.unique?'unique':'';b.addEventListener('click',()=>{active=type;ghostRotation=0;document.querySelectorAll('.items button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelector('#active-name').textContent=d.name;document.querySelector('#active-size').textContent=d.w+' × '+d.d+' m · wys. '+d.h+' m';select(null);setGhost(type)});parent.appendChild(b)}}
