@@ -101,11 +101,10 @@ function rebuildSurfaceBatches(){
  for(const type of ['grass','asphalt','sidewalk','dirt']){
   const d=defs[type],tiles=items.filter(it=>it.type===type);if(!tiles.length)continue;
   const texture=surfaceTextures[type];
-  if(texture){const tiled=texture.clone();tiled.wrapS=THREE.RepeatWrapping;tiled.wrapT=THREE.RepeatWrapping;tiled.repeat.set(1,1);tiled.needsUpdate=true;}
   const surfaceMaterial=texture?new THREE.MeshStandardMaterial({map:texture,roughness:1}):mat(d.color);
   const mesh=new THREE.InstancedMesh(new THREE.PlaneGeometry(d.w,d.d),surfaceMaterial,tiles.length);
-  const matrix=new THREE.Matrix4(),rotation=new THREE.Matrix4().makeRotationX(-Math.PI/2);
-  tiles.forEach((it,i)=>{matrix.makeTranslation(it.x+d.w/2,.045,it.z+d.d/2);matrix.multiply(rotation);mesh.setMatrixAt(i,matrix)});
+  const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,0)),scale=new THREE.Vector3(1,1,1);
+  tiles.forEach((it,i)=>{matrix.compose(new THREE.Vector3(it.x+d.w/2,.045,it.z+d.d/2),rotation,scale);mesh.setMatrixAt(i,matrix)});
   mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=false;mesh.renderOrder=2;scene.add(mesh);surfaceBatchMeshes.push(mesh);
  }
 }
