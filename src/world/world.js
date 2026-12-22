@@ -20,8 +20,28 @@ import { addBench02 } from '../objects/bench02.js';
 import { addClothesline01 } from '../objects/clothesline01.js';
 import { addEuroTower01 } from '../buildings/euroTower01.js';
 import { addPharmacy01 } from '../buildings/pharmacy01.js';
+import { addCatalogBuilding01 } from '../buildings/catalogBuilding01.js';
+import { addStreetNameSign01 } from '../objects/streetNameSign01.js';
 import { addStreetBin01, addNewspaperStand01, addWoodenCrates01, addBicycleRack01, addMailbox01, addOldBicycle01 } from '../objects/streetClutter01.js';
 
+
+function addEditorProp(scene,colliders,type,x,z,rotation=0){
+  const g=new THREE.Group();
+  const box=(w,h,d,px,py,pz,color)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color}));m.position.set(px,py,pz);g.add(m);return m;};
+  if(type==='concretebin'){
+    box(.72,.9,.72,0,.45,0,0x888a82);box(.78,.12,.78,0,.9,0,0x6d7069);box(.38,.12,.38,0,.83,0,0x343a36);
+  }else if(type==='electricbox'){
+    box(.9,1.65,.55,0,.825,0,0x858984);box(.72,.5,.035,0,.78,.3,0x30332f);
+    const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#f0d42d';ctx.fillRect(0,0,128,128);ctx.fillStyle='#222';ctx.font='bold 92px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⚡',64,66);
+    const tex=new THREE.CanvasTexture(canvas);const warning=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));warning.position.set(0,.82,.33);g.add(warning);
+  }else if(type==='roadSign'){
+    box(.08,2.2,.08,0,1.1,0,0x686f6c);box(.78,.78,.08,0,1.85,0,0xc83b32);box(.58,.58,.03,0,1.85,.055,0xf0eee5);
+  }
+  g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
+  const half=type==='concretebin'?.45:type==='electricbox'?.55:.45;
+  colliders.push({min:new THREE.Vector3(x-half,0,z-half),max:new THREE.Vector3(x+half,type==='electricbox'?1.7:2.3,z+half)});
+  return g;
+}
 
 function createEditorWorld(scene, colliders) {
   scene.background = new THREE.Color(0x9caeb5);
@@ -42,9 +62,12 @@ function createEditorWorld(scene, colliders) {
   for (const item of editorLayout.items) {
     const rotation = -(item.rotation || 0) * Math.PI / 2;
     const dimensions = {
-      block:[60,10], tower:[42,12], shop:[10,8], kiosk:[4,3], garage:[10,7],
-      tree:[3,3], lamp:[0.8,0.8], bench:[4.8,1.8], car:[4.8,8.8],
-      bin:[3.2,2.4], playground:[12,12]
+      block:[60,10], tower:[42,12], shop:[10,8], kiosk:[4,3], garage:[10,7], netto:[28,20],
+      pharmacy:[12,9], grocery:[10,8], greengrocer:[9,8], liquor:[9,8], zabka:[10,8],
+      school:[42,28], church:[28,20], postoffice:[18,12], tree:[3,3], lamp:[0.5,0.5],
+      bench:[2,0.7], car:[1.8,4], bin:[0.8,0.8], playground:[12,12], dumpster:[2.6,1.4],
+      concretebin:[0.65,0.65], mailbox:[0.55,0.45], phonebooth:[1.3,1.2], electricbox:[0.9,0.55],
+      roadSign:[0.5,0.5], streetSign:[0.6,0.6]
     }[item.type];
     if (!dimensions) continue;
     const x = item.x + dimensions[0] / 2;
@@ -58,8 +81,11 @@ function createEditorWorld(scene, colliders) {
       case 'tower':
         addEuroTower01(scene,colliders,x,z,42,12,rotation,0xa4a6a2,'OSIEDLE EUROPA');
         break;
-      case 'shop':
-        addShop01(scene,colliders,x,z,rotation,shopColors[shopIndex++ % shopColors.length],'SKLEP');
+      case 'shop': case 'grocery': case 'greengrocer': case 'liquor': case 'zabka': case 'school': case 'church': case 'postoffice': case 'netto':
+        addCatalogBuilding01(scene,colliders,x,z,rotation,item.type);
+        break;
+      case 'pharmacy':
+        addPharmacy01(scene,colliders,x,z,rotation);
         break;
       case 'kiosk':
         addKioskRuch01(scene,colliders,x,z,rotation);
@@ -69,6 +95,21 @@ function createEditorWorld(scene, colliders) {
         break;
       case 'lamp':
         addStreetLamp01(scene,colliders,x,z,rotation);
+        break;
+      case 'dumpster':
+        addDumpster01(scene,colliders,x,z,rotation);
+        break;
+      case 'concretebin': case 'electricbox': case 'roadSign':
+        addEditorProp(scene,colliders,item.type,x,z,rotation);
+        break;
+      case 'mailbox':
+        addMailbox01(scene,x,z,rotation);
+        break;
+      case 'phonebooth':
+        addPhoneBooth01(scene,colliders,x,z,rotation);
+        break;
+      case 'streetSign':
+        addStreetNameSign01(scene,colliders,x,z,rotation,item.label||'ULICA');
         break;
       case 'bench':
         addBench02(scene,colliders,x,z,rotation);
