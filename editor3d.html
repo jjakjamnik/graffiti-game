@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26352d"><title>WARSZTAT 3D — OSIEDLE PÓŁNOC 98'</title>
+<link rel="stylesheet" href="./src/editor3d.css">
+</head>
+<body>
+<header class="topbar"><div class="brand">PÓŁNOC <b>WARSZTAT 3D</b></div><div class="actions"><span id="state">MAPA ROBOCZA</span><button id="load-map">WCZYTAJ OBECNĄ MAPĘ</button><button id="export-map">EKSPORTUJ JSON</button><label class="file-button">IMPORTUJ JSON<input id="import-file" type="file" accept=".json,application/json"></label><a href="./editor.html">EDYTOR 2D</a><a href="./">WRÓĆ DO GRY</a></div></header>
+<main class="layout"><aside class="catalog"><div class="heading">KATALOG OBIEKTÓW 3D</div><p>Wybierz obiekt i kliknij na terenie, aby go umieścić. Kamerę obracaj prawym przyciskiem myszy.</p>
+<div class="group">BUDYNKI I HANDEL</div><div id="buildings" class="items"></div>
+<div class="group">INFRASTRUKTURA</div><div id="infrastructure" class="items"></div>
+<div class="group">POZOSTAŁE</div><div id="props" class="items"></div>
+<div class="group">NAWIERZCHNIE</div><div id="surfaces" class="items"></div>
+<div class="selection"><b>AKTYWNY ELEMENT</b><strong id="active-name">Wybierz obiekt</strong><small id="active-size">—</small></div>
+<div class="tools"><button id="rotate">OBRÓĆ 90° (R)</button><button id="delete">USUŃ (DELETE)</button><button id="clear-selection">ODZNACZ (ESC)</button></div>
+</aside><section class="viewport"><div class="viewbar"><span>WIDOK PERSPEKTYWICZNY · SIATKA 4 M</span><span id="count">OBIEKTY: 0</span></div><div id="view"></div><div class="help">LEWY KLIK: DODAJ / ZAZNACZ · PRZECIĄGNIJ: PRZESUŃ · PRAWY KLIK: OBRÓĆ KAMERĘ · KÓŁKO: ZOOM · R: OBRÓĆ OBIEKT</div><footer><span id="coords">X: 0 · Z: 0</span><span>WARSZTAT 3D · WERSJA ROBOCZA</span></footer></section></main>
+<script type="module" src="./src/editor3d.js"></script>
+</body></html>
