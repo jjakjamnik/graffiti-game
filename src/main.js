@@ -215,7 +215,10 @@ const mapObjects = [
   {x:-36,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
   {x:-24,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
   {x:24,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
-  {x:48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'}
+  {x:48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
+  {x:-125,z:190,w:42,d:28,type:'service',label:'SZKOŁA'},
+  {x:190,z:-135,w:28,d:20,type:'service',label:'KOŚCIÓŁ'},
+  {x:70,z:-72,w:18,d:12,type:'service',label:'POCZTA'}
 ];
 const mapPOI = [
   {x:218,z:95,type:'playground',label:'PLAC ZABAW EUROPA'},
@@ -229,7 +232,10 @@ const mapPOI = [
   {x:22,z:-13,type:'bus',label:'PRZYSTANEK'},
   {x:-48,z:76,type:'playground',label:'PLAC ZABAW'},
   {x:-48,z:-72,type:'shop',label:'SKLEPY'},
-  {x:155,z:105,type:'parking',label:'PARKING'}
+  {x:155,z:105,type:'parking',label:'PARKING'},
+  {x:-125,z:190,type:'shop',label:'SZKOŁA'},
+  {x:190,z:-135,type:'shop',label:'KOŚCIÓŁ'},
+  {x:70,z:-72,type:'shop',label:'POCZTA'}
 ];
 const streets = [
   {x:0,z:0,w:180,d:13,number:1,name:'ul. Konstytucji 3 Maja',labelX:-58,labelZ:0},
