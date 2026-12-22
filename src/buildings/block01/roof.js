@@ -1,0 +1,2 @@
+import {box} from './geometry.js';
+export function roof(g,m,w,d,h){box(g,w+.35,.22,d+.35,0,h+.04,0,m.roof);box(g,w+.2,.55,.22,0,h+.36,d/2-.08,m.concrete);box(g,w+.2,.55,.22,0,h+.36,-d/2+.08,m.concrete);box(g,.22,.55,d,-w/2+.08,h+.36,0,m.concrete);box(g,.22,.55,d,w/2-.08,h+.36,0,m.concrete);for(const [x,z] of [-22.5,-7.5,7.5,22.5].map((x,i)=>[x,-2.7+(i%2)*.5])){box(g,.85,.85,.85,x,h+.55,z,m.roof);box(g,.95,.12,.95,x,h+1.02,z,m.dark)}}
