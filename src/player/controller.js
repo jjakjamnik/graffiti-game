@@ -16,6 +16,52 @@ export function createPlayerController(camera, domElement, colliders, config) {
   let touchMoveX = 0;
   let touchMoveY = 0;
 
+  // Lightweight synthesized footsteps: no audio files or external assets needed.
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  let audioContext = null;
+  let stepTimer = 0;
+  let stepDistance = 0;
+  let lastStepAt = 0;
+  function ensureAudio() {
+    if (!AudioContextClass) return;
+    if (!audioContext) audioContext = new AudioContextClass();
+    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+  }
+  function playFootstep(sprinting) {
+    if (!audioContext || audioContext.state !== 'running') return;
+    const now = audioContext.currentTime;
+    const duration = sprinting ? 0.095 : 0.12;
+    const buffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * duration), audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const fade = Math.pow(1 - i / data.length, 2.2);
+      data[i] = (Math.random() * 2 - 1) * fade;
+    }
+    const noise = audioContext.createBufferSource();
+    noise.buffer = buffer;
+    const filter = audioContext.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = sprinting ? 520 : 390;
+    const gain = audioContext.createGain();
+    const volume = sprinting ? 0.105 : 0.075;
+    gain.gain.setValueAtTime(volume, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    noise.connect(filter).connect(gain).connect(audioContext.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+
+    const thump = audioContext.createOscillator();
+    const thumpGain = audioContext.createGain();
+    thump.type = 'sine';
+    thump.frequency.setValueAtTime(sprinting ? 105 : 82, now);
+    thump.frequency.exponentialRampToValueAtTime(48, now + 0.075);
+    thumpGain.gain.setValueAtTime(sprinting ? 0.075 : 0.05, now);
+    thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    thump.connect(thumpGain).connect(audioContext.destination);
+    thump.start(now);
+    thump.stop(now + 0.085);
+  }
+
   const movementKeys = ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
   const keyDown = (event) => {
     if (movementKeys.includes(event.code)) { event.preventDefault(); keys.add(event.code); }
@@ -67,11 +113,31 @@ export function createPlayerController(camera, domElement, colliders, config) {
     const nextZ = playerPosition.z + velocity.z * delta;
     if (!collidesAt(nextX, playerPosition.z)) playerPosition.x = nextX; else velocity.x = 0;
     if (!collidesAt(playerPosition.x, nextZ)) playerPosition.z = nextZ; else velocity.z = 0;
+
+    const horizontalSpeed = Math.hypot(playerPosition.x - (camera.position.x || playerPosition.x), playerPosition.z - (camera.position.z || playerPosition.z));
+    const actualSpeed = Math.hypot(velocity.x, velocity.z);
+    const moving = move.lengthSq() > 0.04 && actualSpeed > 0.65;
+    if (moving) {
+      stepDistance += actualSpeed * delta;
+      const stepLength = sprinting ? 1.28 : 1.72;
+      if (stepDistance >= stepLength && nowSafeToStep()) {
+        playFootstep(sprinting);
+        stepDistance %= stepLength;
+        lastStepAt = performance.now();
+      }
+    } else {
+      stepDistance = 0;
+    }
     camera.position.copy(playerPosition);
+  }
+
+  function nowSafeToStep() {
+    return performance.now() - lastStepAt > 180;
   }
 
   return {
     update,
+    unlockAudio() { ensureAudio(); },
     getMapState() { return { x: playerPosition.x, z: playerPosition.z, yaw }; },
     setMouseSensitivity(value) { config.mouseSensitivity = value; },
     setTouchMovement(x, y) { touchMoveX = THREE.MathUtils.clamp(x, -1, 1); touchMoveY = THREE.MathUtils.clamp(y, -1, 1); },
@@ -81,6 +147,7 @@ export function createPlayerController(camera, domElement, colliders, config) {
       if (!value) { keys.clear(); touchMoveX = 0; touchMoveY = 0; velocity.set(0,0,0); targetVelocity.set(0,0,0); }
     },
     dispose() {
+      if (audioContext) { audioContext.close().catch(() => {}); audioContext = null; }
       window.removeEventListener('keydown', keyDown);
       window.removeEventListener('keyup', keyUp);
       document.removeEventListener('mousemove', mouseMove);
