@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GAME_CONFIG } from '../config.js';
-import { addGround, addRoad, addGrassPatch, addParkingLane, addSidewalk, addCurb } from './terrain.js';
+import { addGround, addRoad, addGrassPatch, addParkingLane, addSidewalk, addCurb, addSurfaceTiles } from './terrain.js';
+import editorLayout from '../../maps/osiedle-polnoc-mapa.json';
 import { addBlock01 } from '../buildings/block01.js';
 import { addBusStop01 } from '../objects/busStop01.js';
 import { addKioskRuch01 } from '../objects/kioskRuch01.js';
@@ -20,6 +21,76 @@ import { addClothesline01 } from '../objects/clothesline01.js';
 import { addEuroTower01 } from '../buildings/euroTower01.js';
 import { addPharmacy01 } from '../buildings/pharmacy01.js';
 import { addStreetBin01, addNewspaperStand01, addWoodenCrates01, addBicycleRack01, addMailbox01, addOldBicycle01 } from '../objects/streetClutter01.js';
+
+
+function createEditorWorld(scene, colliders) {
+  scene.background = new THREE.Color(0x9caeb5);
+  const hemi = new THREE.HemisphereLight(0xe5eddf, 0x64645b, 1.8);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffe4bd, 1.7);
+  sun.position.set(-35, 65, 25);
+  scene.add(sun);
+
+  addGround(scene, 560);
+  addSurfaceTiles(scene, editorLayout.items, editorLayout.grid || 4);
+
+  const facadeColors = [0x969a9a,0xa1a4a2,0x8e9293,0xa8aaa7,0x999d9e,0xb0b1ad];
+  const garageColors = [0x858b88,0x9b9b91,0x6f7778,0x9a8d7e,0x777d78];
+  const shopColors = [0xb7ad98,0xb5b0a1,0x9caa9a,0xa89b8c];
+  let blockIndex = 0, garageIndex = 0, shopIndex = 0;
+
+  for (const item of editorLayout.items) {
+    const rotation = (item.rotation || 0) * Math.PI / 2;
+    const dimensions = {
+      block:[60,10], tower:[42,12], shop:[10,8], kiosk:[4,3], garage:[10,7],
+      tree:[3,3], lamp:[0.8,0.8], bench:[4.8,1.8], car:[4.8,8.8],
+      bin:[3.2,2.4], playground:[12,12]
+    }[item.type];
+    if (!dimensions) continue;
+    const x = item.x + dimensions[0] / 2;
+    const z = item.z + dimensions[1] / 2;
+
+    switch (item.type) {
+      case 'block':
+        addBlock01(scene,colliders,x,z,60,10,rotation,facadeColors[blockIndex++ % facadeColors.length]);
+        break;
+      case 'tower':
+        addEuroTower01(scene,colliders,x,z,42,12,rotation,0xa4a6a2,'OSIEDLE EUROPA');
+        break;
+      case 'shop':
+        addShop01(scene,colliders,x,z,rotation,shopColors[shopIndex++ % shopColors.length],'SKLEP');
+        break;
+      case 'kiosk':
+        addKioskRuch01(scene,colliders,x,z,rotation);
+        break;
+      case 'garage':
+        addGarage01(scene,colliders,x,z,rotation,garageColors[garageIndex++ % garageColors.length]);
+        break;
+      case 'lamp':
+        addStreetLamp01(scene,colliders,x,z,rotation);
+        break;
+      case 'bench':
+        addBench02(scene,colliders,x,z,rotation);
+        break;
+      case 'car':
+        // The editor footprint is lengthwise along Z; the Fiat model is lengthwise along X.
+        addFiat126p01(scene,colliders,x,z,rotation + Math.PI/2,0xc7a64b);
+        break;
+      case 'bin':
+        addStreetBin01(scene,x,z,rotation);
+        break;
+      case 'playground': {
+        const playground = addPlayground01(scene,colliders,x,z);
+        playground.rotation.y = rotation;
+        break;
+      }
+      case 'tree':
+        addTree01(scene,colliders,x,z,'birch',1);
+        break;
+    }
+  }
+  return { colliders };
+}
 
 function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWidth, fixedWidth, fixedDepth) {
   const cuts = gapCenters
@@ -49,6 +120,9 @@ function addStraightSegments(fn, axis, fixed, start, end, gapCenters, gapHalfWid
 
 export function createWorld(scene) {
   const colliders = [];
+  if (editorLayout && Array.isArray(editorLayout.items) && editorLayout.items.length) {
+    return createEditorWorld(scene, colliders);
+  }
   const size = 560; // Two connected estates plus the woodland edge.
 
   // A plain background avoids the oversized sky sphere that was visible from the street.
