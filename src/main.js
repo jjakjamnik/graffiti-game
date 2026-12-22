@@ -29,7 +29,27 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, GAME_CONFIG.graphics.pi
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 root.prepend(renderer.domElement);
-const world = createWorld(scene);
+let world;
+let worldStartupError = null;
+try {
+  world = createWorld(scene);
+} catch (error) {
+  worldStartupError = error;
+  console.error('OSIEDLE PÓŁNOC — błąd tworzenia świata:', error);
+  status.textContent = 'BŁĄD URUCHAMIANIA ŚWIATA: ' + (error?.message || error);
+  status.classList.add('visible');
+  const errorPanel = document.createElement('div');
+  errorPanel.id = 'startup-error';
+  errorPanel.textContent = 'Nie udało się zbudować świata. Szczegóły są w konsoli przeglądarki (F12). ' + (error?.message || error);
+  Object.assign(errorPanel.style, {
+    position: 'fixed', left: '50%', bottom: '18px', transform: 'translateX(-50%)',
+    zIndex: '10000', maxWidth: 'min(680px, 92vw)', padding: '12px 16px',
+    background: '#401f1f', color: '#fff2df', border: '2px solid #d5a36a',
+    font: '12px Tahoma, sans-serif', lineHeight: '1.5', boxShadow: '0 4px 18px #0008'
+  });
+  document.body.append(errorPanel);
+  world = { colliders: [] };
+}
 const player = createPlayerController(camera, renderer.domElement, world.colliders, GAME_CONFIG.player);
 const spray = createSpraySystem(scene, camera, renderer.domElement);
 const clock = new THREE.Clock();
@@ -46,6 +66,8 @@ function resize() {
 window.addEventListener('resize', resize);
 
 function beginPlay() {
+  if (worldStartupError) return;
+  player.unlockAudio();
   hasStarted = true;
   showScreen('start');
   if (matchMedia('(pointer: coarse)').matches) {
