@@ -1,5 +1,48 @@
 import * as THREE from 'three';
 
+// Shared, lightweight pebble-dash colour texture. Geometry is never changed.
+let pebbleDashTexture;
+
+function getPebbleDashTexture() {
+  if (pebbleDashTexture) return pebbleDashTexture;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    ctx.fillStyle = '#bfc0bb';
+    ctx.fillRect(0, 0, 256, 256);
+
+    // Fine, low-contrast aggregate grains.
+    let seed = 24681357;
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 2600; i++) {
+      const v = Math.floor(105 + random() * 105);
+      const alpha = 0.18 + random() * 0.38;
+      ctx.fillStyle = `rgba(${v},${v},${Math.max(0, v - 3)},${alpha})`;
+      const radius = 0.35 + random() * 1.15;
+      ctx.beginPath();
+      ctx.ellipse(random() * 256, random() * 256, radius * 1.4, radius, random() * Math.PI, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(5, 2);
+    texture.anisotropy = 4;
+    pebbleDashTexture = texture;
+    return pebbleDashTexture;
+  } catch (error) {
+    console.warn('Pebble-dash texture unavailable; using plain facade material.', error);
+    return null;
+  }
+}
+
 // Reusable low-poly model: Polish five-storey prefabricated residential block.
 // Local front facade faces +Z; rotation lets each instance face its street.
 export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotation = 0, facadeColor = 0x9b9d9b) {
@@ -8,9 +51,10 @@ export function addBlock01(scene, colliders, x, z, width = 15, depth = 10, rotat
   const floors = 5; // ground floor + four residential floors
   const height = floorHeight * floors;
 
+  const pebbleMap = getPebbleDashTexture();
   const materials = {
-    facade: new THREE.MeshLambertMaterial({ color: facadeColor }),
-    facadeAlt: new THREE.MeshLambertMaterial({ color: 0xb3b5b2 }),
+    facade: new THREE.MeshLambertMaterial({ color: facadeColor, ...(pebbleMap ? { map: pebbleMap } : {}) }),
+    facadeAlt: new THREE.MeshLambertMaterial({ color: 0xb3b5b2, ...(pebbleMap ? { map: pebbleMap } : {}) }),
     base: new THREE.MeshLambertMaterial({ color: 0x777a73 }),
     concrete: new THREE.MeshLambertMaterial({ color: 0xaaa99e }),
     darkConcrete: new THREE.MeshLambertMaterial({ color: 0x777b78 }),
