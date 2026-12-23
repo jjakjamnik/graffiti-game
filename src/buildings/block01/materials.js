@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import pebbleUrl from '../../../blok_texture.jpeg';
 import detailsUrl from '../../../klatka_details.jpeg';
 import sidewalkUrl from '../../../chodnik_texture.jpeg';
+import windowUrl from '../../../okno_blok_texture.png';
 
 let pebble;
 function texture() {
@@ -12,6 +13,34 @@ function texture() {
   pebble.repeat.set(30, 7);
   pebble.anisotropy = 4;
   return pebble;
+}
+
+let windowMat;
+function windowMaterial() {
+  if (windowMat) return windowMat;
+  windowMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    alphaTest: 0.04,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  const image = new Image();
+  image.onload = () => {
+    // Crop the transparent border so the complete window fills its facade opening.
+    const canvas = document.createElement('canvas');
+    canvas.width = 414;
+    canvas.height = 338;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 49, 87, 414, 339, 0, 0, 414, 338);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 4;
+    windowMat.map = map;
+    windowMat.needsUpdate = true;
+  };
+  image.src = windowUrl;
+  return windowMat;
 }
 
 const detailMaps = {
@@ -58,6 +87,7 @@ export function materials(color) {
     dark: mat(0x777b78),
     base: mat(0x777a73),
     frame: mat(0xf0f0e9),
+    window: windowMaterial(),
     glass: mat(0x536d78),
     glassDark: mat(0x263b43),
     metal: mat(0x454b49),
