@@ -36,6 +36,11 @@ export function stairwells(g,m,d,fh,floors,mods,streetName='Północna'){
     // Fully paved vestibule and a short paved approach path.
     box(g,2.78,.12,2.05,x,.015,d/2+1.02,m.detailConcrete);
     box(g,2.95,.10,2.70,x,.012,d/2+3.18,m.sill);
+    const pathSurface = new THREE.Mesh(new THREE.PlaneGeometry(2.95, 2.70), m.sidewalk);
+    pathSurface.rotation.x = -Math.PI / 2;
+    pathSurface.position.set(x, .064, d/2+3.18);
+    pathSurface.receiveShadow = true;
+    g.add(pathSurface);
 
     box(g,1.20,2.12,.075,x,1.28,d/2+.18,m.dark);
     box(g,1.10,2.02,.045,x,1.28,d/2+.235,m.door);
