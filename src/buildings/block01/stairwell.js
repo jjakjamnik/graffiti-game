@@ -52,8 +52,8 @@ export function stairwells(g,m,d,fh,floors,mods,streetName='Północna'){
     box(g,.22,.38,.025,x+.79,1.47,d/2+.32,m.intercom);
 
     // Smaller, raised sign with the street name and entrance number.
-    box(g,1.48,.36,.07,x,2.48,d/2+1.795,m.dark);
-    box(g,1.38,.28,.025,x,2.48,d/2+1.845,entranceSign(streetName,i+1));
+    box(g,1.48,.36,.07,x,2.68,d/2+1.795,m.dark);
+    box(g,1.38,.28,.025,x,2.68,d/2+1.845,entranceSign(streetName,i+1));
 
     // Mailboxes on the sheltered inside face of the left wall.
     box(g,.08,.92,1.02,x-1.19,1.48,d/2+.80,m.dark);
