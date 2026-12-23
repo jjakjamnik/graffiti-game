@@ -43,6 +43,19 @@ export function addFiat126p01(scene, colliders, x, z, rotation = 0, color = 0xc7
   cabinShape.quadraticCurveTo(.43,1.59,.55,1.43);
   cabinShape.lineTo(.98,.99);
   cabinShape.closePath();
+  // Actual cut-outs in the extruded cabin shell. The earlier version put
+  // glass planes over a solid painted wall, so the windows could not read
+  // as openings. These holes pass through the cabin on both sides.
+  const rearSideWindow=new THREE.Path();
+  rearSideWindow.moveTo(-1.00,1.12); rearSideWindow.lineTo(-.80,1.45);
+  rearSideWindow.quadraticCurveTo(-.75,1.51,-.66,1.51);
+  rearSideWindow.lineTo(-.40,1.50); rearSideWindow.lineTo(-.40,1.12);
+  rearSideWindow.closePath();
+  const frontSideWindow=new THREE.Path();
+  frontSideWindow.moveTo(-.31,1.12); frontSideWindow.lineTo(-.31,1.51);
+  frontSideWindow.lineTo(.17,1.51); frontSideWindow.quadraticCurveTo(.29,1.50,.36,1.43);
+  frontSideWindow.lineTo(.69,1.12); frontSideWindow.closePath();
+  cabinShape.holes.push(rearSideWindow,frontSideWindow);
   const cabinGeo=new THREE.ExtrudeGeometry(cabinShape,{depth:1.17,bevelEnabled:true,bevelSegments:4,bevelSize:.035,bevelThickness:.03,curveSegments:10});
   cabinGeo.translate(0,0,-.585);add(cabinGeo,paint);
   // Slightly crowned roof panel.
