@@ -6,7 +6,7 @@ export function balconies(g,m,d,fh){
   const chosen=[[-22.5,5.25],[-7.5,-5.25],[7.5,5.25],[22.5,-5.25]];
   for(const [c,o] of chosen){
     const x=c+o;
-    for(let f=1;f<5;f++){
+    for(let f=0;f<5;f++){
       const y=f*fh+.18,z=d/2+.72;
       // Concrete balcony slab, front and side metal railing.
       box(g,2.25,.17,1.42,x,y,z,m.concrete);
