@@ -8,8 +8,7 @@ function entranceSign(streetName, number){
   ctx.fillStyle='#d8d2bd'; ctx.fillRect(0,0,512,160);
   ctx.strokeStyle='#55564f'; ctx.lineWidth=9; ctx.strokeRect(5,5,502,150);
   ctx.fillStyle='#292b28'; ctx.textAlign='center';
-  ctx.font='bold 54px Arial'; ctx.fillText('KLATKA '+number,256,66);
-  ctx.font='bold 34px Arial'; ctx.fillText('UL. '+streetName.toLocaleUpperCase('pl-PL'),256,119);
+  ctx.font='bold 64px Arial'; ctx.fillText('UL. '+streetName.toLocaleUpperCase('pl-PL')+' '+number,256,104);
   const texture=new THREE.CanvasTexture(canvas);
   texture.colorSpace=THREE.SRGBColorSpace;
   return new THREE.MeshBasicMaterial({map:texture});
@@ -48,8 +47,8 @@ export function stairwells(g,m,d,fh,floors,mods,streetName='Północna'){
     box(g,.22,.38,.025,x+.79,1.47,d/2+.32,m.intercom);
 
     // Centered combined stairwell number and street-name sign.
-    box(g,1.72,.48,.055,x,2.30,d/2+.285,m.dark);
-    box(g,1.62,.39,.025,x,2.30,d/2+.32,entranceSign(streetName,i+1));
+    box(g,1.82,.48,.07,x,2.28,d/2+1.795,m.dark);
+    box(g,1.70,.38,.025,x,2.28,d/2+1.845,entranceSign(streetName,i+1));
 
     // Mailboxes on the sheltered inside face of the left wall.
     box(g,.08,.92,1.02,x-1.19,1.48,d/2+.80,m.dark);
