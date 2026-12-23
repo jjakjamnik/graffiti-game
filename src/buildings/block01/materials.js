@@ -16,9 +16,11 @@ function texture() {
 export function materials(color) {
   const map = texture();
   const mat = (c, extra = {}) => new THREE.MeshLambertMaterial({ color: c, ...extra });
+  // Lift the facade tint slightly so the pebble-dash reads as faded light grey.
+  const facadeTint = new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.28);
   return {
-    facade: mat(color, { map }),
-    light: mat(0xb3b5b2, { map }),
+    facade: mat(facadeTint, { map }),
+    light: mat(0xd0d1cf, { map }),
     concrete: mat(0xaaa99e),
     dark: mat(0x777b78),
     base: mat(0x777a73),
