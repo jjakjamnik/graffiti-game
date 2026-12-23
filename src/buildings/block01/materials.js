@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import pebbleUrl from '../../../blok_texture.jpeg';
 import detailsUrl from '../../../klatka_details.jpeg';
+import sidewalkUrl from '../../../chodnik_texture.jpeg';
 
 let pebble;
 function texture() {
@@ -45,6 +46,11 @@ export function materials(color) {
   const map = texture();
   const mat = (c, extra = {}) => new THREE.MeshLambertMaterial({ color: c, ...extra });
   const facadeTint = new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.28);
+  const sidewalkMap = new THREE.TextureLoader().load(sidewalkUrl);
+  sidewalkMap.colorSpace = THREE.SRGBColorSpace;
+  sidewalkMap.wrapS = sidewalkMap.wrapT = THREE.RepeatWrapping;
+  sidewalkMap.repeat.set(2, 2);
+  sidewalkMap.anisotropy = 4;
   return {
     facade: mat(facadeTint, { map }),
     light: mat(0xd0d1cf, { map }),
@@ -61,6 +67,7 @@ export function materials(color) {
     plaque: makeDetailMaterial('plaque'),
     detailConcrete: makeDetailMaterial('concrete'),
     roof: mat(0x777b75),
-    sill: mat(0x8e918c)
+    sill: mat(0x8e918c),
+    sidewalk: mat(0xffffff, { map: sidewalkMap })
   };
 }
