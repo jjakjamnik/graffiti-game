@@ -400,6 +400,12 @@ export function createWorld(scene) {
   addCatalogBuilding01(scene, colliders, -125, 190, Math.PI, 'school');
   addCatalogBuilding01(scene, colliders, 190, -135, Math.PI, 'church');
   addCatalogBuilding01(scene, colliders, 70, -72, Math.PI, 'postoffice');
+  // Small town-centre leisure strip in Osiedle Europa, between Szwedzka and Czeska.
+  addCatalogBuilding01(scene, colliders, 210, 242, Math.PI, 'cinema');
+  addCatalogBuilding01(scene, colliders, 235, 242, Math.PI, 'restaurant');
+  addCatalogBuilding01(scene, colliders, 258, 242, Math.PI, 'cafe');
+  addBench02(scene, colliders, 210, 253, Math.PI/2);
+  addStreetBin01(scene, 246, 253, 0);
   addParkingLane(scene, 155, 105, 42, 7);
   for (let i = 0; i < 5; i++) {
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 5.4), new THREE.MeshLambertMaterial({ color: 0xd8d4c7 }));
