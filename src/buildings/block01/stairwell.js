@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {box} from './geometry.js';
+import {box,windowUnit} from './geometry.js';
 
 function entranceSign(streetName, number){
   const canvas=document.createElement('canvas');
@@ -19,12 +19,7 @@ export function stairwells(g,m,d,fh,floors,mods,streetName='Północna'){
     const x=mods[i];
     for(let f=1;f<floors;f++){
       const y=f*fh+fh*.58,z=d/2+.085;
-      box(g,1.02,.86,.18,x,y,z,m.dark);
-      const stairPane=new THREE.Mesh(new THREE.PlaneGeometry(.82,.66),m.window);
-      stairPane.position.set(x,y,z+.155);
-      stairPane.renderOrder=2;
-      g.add(stairPane);
-      box(g,1.08,.10,.24,x,y-.49,z+.05,m.sill);
+      windowUnit(g,m,x,y,z,.82,.66,1);
     }
     const wallZ=d/2+.78;
     box(g,.18,2.55,1.62,x-1.30,1.30,wallZ,m.detailConcrete);
