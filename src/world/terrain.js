@@ -45,7 +45,7 @@ export function addRoad(scene, x, z, width, depth, y = 0.005) {
   const texture = asphaltTexture.clone();
   texture.repeat.set(Math.max(1, width / 8), Math.max(1, depth / 8));
   texture.needsUpdate = true;
-  return plane(scene, width, depth, new THREE.MeshLambertMaterial({ map: texture }), x, z, y);
+  return plane(scene, width, depth, new THREE.MeshLambertMaterial({ map: texture, color: 0x777777 }), x, z, y);
 }
 
 export function addSidewalk(scene, x, z, width, depth) {
@@ -97,7 +97,7 @@ export function addSurfaceTiles(scene, items, grid = 4) {
       texture.wrapT = THREE.RepeatWrapping;
       texture.repeat.set(1, 1);
       texture.needsUpdate = true;
-      material = new THREE.MeshLambertMaterial({ map: texture });
+      material = new THREE.MeshLambertMaterial({ map: texture, color: type === 'asphalt' ? 0x777777 : 0xffffff });
     } else {
       material = new THREE.MeshLambertMaterial({ color: def.color });
     }
