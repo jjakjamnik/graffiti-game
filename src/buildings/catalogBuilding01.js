@@ -14,6 +14,7 @@ export function addCatalogBuilding01(scene,colliders,x,z,rotation=0,type='shop')
  const trim=new THREE.MeshLambertMaterial({color:0x6d7069});
  const glass=new THREE.MeshLambertMaterial({color:0x597176,side:THREE.DoubleSide});
  const dark=new THREE.MeshLambertMaterial({color:0x3e4541});
+ const paint=color=>new THREE.MeshLambertMaterial({color});
  const box=(bw,bh,bd,px,py,pz,material)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),material);m.position.set(px,py,pz);g.add(m);return m;};
  box(w,h,d,0,h/2,0,wall);box(w+.35,.18,d+.35,0,h+.08,0,trim);
  // Repeated windows and a clearly visible front entrance.
@@ -58,17 +59,17 @@ export function addCatalogBuilding01(scene,colliders,x,z,rotation=0,type='shop')
    box(1.45,2.0,.16,px,2.05,d/2+.18,0x302c28);
    box(1.18,1.72,.05,px,2.05,d/2+.28,new THREE.MeshBasicMaterial({color:px<0?0x9a5540:0x496a72}));
   }
-  box(2.4,.28,.75,0,.14,d/2+.55,0x77736a);
+  box(2.4,.28,.75,0,.14,d/2+.55,paint(0x77736a));
  }else if(type==='restaurant'){
-  box(8,.72,.55,0,h-.55,d/2+.3,0x75452f);
+  box(8,.72,.55,0,h-.55,d/2+.3,paint(0x75452f));
   for(let i=0;i<8;i++) box(.48,.72,.08,-1.68+i*.48,h-.55,d/2+.6,i%2?0xe8d7b6:0x9d4b3b);
-  box(1.8,.22,.7,0,.11,d/2+.45,0x77736a);
+  box(1.8,.22,.7,0,.11,d/2+.45,paint(0x77736a));
  }else if(type==='cafe'){
-  box(7,.5,.5,0,h-.48,d/2+.3,0x536b67);
-  box(1.8,.2,.65,0,.1,d/2+.42,0x77736a);
+  box(7,.5,.5,0,h-.48,d/2+.3,paint(0x536b67));
+  box(1.8,.2,.65,0,.1,d/2+.42,paint(0x77736a));
   // Two small pavement tables and round tops.
   for(const px of [-3.8,3.8]){
-   box(.12,.72,.12,px,.36,d/2+1.35,0x51483c);
+   box(.12,.72,.12,px,.36,d/2+1.35,paint(0x51483c));
    const top=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.12,12),new THREE.MeshLambertMaterial({color:0xd7c6a5}));
    top.position.set(px,.76,d/2+1.35);g.add(top);
   }
