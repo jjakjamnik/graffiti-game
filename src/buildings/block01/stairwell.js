@@ -3,12 +3,12 @@ import {box} from './geometry.js';
 
 function entranceSign(streetName, number){
   const canvas=document.createElement('canvas');
-  canvas.width=512; canvas.height=160;
+  canvas.width=512; canvas.height=120;
   const ctx=canvas.getContext('2d');
-  ctx.fillStyle='#d8d2bd'; ctx.fillRect(0,0,512,160);
-  ctx.strokeStyle='#55564f'; ctx.lineWidth=9; ctx.strokeRect(5,5,502,150);
+  ctx.fillStyle='#d8d2bd'; ctx.fillRect(0,0,512,120);
+  ctx.strokeStyle='#55564f'; ctx.lineWidth=6; ctx.strokeRect(4,4,504,112);
   ctx.fillStyle='#292b28'; ctx.textAlign='center';
-  ctx.font='bold 64px Arial'; ctx.fillText('UL. '+streetName.toLocaleUpperCase('pl-PL')+' '+number,256,104);
+  ctx.font='bold 42px Arial'; ctx.fillText(streetName.toLocaleUpperCase('pl-PL')+' '+number,256,79);
   const texture=new THREE.CanvasTexture(canvas);
   texture.colorSpace=THREE.SRGBColorSpace;
   return new THREE.MeshBasicMaterial({map:texture});
@@ -51,9 +51,9 @@ export function stairwells(g,m,d,fh,floors,mods,streetName='Północna'){
     box(g,.28,.46,.045,x+.79,1.47,d/2+.285,m.dark);
     box(g,.22,.38,.025,x+.79,1.47,d/2+.32,m.intercom);
 
-    // Centered combined stairwell number and street-name sign.
-    box(g,1.82,.48,.07,x,2.28,d/2+1.795,m.dark);
-    box(g,1.70,.38,.025,x,2.28,d/2+1.845,entranceSign(streetName,i+1));
+    // Smaller, raised sign with the street name and entrance number.
+    box(g,1.48,.36,.07,x,2.48,d/2+1.795,m.dark);
+    box(g,1.38,.28,.025,x,2.48,d/2+1.845,entranceSign(streetName,i+1));
 
     // Mailboxes on the sheltered inside face of the left wall.
     box(g,.08,.92,1.02,x-1.19,1.48,d/2+.80,m.dark);
