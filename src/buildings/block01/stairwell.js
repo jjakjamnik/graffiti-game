@@ -1,7 +1,23 @@
+import * as THREE from 'three';
 import {box} from './geometry.js';
 
-export function stairwells(g,m,d,fh,floors,mods){
-  for(const x of mods){
+function entranceSign(streetName, number){
+  const canvas=document.createElement('canvas');
+  canvas.width=512; canvas.height=160;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#d8d2bd'; ctx.fillRect(0,0,512,160);
+  ctx.strokeStyle='#55564f'; ctx.lineWidth=9; ctx.strokeRect(5,5,502,150);
+  ctx.fillStyle='#292b28'; ctx.textAlign='center';
+  ctx.font='bold 54px Arial'; ctx.fillText('KLATKA '+number,256,66);
+  ctx.font='bold 34px Arial'; ctx.fillText('UL. '+streetName.toLocaleUpperCase('pl-PL'),256,119);
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({map:texture});
+}
+
+export function stairwells(g,m,d,fh,floors,mods,streetName='Północna'){
+  for(let i=0;i<mods.length;i++){
+    const x=mods[i];
     for(let f=1;f<floors;f++){
       const y=f*fh+fh*.58,z=d/2+.085;
       box(g,1.02,.86,.18,x,y,z,m.dark);
@@ -11,7 +27,6 @@ export function stairwells(g,m,d,fh,floors,mods){
       box(g,.72,.045,.035,x,y,z+.18,m.frame);
       box(g,1.08,.10,.24,x,y-.49,z+.05,m.sill);
     }
-    // Covered vestibule with side walls and a projecting flat canopy.
     const wallZ=d/2+.78;
     box(g,.18,2.55,1.62,x-1.30,1.30,wallZ,m.detailConcrete);
     box(g,.18,2.55,1.62,x+1.30,1.30,wallZ,m.detailConcrete);
@@ -19,22 +34,24 @@ export function stairwells(g,m,d,fh,floors,mods){
     box(g,2.72,.055,1.70,x,2.525,d/2+.80,m.dark);
     box(g,3.02,.12,.12,x,2.49,d/2+1.72,m.detailConcrete);
 
-    // Recessed entrance door at the back of the sheltered vestibule.
+    // Fully paved vestibule and a short paved approach path.
+    box(g,2.78,.12,2.05,x,.015,d/2+1.02,m.detailConcrete);
+    box(g,2.95,.10,2.70,x,.012,d/2+3.18,m.sill);
+
     box(g,1.20,2.12,.075,x,1.28,d/2+.18,m.dark);
     box(g,1.10,2.02,.045,x,1.28,d/2+.235,m.door);
     box(g,2.35,.16,.68,x,.10,d/2+1.20,m.detailConcrete);
     box(g,1.48,.10,.34,x,.22,d/2+.52,m.sill);
 
-    // Intercom on the inner face of the right-hand wall.
-    box(g,.045,.48,.30,x+.98,1.48,d/2+.32,m.dark);
-    box(g,.045,.405,.235,x+.94,1.48,d/2+.32,m.intercom);
+    // Intercom directly beside the door, facing the approach.
+    box(g,.28,.46,.045,x+.79,1.47,d/2+.285,m.dark);
+    box(g,.22,.38,.025,x+.79,1.47,d/2+.32,m.intercom);
 
-    // Stairwell number moved down to eye level on the outside-facing
-    // surface of the left entrance cheek.
-    box(g,.48,.25,.045,x-1.00,1.78,d/2+1.625,m.dark);
-    box(g,.39,.18,.035,x-1.00,1.78,d/2+1.66,m.plaque);
+    // Centered combined stairwell number and street-name sign.
+    box(g,1.72,.48,.055,x,2.30,d/2+.285,m.dark);
+    box(g,1.62,.39,.025,x,2.30,d/2+.32,entranceSign(streetName,i+1));
 
-    // Six mailboxes mounted on the sheltered inside face of the left wall.
+    // Mailboxes on the sheltered inside face of the left wall.
     box(g,.08,.92,1.02,x-1.19,1.48,d/2+.80,m.dark);
     for(let r=0;r<3;r++)for(let c=0;c<2;c++){
       box(g,.055,.235,.40,x-1.13,1.76-r*.27,d/2+.55+c*.50,m.mailbox);
