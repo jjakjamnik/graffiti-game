@@ -2,10 +2,11 @@ import * as THREE from 'three';
 
 const dimensions={
  netto:[28,20,6],grocery:[10,8,4],greengrocer:[9,8,3.5],liquor:[9,8,3.5],
- zabka:[10,8,4],school:[42,28,9],church:[28,20,11],postoffice:[18,12,5],shop:[10,8,4]
+ zabka:[10,8,4],school:[42,28,9],church:[28,20,11],postoffice:[18,12,5],shop:[10,8,4],
+ cinema:[18,10,5.5],restaurant:[14,9,4.2],cafe:[12,8,3.8]
 };
-const labels={netto:'NETTO',grocery:'SPOŻYWCZY',greengrocer:'WARZYWA',liquor:'MONOPOLOWY',zabka:'ŻABKA',school:'SZKOŁA PODSTAWOWA',church:'KOŚCIÓŁ',postoffice:'POCZTA',shop:'SKLEP'};
-const colors={netto:0xd5d0c2,grocery:0xb8a88c,greengrocer:0x9ca77f,liquor:0x968577,zabka:0x9aab79,school:0xb9b4a4,church:0xb9b09d,postoffice:0xc9bca5,shop:0xb9a17c};
+const labels={netto:'NETTO',grocery:'SPOŻYWCZY',greengrocer:'WARZYWA',liquor:'MONOPOLOWY',zabka:'ŻABKA',school:'SZKOŁA PODSTAWOWA',church:'KOŚCIÓŁ',postoffice:'POCZTA',shop:'SKLEP',cinema:'KINO',restaurant:'RESTAURACJA',cafe:'KAWIARNIA'};
+const colors={netto:0xd5d0c2,grocery:0xb8a88c,greengrocer:0x9ca77f,liquor:0x968577,zabka:0x9aab79,school:0xb9b4a4,church:0xb9b09d,postoffice:0xc9bca5,shop:0xb9a17c,cinema:0x9b8978,restaurant:0xb5a18a,cafe:0xc1b39b};
 
 export function addCatalogBuilding01(scene,colliders,x,z,rotation=0,type='shop'){
  const [w,d,h]=dimensions[type]||dimensions.shop,g=new THREE.Group();
@@ -47,6 +48,30 @@ export function addCatalogBuilding01(scene,colliders,x,z,rotation=0,type='shop')
  }
  if(type==='school'){
   box(5.5,.7,.25,0,h-.9,d/2+.16,0x8c4d35);
+ }
+ // Distinctive late-1990s town-centre facades.
+ if(type==='cinema'){
+  box(12,1.35,.42,0,h-.15,d/2+.32,0x6e2928);
+  box(10.8,.72,.08,0,h-.12,d/2+.56,new THREE.MeshBasicMaterial({color:0xf2d58a}));
+  // Poster cases flanking the entrance (original fictional film artwork, no real titles).
+  for(const px of [-7.2,7.2]){
+   box(1.45,2.0,.16,px,2.05,d/2+.18,0x302c28);
+   box(1.18,1.72,.05,px,2.05,d/2+.28,new THREE.MeshBasicMaterial({color:px<0?0x9a5540:0x496a72}));
+  }
+  box(2.4,.28,.75,0,.14,d/2+.55,0x77736a);
+ }else if(type==='restaurant'){
+  box(8,.72,.55,0,h-.55,d/2+.3,0x75452f);
+  for(let i=0;i<8;i++) box(.48,.72,.08,-1.68+i*.48,h-.55,d/2+.6,i%2?0xe8d7b6:0x9d4b3b);
+  box(1.8,.22,.7,0,.11,d/2+.45,0x77736a);
+ }else if(type==='cafe'){
+  box(7,.5,.5,0,h-.48,d/2+.3,0x536b67);
+  box(1.8,.2,.65,0,.1,d/2+.42,0x77736a);
+  // Two small pavement tables and round tops.
+  for(const px of [-3.8,3.8]){
+   box(.12,.72,.12,px,.36,d/2+1.35,0x51483c);
+   const top=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.12,12),new THREE.MeshLambertMaterial({color:0xd7c6a5}));
+   top.position.set(px,.76,d/2+1.35);g.add(top);
+  }
  }
  g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);
  const c=Math.abs(Math.cos(rotation)),s=Math.abs(Math.sin(rotation));
