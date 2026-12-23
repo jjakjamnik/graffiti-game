@@ -31,8 +31,8 @@ export function stairwells(g,m,d,fh,floors,mods){
 
     // Stairwell number moved down to eye level on the outside-facing
     // surface of the left entrance cheek.
-    box(g,.045,.25,.48,x-1.405,1.78,d/2+1.36,m.dark);
-    box(g,.035,.18,.39,x-1.435,1.78,d/2+1.36,m.plaque);
+    box(g,.48,.25,.045,x-1.00,1.78,d/2+1.625,m.dark);
+    box(g,.39,.18,.035,x-1.00,1.78,d/2+1.66,m.plaque);
 
     // Six mailboxes mounted on the sheltered inside face of the left wall.
     box(g,.08,.92,1.02,x-1.19,1.48,d/2+.80,m.dark);
