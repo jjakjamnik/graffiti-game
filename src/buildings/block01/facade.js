@@ -2,7 +2,7 @@ import {box,windowUnit} from './geometry.js';
 export function facade(g,m,w,d,h,fh,floors){
   box(g,w,h-.35,d,0,h/2+.18,0,m.facade);
   box(g,w+.12,.55,d+.12,0,.28,0,m.base);
-  for(let f=1;f<floors;f++){
+  for(let f=0;f<floors;f++){
     const y=f*fh;
     box(g,w+.18,.10,d+.18,0,y,0,m.dark);
     box(g,w+.12,.055,d+.12,0,y+.075,0,m.concrete);
