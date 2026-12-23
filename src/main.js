@@ -219,7 +219,7 @@ const mapObjects = [
   {x:-125,z:190,w:42,d:28,type:'service',label:'SZKOŁA'},
   {x:190,z:-135,w:28,d:20,type:'service',label:'KOŚCIÓŁ'},
   {x:70,z:-72,w:18,d:12,type:'service',label:'POCZTA'},
-  {x:210,z:242,w:18,d:10,type:'service',label:'KINO'},
+  {x:215,z:242,w:18,d:10,type:'service',label:'KINO'},
   {x:235,z:242,w:14,d:9,type:'service',label:'RESTAURACJA'},
   {x:258,z:242,w:12,d:8,type:'service',label:'KAWIARNIA'}
 ];
@@ -239,7 +239,7 @@ const mapPOI = [
   {x:-125,z:190,type:'shop',label:'SZKOŁA'},
   {x:190,z:-135,type:'shop',label:'KOŚCIÓŁ'},
   {x:70,z:-72,type:'shop',label:'POCZTA'},
-  {x:210,z:242,type:'cinema',label:'KINO'},
+  {x:215,z:242,type:'cinema',label:'KINO'},
   {x:235,z:242,type:'restaurant',label:'RESTAURACJA'},
   {x:258,z:242,type:'cafe',label:'KAWIARNIA'}
 ];
