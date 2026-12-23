@@ -11,37 +11,33 @@ export function stairwells(g,m,d,fh,floors,mods){
       box(g,.72,.045,.035,x,y,z+.18,m.frame);
       box(g,1.08,.10,.24,x,y-.49,z+.05,m.sill);
     }
+    // Covered vestibule with side walls and a projecting flat canopy.
+    const wallZ=d/2+.78;
+    box(g,.18,2.55,1.62,x-1.30,1.30,wallZ,m.detailConcrete);
+    box(g,.18,2.55,1.62,x+1.30,1.30,wallZ,m.detailConcrete);
+    box(g,2.95,.22,1.92,x,2.66,d/2+.80,m.detailConcrete);
+    box(g,2.72,.055,1.70,x,2.525,d/2+.80,m.dark);
+    box(g,3.02,.12,.12,x,2.49,d/2+1.72,m.detailConcrete);
 
-    const z=d/2+.13;
-    box(g,2.35,2.62,.34,x,1.37,z,m.dark);
-    box(g,1.98,2.38,.14,x,1.34,z+.20,m.detailConcrete);
+    // Recessed entrance door at the back of the sheltered vestibule.
+    box(g,1.20,2.12,.075,x,1.28,d/2+.18,m.dark);
+    box(g,1.10,2.02,.045,x,1.28,d/2+.235,m.door);
+    box(g,2.35,.16,.68,x,.10,d/2+1.20,m.detailConcrete);
+    box(g,1.48,.10,.34,x,.22,d/2+.52,m.sill);
 
-    // Single metal entrance door, set slightly back into the concrete portal.
-    box(g,1.18,2.12,.075,x,1.30,z+.30,m.door);
+    // Intercom on the inner face of the right-hand wall.
+    box(g,.045,.48,.30,x+.98,1.48,d/2+.32,m.dark);
+    box(g,.045,.405,.235,x+.94,1.48,d/2+.32,m.intercom);
 
-    box(g,2.62,.20,1.08,x,2.72,z+.48,m.detailConcrete);
-    box(g,2.38,.055,.86,x,2.59,z+.48,m.dark);
-    box(g,2.18,.16,.78,x,.10,z+.42,m.detailConcrete);
-    box(g,1.92,.14,.48,x,.25,z+.28,m.sill);
+    // Stairwell number moved down to eye level on the outside-facing
+    // surface of the left entrance cheek.
+    box(g,.045,.25,.48,x-1.405,1.78,d/2+1.36,m.dark);
+    box(g,.035,.18,.39,x-1.435,1.78,d/2+1.36,m.plaque);
 
-    // Intercom is mounted beside the door, close to the wall rather than
-    // standing out as a large separate block. Small backing plate + panel.
-    box(g,.30,.48,.035,x+.79,1.48,z+.285,m.dark);
-    box(g,.235,.405,.035,x+.79,1.48,z+.325,m.intercom);
-
-    // Number plaque centered above the entrance.
-    box(g,.42,.20,.045,x,2.57,z+.34,m.dark);
-    box(g,.34,.135,.025,x,2.57,z+.375,m.plaque);
-
-    // Mailboxes moved onto the side wall of the stairwell, facing outward.
-    // A single mounting board makes them read as a wall-mounted installation.
-    const sideX=x+1.19, sideZ=d/2-.18;
-    const board=box(g,.075,.88,.92,sideX,1.48,sideZ,m.dark);
-    board.rotation.y=Math.PI/2;
+    // Six mailboxes mounted on the sheltered inside face of the left wall.
+    box(g,.08,.92,1.02,x-1.19,1.48,d/2+.80,m.dark);
     for(let r=0;r<3;r++)for(let c=0;c<2;c++){
-      const bx=sideX+.045, by=1.76-r*.27, bz=sideZ-.22+c*.44;
-      const mailbox=box(g,.31,.235,.035,bx,by,bz,m.mailbox);
-      mailbox.rotation.y=Math.PI/2;
+      box(g,.055,.235,.40,x-1.13,1.76-r*.27,d/2+.55+c*.50,m.mailbox);
     }
   }
 }
