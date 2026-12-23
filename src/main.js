@@ -218,7 +218,10 @@ const mapObjects = [
   {x:48,z:-72,w:9,d:7,type:'shop',label:'SKLEPY'},
   {x:-125,z:190,w:42,d:28,type:'service',label:'SZKOŁA'},
   {x:190,z:-135,w:28,d:20,type:'service',label:'KOŚCIÓŁ'},
-  {x:70,z:-72,w:18,d:12,type:'service',label:'POCZTA'}
+  {x:70,z:-72,w:18,d:12,type:'service',label:'POCZTA'},
+  {x:210,z:242,w:18,d:10,type:'service',label:'KINO'},
+  {x:235,z:242,w:14,d:9,type:'service',label:'RESTAURACJA'},
+  {x:258,z:242,w:12,d:8,type:'service',label:'KAWIARNIA'}
 ];
 const mapPOI = [
   {x:218,z:95,type:'playground',label:'PLAC ZABAW EUROPA'},
@@ -235,7 +238,10 @@ const mapPOI = [
   {x:155,z:105,type:'parking',label:'PARKING'},
   {x:-125,z:190,type:'shop',label:'SZKOŁA'},
   {x:190,z:-135,type:'shop',label:'KOŚCIÓŁ'},
-  {x:70,z:-72,type:'shop',label:'POCZTA'}
+  {x:70,z:-72,type:'shop',label:'POCZTA'},
+  {x:210,z:242,type:'cinema',label:'KINO'},
+  {x:235,z:242,type:'restaurant',label:'RESTAURACJA'},
+  {x:258,z:242,type:'cafe',label:'KAWIARNIA'}
 ];
 const streets = [
   {x:0,z:0,w:180,d:13,number:1,name:'ul. Konstytucji 3 Maja',labelX:-58,labelZ:0},
@@ -335,7 +341,7 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
     const x = px(poi.x);
     const y = pz(poi.z);
     const r = detailed ? Math.max(7, size / 85) : Math.max(4, size / 45);
-    ctx.fillStyle = poi.type === 'bus' ? '#e5e0d0' : poi.type === 'kiosk' ? '#d9b84f' : poi.type === 'playground' ? '#78a16e' : poi.type === 'market' ? '#d58a45' : poi.type === 'pharmacy' ? '#4e9a70' : '#c9c0a8';
+    ctx.fillStyle = poi.type === 'bus' ? '#e5e0d0' : poi.type === 'kiosk' ? '#d9b84f' : poi.type === 'playground' ? '#78a16e' : poi.type === 'market' ? '#d58a45' : poi.type === 'pharmacy' ? '#4e9a70' : poi.type === 'cinema' ? '#a84a43' : poi.type === 'restaurant' ? '#b77b45' : poi.type === 'cafe' ? '#7b8b79' : '#c9c0a8';
     ctx.strokeStyle = '#30362f';
     ctx.lineWidth = Math.max(1, size / 380);
     ctx.beginPath();
@@ -346,7 +352,7 @@ function drawMap(ctx, size, playerState, rotate, detailed = false) {
     ctx.font = 'bold ' + (detailed ? 12 : 8) + 'px Arial';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const letter = poi.type === 'bus' ? 'P' : poi.type === 'kiosk' ? 'R' : poi.type === 'market' ? 'M' : poi.type === 'playground' ? 'Z' : poi.type === 'parking' ? 'A' : poi.type === 'pharmacy' ? '+' : 'S';
+    const letter = poi.type === 'bus' ? 'P' : poi.type === 'kiosk' ? 'R' : poi.type === 'market' ? 'M' : poi.type === 'playground' ? 'Z' : poi.type === 'parking' ? 'A' : poi.type === 'pharmacy' ? '+' : poi.type === 'cinema' ? 'K' : poi.type === 'restaurant' ? 'J' : poi.type === 'cafe' ? 'C' : 'S';
     ctx.fillText(letter, x, y + 0.5);
     if (detailed) {
       ctx.font = 'bold 12px Arial';
