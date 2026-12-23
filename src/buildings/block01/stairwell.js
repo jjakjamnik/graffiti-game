@@ -20,10 +20,10 @@ export function stairwells(g,m,d,fh,floors,mods,streetName='Północna'){
     for(let f=1;f<floors;f++){
       const y=f*fh+fh*.58,z=d/2+.085;
       box(g,1.02,.86,.18,x,y,z,m.dark);
-      box(g,.82,.66,.075,x,y,z+.105,m.frame);
-      box(g,.68,.52,.035,x,y,z+.155,m.glassDark);
-      box(g,.045,.56,.035,x,y,z+.18,m.frame);
-      box(g,.72,.045,.035,x,y,z+.18,m.frame);
+      const stairPane=new THREE.Mesh(new THREE.PlaneGeometry(.82,.66),m.window);
+      stairPane.position.set(x,y,z+.155);
+      stairPane.renderOrder=2;
+      g.add(stairPane);
       box(g,1.08,.10,.24,x,y-.49,z+.05,m.sill);
     }
     const wallZ=d/2+.78;
