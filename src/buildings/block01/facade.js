@@ -26,7 +26,7 @@ export function facade(g,m,w,d,h,fh,floors){
     const y=f*fh+1.48;
     for(const c of mods)for(const off of [-5.25,-1.75,1.75,5.25]){
       windowUnit(g,m,c+off,y,d/2+.075);
-      windowUnit(g,m,c+off,y,-d/2-.075,1.55,1.27,-1);
+      windowUnit(g,m,c+off,y,-d/2-.075,1.48,1.08,-1);
     }
   }
   return mods;
