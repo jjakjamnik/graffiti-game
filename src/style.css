@@ -136,3 +136,51 @@ input[type=range] { accent-color:#9c4a35; }
 .map-heading h2 { color:#26352d; }.map-close { color:#596b5a; }
 .map-legend { color:#364338; }
 @media(max-width:600px) { .menu-card { padding:0 22px 22px; }.menu-window-bar { margin-left:-22px;margin-right:-22px; } }
+
+
+/* Mobile controls: larger hit areas and clearer retro gamepad affordances. */
+@media (pointer:coarse) {
+  #mobile-joystick {
+    width:140px;
+    height:140px;
+    border:2px solid #e8dfc4d9;
+    background:radial-gradient(circle,#343d34d9 0 34%,#151b17d9 35% 100%);
+    box-shadow:0 5px 22px #000b,inset 0 0 0 7px #ffffff0a;
+  }
+  #mobile-stick {
+    width:60px;
+    height:60px;
+    margin:-30px;
+    background:linear-gradient(145deg,#e1c486ee,#9c7949ee);
+    border:2px solid #fff0cf;
+    box-shadow:0 3px 12px #000b,inset 0 2px 4px #fff6;
+  }
+  #mobile-spray {
+    width:156px;
+    min-height:54px;
+    border:2px solid #f6e2b6;
+    background:linear-gradient(180deg,#e3c47c,#b58d4e);
+    box-shadow:0 5px 18px #000b,inset 0 2px 0 #fff5;
+    font-size:15px;
+    font-weight:900;
+    text-shadow:0 1px #fff5;
+  }
+  #mobile-spray:after {
+    content:"PRZYTRZYMAJ";
+    display:block;
+    margin-top:2px;
+    font-size:8px;
+    letter-spacing:1.2px;
+    opacity:.75;
+  }
+  #mobile-spray.active {
+    background:linear-gradient(180deg,#f0cf79,#d49c45);
+    box-shadow:0 2px 8px #000b,inset 0 2px 5px #69451d66;
+  }
+}
+@media (pointer:coarse) and (max-height:430px) {
+  #mobile-joystick { width:112px; height:112px; }
+  #mobile-stick { width:48px; height:48px; margin:-24px; }
+  #mobile-spray { width:144px; min-height:46px; height:46px; font-size:13px; }
+  #mobile-spray:after { font-size:7px; }
+}
