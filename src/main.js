@@ -127,11 +127,25 @@ function updateJoystick(event) {
   mobileStick.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   player.setTouchMovement(x / radius, -y / radius);
 }
-mobileJoystick.addEventListener('pointerdown', event => { joystickPointer = event.pointerId; mobileJoystick.setPointerCapture(event.pointerId); updateJoystick(event); });
-mobileJoystick.addEventListener('pointermove', event => { if (event.pointerId === joystickPointer) updateJoystick(event); });
-function releaseJoystick(event) { if (event.pointerId !== joystickPointer) return; joystickPointer = null; mobileStick.style.transform = ''; player.setTouchMovement(0,0); }
+mobileJoystick.addEventListener('pointerdown', event => {
+  if (!hasStarted || mapOpen || joystickPointer !== null) return;
+  event.preventDefault();
+  joystickPointer = event.pointerId;
+  mobileJoystick.setPointerCapture(event.pointerId);
+  updateJoystick(event);
+});
+mobileJoystick.addEventListener('pointermove', event => {
+  if (event.pointerId === joystickPointer) { event.preventDefault(); updateJoystick(event); }
+});
+function releaseJoystick(event) {
+  if (event.pointerId !== joystickPointer) return;
+  joystickPointer = null;
+  mobileStick.style.transform = '';
+  player.setTouchMovement(0,0);
+}
 mobileJoystick.addEventListener('pointerup', releaseJoystick);
 mobileJoystick.addEventListener('pointercancel', releaseJoystick);
+mobileJoystick.addEventListener('lostpointercapture', releaseJoystick);
 let lookPointer = null, lastLookX = 0, lastLookY = 0;
 const lookArea = document.querySelector('#mobile-look');
 lookArea.addEventListener('pointerdown', event => { if (!hasStarted || mapOpen || event.clientX < window.innerWidth * 0.4) return; lookPointer = event.pointerId; lastLookX = event.clientX; lastLookY = event.clientY; lookArea.setPointerCapture(event.pointerId); });
@@ -139,9 +153,17 @@ lookArea.addEventListener('pointermove', event => { if (event.pointerId !== look
 function endLook(event) { if (event.pointerId === lookPointer) lookPointer = null; }
 lookArea.addEventListener('pointerup', endLook); lookArea.addEventListener('pointercancel', endLook);
 const mobileSpray = document.querySelector('#mobile-spray');
-mobileSpray.addEventListener('pointerdown', event => { event.preventDefault(); mobileSpray.setPointerCapture(event.pointerId); spray.setSpraying(true); mobileSpray.classList.add('active'); });
+mobileSpray.addEventListener('pointerdown', event => {
+  if (!hasStarted || mapOpen) return;
+  event.preventDefault();
+  mobileSpray.setPointerCapture(event.pointerId);
+  spray.setSpraying(true);
+  mobileSpray.classList.add('active');
+});
 function endMobileSpray() { spray.setSpraying(false); mobileSpray.classList.remove('active'); }
-mobileSpray.addEventListener('pointerup', endMobileSpray); mobileSpray.addEventListener('pointercancel', endMobileSpray); mobileSpray.addEventListener('lostpointercapture', endMobileSpray);
+mobileSpray.addEventListener('pointerup', endMobileSpray);
+mobileSpray.addEventListener('pointercancel', endMobileSpray);
+mobileSpray.addEventListener('lostpointercapture', endMobileSpray);
 document.querySelectorAll('#mobile-palette button').forEach(button => button.addEventListener('click', () => {
   const index = Number(button.dataset.color); spray.setColor(index);
   document.querySelectorAll('#mobile-palette button').forEach(item => item.classList.toggle('active', item === button));
